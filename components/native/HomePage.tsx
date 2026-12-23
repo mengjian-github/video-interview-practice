@@ -53,7 +53,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
   const actionLabel = content.ctas[0]?.label ?? "Start a mock interview";
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="studio" title={content.h1} intro={content.heroText}>
           <ToolFrame id="studio-frame" label={strings["studio.frameLabel"]} state="idle">

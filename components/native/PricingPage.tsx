@@ -14,7 +14,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
   const copySections = content.sections.filter((section) => section.id !== "faq");
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="pricing-plans" title={content.h1} lead={content.heroText} level={1}>
           <p className="vip-note">{strings["pricing.pausedNote"]}</p>

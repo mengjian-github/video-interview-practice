@@ -41,7 +41,7 @@ export default function ContactPage({ route, content, config }: { route: Route; 
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="contact-form" title={content.h1} lead={content.heroText} level={1} />
         <Section id="contact-write" title={strings["contact.formTitle"]}>

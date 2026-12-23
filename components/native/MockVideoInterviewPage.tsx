@@ -13,7 +13,7 @@ export default function MockVideoInterviewPage({ route, content, config }: { rou
   const actionLabel = content.ctas[0]?.label ?? "Start a mock interview";
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="studio" title={content.h1} intro={content.heroText}>
           <ToolFrame id="studio-frame" label={strings["studio.frameLabel"]} state="idle">

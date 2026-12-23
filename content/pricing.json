@@ -8,21 +8,21 @@
       "label": "Start Pro",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "link",
       "product": "pro"
     },
     {
       "label": "Start Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "link",
       "product": "pro-yearly"
     },
     {
       "label": "Buy the Prep Pass",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "link",
       "product": "prep-pass"
     }
   ],

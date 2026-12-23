@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import config from "@/lib/site-config.json";
-import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig } from "@/lib/site-config";
 
 const SKIP_LABEL = "Skip to content";
 
@@ -14,8 +14,9 @@ function isActive(href: string, path: string | null): boolean {
   return path === href || path.startsWith(href.replace(/\/$/, "") + "/");
 }
 
-export function SiteHeader() {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
+  const at = currentPath ?? pathname ?? "";
   const [open, setOpen] = useState(false);
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -29,7 +30,7 @@ export function SiteHeader() {
       <div className="vip-header-bar">
         <Link href="/" className="vip-brand" aria-label={config.brandName}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={config.brandLogo} alt="" width={28} height={28} />
+          {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
           <span>{config.brandName}</span>
         </Link>
 
@@ -53,8 +54,9 @@ export function SiteHeader() {
           ))}
         </nav>
 
+        {/* Free-first launch: sign-in controls are deferred with the launch, so the
+            header ends with the primary action. */}
         <div className="vip-header-end">
-          <AccountArea />
           <button
             type="button"
             className="vip-menu-button"
@@ -74,7 +76,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
@@ -91,7 +92,7 @@ export function SiteFooter() {
         <div className="vip-footer-brand">
           <Link href="/" className="vip-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={config.brandLogo} alt="" width={28} height={28} />
+            {config.brandLogo ? <img src={config.brandLogo} alt="" width={28} height={28} /> : null}
             <span>{config.brandName}</span>
           </Link>
           <p className="vip-footer-note">{config.footerNote}</p>
