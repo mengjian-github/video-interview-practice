@@ -1,54 +1,172 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
-
-/** Every string the site's code uses, in the primary language. */
+/**
+ * Every word the site's own code writes for a visitor lives here.
+ * Pages pass uiStringsFor(language) into their client tools; client
+ * components never import lib/site-config.
+ */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  // ---- Mock interview studio: frame and inputs ----
+  "capability.name": "Mock interview studio",
+  "capability.operation": "Timed practice in your browser",
+  "input.questionSet": "Question set",
+  "input.customQuestion": "Paste a question to answer instead",
+  "input.customQuestion.placeholder": "Paste a question to answer instead",
+  "input.prepSeconds": "Prep time",
+  "input.answerSeconds": "Answer time",
+  "input.cameraEnabled": "Record with camera",
+  "input.seconds.unit": "seconds",
+  "option.set.general": "General behavioural",
+  "option.set.product": "Product management",
+  "option.set.software": "Software engineering",
+  "option.set.sales": "Sales and customer success",
+  "option.set.finance": "Finance and consulting",
+  "option.set.grad": "Graduate and early career",
+  "option.set.custom": "Custom",
+  "option.mode.camera": "Record with camera",
+  "option.mode.text": "Text practice",
+
+  // ---- Primary action states ----
+  "action.start": "Start the interview",
+  "action.notReady": "Add a question to start",
+  "action.customNotReady": "Paste a question to start",
+  "action.starting": "Starting",
+  "action.working": "Working",
+
+  // ---- Phases ----
+  "phase.prep": "Prep",
+  "phase.answer": "Your answer",
+  "phase.stopped": "You stopped the take early",
+  "phase.review": "Review your take",
+  "phase.done": "Take recorded",
+  "phase.text": "Answer out loud — this take is not recorded",
+  "state.error": "This run could not start",
+  "state.empty": "No take yet",
+
+  // ---- Controls ----
+  "control.stop": "Stop",
+  "control.stopAria": "Stop and keep the take",
+  "control.stopTake": "Stop the take",
+  "control.stopEarly": "Stop the take",
+  "control.play": "Play",
+  "control.pause": "Pause",
+  "control.playTake": "Play your take",
+  "control.pauseTake": "Pause your take",
+  "control.retake": "Retake",
+  "control.next": "Next question",
+  "control.clear": "Clear the take",
+  "control.download": "Download the video",
+  "control.retry": "Try again",
+  "control.textFallback": "Continue without recording",
+  "control.export": "Export the report",
+  "control.exporting": "Exporting",
+  "control.rate": "Rate this answer",
+  "control.editAnswer": "Edit your answer",
+
+  // ---- Result and report ----
+  "result.heading": "Result",
+  "report.heading": "STAR self-check",
+  "report.lede": "Rate how clearly each part of your answer came through, then export the report as a text file.",
+  "report.situation": "Situation",
+  "report.task": "Task",
+  "report.action": "Action",
+  "report.result": "Result",
+  "studio.frameLabel": "Mock interview studio",
+  "report.rateLabel": "Rating for {label}",
+  "report.download": "Download",
+  "report.exported": "Report exported",
+  "report.exportFailed": "The report could not be downloaded. Try again.",
+  "report.textAnswer": "Your written answer",
+  "report.noText": "No answer text was saved for this take.",
+  "report.duration": "Take length",
+  "report.question": "Question",
+  "report.set": "Question set",
+  "report.note": "Private practice note — not a prediction of any employer's decision",
+
+  // ---- Camera and fallback ----
+  "camera.denied": "Camera not available — you can keep practising out loud",
+  "camera.unsupported": "This browser has no camera access — keep practising out loud",
+  "camera.granted": "Camera on",
+  "camera.text": "Text practice",
+
+  // ---- Errors ----
+  "error.generic": "Something went wrong. Try again.",
+  "error.script": "This part of the tool could not load. Check your connection and try again.",
+  "error.timeout": "This run took too long. Try again.",
+
+  // ---- Chrome ----
+  "skip": "Skip to the tool",
+  "skip.toContent": "Skip to content",
+  "menu.open": "Open menu",
+  "menu.close": "Close menu",
+  "nav.primary": "Primary",
+  "nav.guides": "Guides",
+  "footer.primary": "Primary",
+  "footer.secondary": "Secondary",
+  "footer.legal": "Legal",
+  "footer.social": "Elsewhere",
+  "footer.builtWith": "Built with",
+  "footer.shipsite": "ShipSite",
+  "footer.copyright": "© {year} {brand}. All rights reserved.",
+
+  // ---- Paywall / account (free-first: nothing for sale yet) ----
+  "paywall.notNow": "Not now",
+  "paywall.workaround": "Free workaround",
+  "account.signIn": "Sign in",
+  "account.signOut": "Sign out",
+  "account.loading": "Checking your session",
+  "account.unavailable": "Sign-in unavailable",
+  "account.freePlan": "Free plan",
+  "account.loadingPlan": "Loading plan",
+  "account.currentPlan": "Current plan",
+  "account.manage": "Manage plan",
+  "account.planUnavailable": "Plan unavailable",
+  "account.signedInAs": "Signed in as {email}",
+  "account.error": "Your session could not be checked",
+  "account.retry": "Retry",
+
+  // ---- Events / status ----
+  "event.working": "Working",
+  "event.done": "Done",
+  "event.error": "Error",
+
+  // ---- Pricing page (sales paused: nothing is for sale) ----
+  "pricing.pausedNote": "Pro subscriptions and the Prep Pass are not on sale right now. Every practice tool stays free and unlimited — pick a set and start.",
+  "pricing.closingTitle": "Keep practising",
+  "pricing.closingLine": "Nothing is for sale today. The full mock interview studio stays free and unlimited.",
+  "pricing.closingAction": "Start a mock interview",
+
+  // ---- Contact form ----
+  "contact.sending": "Sending…",
+  "contact.stored": "Thank you — your message was received. We reply by email.",
+  "contact.failed": "The message could not be sent. Check your connection and try again.",
+  "contact.formTitle": "Send a message",
+  "contact.emailLabel": "Your email",
+  "contact.emailPlaceholder": "you@example.com",
+  "contact.messageLabel": "Your message",
+  "contact.messagePlaceholder": "What can we help you with?",
+  "contact.send": "Send message",
+} as const;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
+/**
+ * The strings of one language, the primary text filling any key it lacks.
+ * Language-specific overrides come from the site's own copy of this file.
+ */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  const code = (language || "en").toLowerCase();
+  const own = (code === "en" || code.startsWith("en-") ? {} : {}) as Partial<UiStrings>;
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

@@ -63,6 +63,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its duration and outcome) to keep the tool working; your recordings themselves stay on your device and never reach our servers."
+    },
+    {
       "id": "what-we-never-do",
       "title": "What we never do",
       "body": "Four hard lines, each of them a commitment rather than a setting that could change later. If any of these would ever have to change, this page would say so in plain words before it happened.",
