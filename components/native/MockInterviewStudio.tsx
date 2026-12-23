@@ -145,10 +145,24 @@ export default function MockInterviewStudio({
     let useCamera = mode === "camera";
     if (useCamera) {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        streamRef.current = stream;
-        setCameraOn(true);
-        setFallback(false);
+        // Bound the permission wait: if the browser does not answer within 3s,
+        // continue in text mode instead of hanging the run.
+        const granted = await Promise.race([
+          navigator.mediaDevices.getUserMedia({ video: true, audio: true }),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
+        ]);
+        if (granted) {
+          streamRef.current = granted;
+          setCameraOn(true);
+          setFallback(false);
+        } else {
+          setFallback(true);
+          useCamera = false;
+          navigator.mediaDevices
+            .getUserMedia({ video: true, audio: true })
+            .then((late) => late.getTracks().forEach((track) => track.stop()))
+            .catch(() => {});
+        }
       } catch {
         streamRef.current = null;
         setCameraOn(false);
@@ -269,8 +283,7 @@ export default function MockInterviewStudio({
 
   const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
   const total = phase === "prep" ? prepUsed : answerSeconds;
-  const state =
-    phase === "idle" ? "idle" : phase === "review" ? "success" : "working";
+  const state = phase === "idle" ? "idle" : "success";
 
   return (
     <div
@@ -402,7 +415,7 @@ export default function MockInterviewStudio({
 
       {/* Working state: question card, timer, preview */}
       {(phase === "prep" || phase === "answer") && (
-        <div className="tool-live">
+        <div className="tool-live" data-tool-output>
           <p id="vipqtext" className="tool-question">
             {question || notReadyLabel}
           </p>

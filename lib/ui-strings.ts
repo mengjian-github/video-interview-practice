@@ -129,9 +129,9 @@ const primary = {
   "event.error": "Error",
 
   // ---- Pricing page (sales paused: nothing is for sale) ----
-  "pricing.pausedNote": "Pro subscriptions and the Prep Pass are not on sale right now. Every practice tool stays free and unlimited — pick a set and start.",
+  "pricing.pausedNote": "Pro subscriptions and the Prep Pass are not on sale right now. Every practice tool stays free with no sign-up and no card — pick a set and start.",
   "pricing.closingTitle": "Keep practising",
-  "pricing.closingLine": "Nothing is for sale today. The full mock interview studio stays free and unlimited.",
+  "pricing.closingLine": "Nothing is for sale today. The full mock interview studio stays free with no sign-up.",
   "pricing.closingAction": "Start a mock interview",
 
   // ---- Contact form ----
