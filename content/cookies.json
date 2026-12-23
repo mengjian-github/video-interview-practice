@@ -1,0 +1,50 @@
+{
+  "title": "Cookies — Video Interview Practice",
+  "description": "How Video Interview Practice uses cookies: what is stored in your browser, why, and how to clear it.",
+  "h1": "Cookies",
+  "heroText": "This site keeps tracking cookies to a minimum. Here is what is stored in your browser and how to remove it.",
+  "ctas": [
+    {
+      "label": "Start practicing",
+      "href": "/mock-video-interview/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "The practice tool runs entirely in your browser. Your takes, the camera preview frames and the practice report are held in local browser storage on your device, never on our servers. Clearing your browser storage for this site removes them permanently. If you sign in for a paid plan, we set a session cookie so the site knows you are signed in."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No ad or tracking cookies",
+      "body": "We do not run advertising networks or third-party tracking scripts on this site. No behavior or marketing cookies are set. If this changes, this page will list every cookie, its purpose and its lifetime before it goes live."
+    },
+    {
+      "id": "how-to-clear",
+      "title": "How to control cookies",
+      "body": "You can clear or block cookies in your browser settings at any time; the site's own storage can be cleared with your browser's \"clear site data\" control. Blocking the session cookie signs you out of a paid plan but does not affect free anonymous practice. Details of the data itself are in our [privacy policy](/privacy/). Questions about any of this go through the [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you store my recordings on a server?",
+      "answer": "No. Recordings, the camera preview stream and reports live in your browser's local storage. They are never uploaded to us or processed by a third party, and clearing site data deletes them."
+    },
+    {
+      "question": "Will the site still work if I block cookies?",
+      "answer": "Yes for free practice. The tool runs without any cookie at all. Only a signed-in paid session needs a cookie, and blocking it simply signs you out."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookies — Video Interview Practice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice",
+      "url": "https://videointerviewpractice.com/"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Refunds — Video Interview Practice",
+  "description": "Billing and refunds for Video Interview Practice plans: what you pay, how to cancel, and how to request a refund.",
+  "h1": "Refunds and billing",
+  "heroText": "Prices are low and cancellation is immediate. If a plan isn't right for you, tell us and we'll make it right.",
+  "ctas": [
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-pay",
+      "title": "What you pay",
+      "body": "Two subscription plans and one short pass: Pro at $6 per month or $60 per year, and the Prep Pass at $12 once for 30 days of access. Each paid plan includes up to 20 saved question sets, and subscriptions keep 12 months of progress history while the Prep Pass keeps 1 month. Subscriptions renew at the price shown at checkout; the Prep Pass is a one-time charge that does not renew."
+    },
+    {
+      "id": "cancel",
+      "title": "How to cancel",
+      "body": "Cancel from your account settings at any time. You keep access until the end of the period you already paid for, and no further charge is made. Canceling does not delete saved question sets you have not yet exceeded."
+    },
+    {
+      "id": "request-a-refund",
+      "title": "How to request a refund",
+      "body": "Write to us through the [contact page](/contact/) with the email you paid with, what you bought, and what went wrong. Plans and what each one includes are listed on [pricing](/pricing/). We process refunds through Stripe back to your original payment method. If a charge was mistaken or a feature you paid for did not work, say so and we will refund it. The free tool needs no plan at all: anonymous practice sessions without signing in, with no camera required. If that already covered your need, we'd rather refund than keep the $6 or $12."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do subscriptions auto-renew?",
+      "answer": "Yes. Pro renews monthly at $6 or yearly at $60 until you cancel. The Prep Pass is different: one $12 payment, 30 days of access, then it simply ends with nothing to cancel."
+    },
+    {
+      "question": "What happens to my saved questions after a refund?",
+      "answer": "Access to saved question sets and progress history ends when the refund is processed, because the plan is no longer active. Free anonymous practice is unaffected and always available."
+    },
+    {
+      "question": "I was charged twice. What do I do?",
+      "answer": "Contact us through the [contact page](/contact/) with both charge dates and the email you paid with. Duplicated charges are refunded in full, through Stripe, once confirmed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds — Video Interview Practice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice",
+      "url": "https://videointerviewpractice.com/"
+    }
+  }
+}

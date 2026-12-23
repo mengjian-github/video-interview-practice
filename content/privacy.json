@@ -1,0 +1,129 @@
+{
+  "title": "Privacy Policy — Video Interview Practice",
+  "description": "What Video Interview Practice records, what it stores on your device, and what it never does with your recordings. Written in plain English.",
+  "h1": "Privacy Policy",
+  "heroText": "Your interview practice is yours. This page states plainly what the site stores, where it stores it and what it never does with it, so you can read the whole policy in a minute or ask a question about any line of it.",
+  "ctas": [
+    {
+      "label": "Ask about this policy",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the terms of use",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "recordings-stay-on-your-device",
+      "title": "Recordings stay on your device",
+      "body": "Video and audio practice runs entirely in your browser. The camera and microphone feed is recorded locally with your browser's own media tools, stored as a file on your device, and replayed or downloaded from there. No recording is uploaded to this site or any server, and no third party processes it. Clearing a session deletes the takes that session held.",
+      "items": [
+        {
+          "title": "What is recorded",
+          "body": "Only what you record during a practice run: your video and audio answer to the question on the card."
+        },
+        {
+          "title": "Where it is stored",
+          "body": "In your browser's local storage on your own device, for the current session. It never travels to a server."
+        },
+        {
+          "title": "How it is removed",
+          "body": "Closing or clearing a session deletes the takes. Clearing your browser's own site data removes anything else the browser kept."
+        },
+        {
+          "title": "Third-party processing",
+          "body": "None. There is no upload step, no media analysis service and no cloud processing of your recordings."
+        }
+      ]
+    },
+    {
+      "id": "what-the-site-stores",
+      "title": "What the site stores",
+      "body": "The site keeps only what the tool needs to work between visits. There is no advertising network, no cross-site tracker and no sale of data — there is nothing of that kind here to sell.",
+      "items": [
+        {
+          "title": "Essential settings",
+          "body": "Your question choice and timer preferences are saved so a return visit starts where you left off."
+        },
+        {
+          "title": "Pro account details",
+          "body": "If you buy Pro, your saved question sets and progress history are kept with your account. Recordings and media are never part of that plan."
+        },
+        {
+          "title": "Payments",
+          "body": "Payments are handled by Stripe through its own checkout. This site never sees or stores your full card number."
+        },
+        {
+          "title": "Contact messages",
+          "body": "Messages you send through the contact form are kept so the owner can answer you, and deleted once they are handled."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its duration and outcome) to keep the tool working; your recordings themselves stay on your device and never reach our servers."
+    },
+    {
+      "id": "what-we-never-do",
+      "title": "What we never do",
+      "body": "Four hard lines, each of them a commitment rather than a setting that could change later. If any of these would ever have to change, this page would say so in plain words before it happened.",
+      "items": [
+        {
+          "title": "No selling data",
+          "body": "Your practice history, questions or messages are never sold, rented or shared for advertising."
+        },
+        {
+          "title": "No recording uploads",
+          "body": "Recordings are never uploaded, so they are never stored on a server, never analysed and never handed to a third party."
+        },
+        {
+          "title": "No employer sharing",
+          "body": "Nothing you record or write reaches a recruiter, a hiring platform or any employer. This site has no affiliation with HireVue or any other interview vendor."
+        },
+        {
+          "title": "No advertising trackers",
+          "body": "No ad networks and no cross-site tracking cookies follow you off this site."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask what the site holds about you, ask for it to be corrected or deleted, and reach the owner through the contact page. Messages sent there are answered by the person who runs this site.",
+      "items": [
+        {
+          "title": "Access and deletion",
+          "body": "Write through the contact form with the email address you used for Pro, if any, and say what you want: a copy, a correction or a deletion."
+        },
+        {
+          "title": "Cookie choices",
+          "body": "The site sets no advertising cookies. Anything essential to the tool working is not optional, because the tool cannot run without it."
+        },
+        {
+          "title": "Children",
+          "body": "The site is built for job seekers and is not directed at children under 13."
+        },
+        {
+          "title": "Policy changes",
+          "body": "If this policy changes in a way that affects your recordings or stored data, the change appears on this page with its date before it takes effect."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://videointerviewpractice.com/privacy/",
+    "name": "Privacy Policy",
+    "url": "https://videointerviewpractice.com/privacy/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Video Interview Practice",
+      "url": "https://videointerviewpractice.com/"
+    }
+  }
+}

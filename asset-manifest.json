@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/entities/general.svg",
+    "/images/entities/engineering.svg",
+    "/images/entities/sales.svg",
+    "/images/entities/customer-support.svg",
+    "/images/entities/format-quick.svg",
+    "/images/entities/format-full.svg",
+    "/images/entities/role-general.svg",
+    "/images/entities/role-engineering.svg",
+    "/images/entities/role-sales.svg",
+    "/images/entities/role-support.svg",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-prep-pass.svg",
+    "/images/entities/what-it-is.svg",
+    "/images/entities/who-sets-the-questions-and-timers.svg",
+    "/images/entities/how-long-a-recorded-answer-runs.svg",
+    "/images/entities/where-your-recording-goes.svg",
+    "/images/entities/whether-you-are-affiliated.svg"
+  ],
+  "missing": []
+}
