@@ -1,0 +1,60 @@
+{
+  "title": "Contact Video Interview Practice",
+  "description": "Write to Video Interview Practice about a wrong result, a missing feature, a billing question or a privacy request. Every message from the form is read.",
+  "h1": "Contact",
+  "heroText": "The best way to reach this site is the message form on this page. Messages are read by the site's owner, and most get a reply within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Every kind of message is welcome through the form. Include the details listed with each so your message can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us which question or timer misbehaved, what you entered, and what you expected instead. A screenshot of the question card helps."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. Requests for new role question sets are especially useful."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the email address on the account and roughly when the charge happened. Check the [pricing page](/pricing/) first — many answers are already there."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask for a data or deletion request and include the email on the account. See what the site stores on the [privacy page](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "This is an independent practice site, and some things sit outside it.",
+      "items": [
+        {
+          "title": "Your real applications",
+          "body": "We cannot intervene in an application, contact an employer or hiring platform for you, or review an interview you already did."
+        },
+        {
+          "title": "Coaching",
+          "body": "We build and run the practice studio; we do not coach individuals. For practice, the [mock interview studio](/mock-video-interview/) and the [home page](/) are the place to start."
+        },
+        {
+          "title": "Site rules",
+          "body": "How the site may be used is set out in the [terms of use](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Video Interview Practice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice"
+    }
+  }
+}

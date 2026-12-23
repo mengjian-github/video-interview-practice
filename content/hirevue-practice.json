@@ -1,0 +1,225 @@
+{
+  "title": "HireVue Practice — Independent Timed Video Practice",
+  "description": "Practise a one-way video interview on your own terms: timed prep and answer countdowns, camera preview, retakes and a downloadable report. Free, in your browser.",
+  "h1": "HireVue Practice — Timed Video Practice on Your Own Terms",
+  "heroText": "This page sets up a mock video interview the way a one-way platform does: a question card, a prep countdown, then a fixed recording window. You choose how many questions you take and how long each timer runs, watch yourself in the camera preview, replay every take, retake the ones you want and download the recording as a playable file. Nothing leaves your device: your browser records the video locally and never sends it anywhere. Practice is free with no sign-up — one question or three, as often as you like — and no account, no score. A 30-second prep timer and a 90-second answer timer are the starting point, and both timers stay editable to match the limit an employer names.",
+  "ctas": [
+    {
+      "label": "Start a one-way practice",
+      "href": "/mock-video-interview/",
+      "primary": true
+    },
+    {
+      "label": "Try a no-camera sample",
+      "href": "/mock-video-interview/",
+      "primary": false
+    },
+    {
+      "label": "Compare the free practice with Pro",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "official-vs-independent",
+      "title": "Official platform or independent practice",
+      "body": "An employer sends you a HireVue link; the invitation arrives with its own rules — which questions you get, how long you may answer, whether you can retake. Those rules belong to the employer, not to this site, and no one can tell you in advance which version you will receive. What you can control is how much of the format you have already said out loud on camera. The table below is a plain reading of the two ways to meet a one-way interview, so you can pick the rehearsal that matches the pressure of the real one.",
+      "table": {
+        "caption": "HireVue's own platform against this site's independent practice",
+        "columns": [
+          "Question",
+          "HireVue's platform",
+          "This site"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it is",
+              "HireVue is a company employers buy; you answer its questions on its platform",
+              "An independent practice site that runs in your browser"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_152"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://hirevue.com/"
+          },
+          {
+            "cells": [
+              "Who sets the questions and timers",
+              "The employer's invitation: its questions, its answer limit, its retake rule",
+              "You choose quick one-question runs or three-question runs, and both timers are editable"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_152"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://hirevue.com/"
+          },
+          {
+            "cells": [
+              "How long a recorded answer runs",
+              "HireVue's candidate guide says responses are normally around three minutes",
+              "You set the answer timer yourself — 90 seconds by default, editable to any limit"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_233"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://hirevue.com/"
+          },
+          {
+            "cells": [
+              "Where your recording goes",
+              "Recorded for the employer and reviewed through the employer's HireVue account",
+              "Recorded in your browser, kept on your device, never uploaded"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_154"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://hirevue.com/"
+          },
+          {
+            "cells": [
+              "Whether you are affiliated",
+              "HireVue is a hiring platform you are invited to",
+              "This site is independent — no affiliation with HireVue, no endorsement, nothing sent to any recruiter"
+            ],
+            "status": "working",
+            "evidenceRefs": [
+              "ev_152"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://hirevue.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "typical-questions",
+      "title": "Questions you will likely meet",
+      "body": "The questions below are originals written for this site, grouped the way a one-way screen groups them. Pick the set that matches the role you are applying for, or paste the exact wording from your invitation so the timer you practise against is the timer you will face.",
+      "items": [
+        {
+          "title": "General screening",
+          "body": "Walk me through your resume in two minutes. Why are you leaving your current role? What does your ideal day on this job look like?"
+        },
+        {
+          "title": "Engineering",
+          "body": "Tell me about a bug you tracked down to its real cause. Describe a trade-off you made between shipping fast and building it right."
+        },
+        {
+          "title": "Sales",
+          "body": "Walk me through how you would open a call with a cold prospect. Tell me about a deal you lost and what you changed afterwards."
+        },
+        {
+          "title": "Customer support",
+          "body": "Describe a message from an angry customer and how you answered it. Tell me about a time you said no to a request you could not grant."
+        },
+        {
+          "title": "Competency and STAR method",
+          "body": "Challenge, task, action, result: a structured answer that keeps a timed response on track. Every competency question on this site has a place for each part."
+        }
+      ]
+    },
+    {
+      "id": "timed-studio-walkthrough",
+      "title": "How the timed studio works",
+      "body": "One run is a question card, two countdown rings and your own take. The screens below are the sequence; the tool on the mock interview page runs it for real.",
+      "steps": [
+        {
+          "title": "1 — Read the card",
+          "body": "The question appears on a card. A prep timer counts down before recording starts; the default is 30 seconds, you can skip it, and you can edit it to any length."
+        },
+        {
+          "title": "2 — Answer in the window",
+          "body": "Recording starts when prep ends. The answer timer runs the window — 90 seconds by default — and the take stops on its own when it reaches zero. Stop early if you have finished."
+        },
+        {
+          "title": "3 — Replay and retake",
+          "body": "Watch the take straight back. Retake the ones that missed, keep the ones that landed, then download the recording of the ones you keep as a playable file with a matching extension."
+        },
+        {
+          "title": "4 — Rate it yourself",
+          "body": "At the end, check your answer against the STAR method and write the next steps you want before the next question. The report exports with those answers — no score is invented for you."
+        }
+      ]
+    },
+    {
+      "id": "what-this-tool-does-not-cover",
+      "title": "What this tool does not cover",
+      "body": "Honest limits, so nothing on this page is a promise the tool cannot keep. This section keeps only what the product leaves out by choice; where the tool runs and the limits that follow from it are described on the mock interview page.",
+      "items": [
+        {
+          "title": "No AI feedback or scoring",
+          "body": "There is no score, no grade and no model reading your take. You rate yourself against the STAR checklist and write your own next steps."
+        },
+        {
+          "title": "No employer link or invitation",
+          "body": "You cannot start an employer's HireVue session here, and nothing you record reaches a recruiter or any hiring platform."
+        },
+        {
+          "title": "No uploaded media",
+          "body": "Recordings stay in your browser and are cleared when you close or clear the session. Nothing is sent to a server for processing."
+        },
+        {
+          "title": "No saved history without Pro",
+          "body": "The free practice has no sign-up and no stored history. Pro keeps your custom question sets and progress history — media is never part of that plan."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can this site take a real HireVue assessment for me?",
+      "answer": "No. An assessment is sent by an employer and completed on HireVue's platform; nothing you do here reaches them. This site is an independent practice tool with no affiliation to HireVue or any hiring platform."
+    },
+    {
+      "question": "What is the STAR method?",
+      "answer": "STAR stands for situation, task, action and result — a four-part structure for a timed answer. State the situation briefly, your task, the action you took, then the measurable result. It keeps a one-minute answer from wandering."
+    },
+    {
+      "question": "How long should my recorded answer be?",
+      "answer": "Set the answer timer to the limit in your invitation. HireVue's candidate guide says responses are normally around three minutes; many employers use shorter windows. Practice at the length you will actually be given."
+    },
+    {
+      "question": "Does my recording get uploaded anywhere?",
+      "answer": "No. Your browser records with your camera and microphone, keeps the file on your device and lets you replay or download it. Closing the session clears the takes. Nothing is sent to a server."
+    },
+    {
+      "question": "Do I need an account or a subscription?",
+      "answer": "No. Practice is free with no sign-up — one question or three, as often as you like, without creating an account. Pro is optional and only adds saved question sets and progress history."
+    },
+    {
+      "question": "What if my browser blocks the camera?",
+      "answer": "Use the timed text practice: the same countdowns and question card with type your answer instead of video. It works when a camera or microphone is unavailable, and you can retry the camera whenever you are ready."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://videointerviewpractice.com/hirevue-practice/#app",
+    "name": "Video Interview Practice",
+    "url": "https://videointerviewpractice.com/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern browser",
+    "browserRequirements": "Requires a camera and microphone for video practice; timed text practice works without them.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice",
+      "url": "https://videointerviewpractice.com/"
+    }
+  }
+}

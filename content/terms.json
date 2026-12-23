@@ -1,0 +1,64 @@
+{
+  "title": "Terms of Use — Video Interview Practice",
+  "description": "The terms that apply when you practice mock video interviews on Video Interview Practice and subscribe to Pro or Prep Pass.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Video Interview Practice. By using the site, you agree to them.",
+  "ctas": [
+    {
+      "label": "Back to practice",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Video Interview Practice is an independent site run by its owner. It lets you run a timed mock video interview in your browser: a question card with prep and answer countdowns, recording and playback of each take, and a downloadable practice report. The tool is designed for practicing for an asynchronous interview, where you record answers on camera with no interviewer present. Practice questions include behavioral questions by role and competency."
+    },
+    {
+      "id": "no-affiliation",
+      "title": "No employer affiliation",
+      "body": "We are not affiliated with any employer, hiring platform, or assessment provider. Company and product names used on this site, including in [practice for HireVue-style interviews](/hirevue-practice/), are descriptive references and not endorsements. Questions written here are our own and are not actual questions from any employer."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for genuine interview practice. Don't upload unlawful material, attempt to break other users' accounts, or resell access. Your recordings are made locally in your browser and are your responsibility once downloaded; we never receive them."
+    },
+    {
+      "id": "accounts-and-plans",
+      "title": "Accounts and paid plans",
+      "body": "The core practice tool is free and anonymous, with no account required. Optional paid plans add saved question sets and progress history, as described on [pricing](/pricing/). Plan limits, prices and billing periods are shown at checkout and in the pricing page; you pay for what is listed there and nothing else."
+    },
+    {
+      "id": "disclaimer",
+      "title": "Disclaimers and liability",
+      "body": "The site is provided as-is. We don't promise any hiring outcome, interview pass, or score, and we don't provide AI answer scoring or human coaching. To the extent permitted by law, we are not liable for losses arising from use of the site or from interview results you receive. Questions about these terms go through the [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who operates Video Interview Practice?",
+      "answer": "An independent site run by its owner. It is not affiliated with any employer or hiring platform, and it does not share your practice recordings with anyone, because recordings never leave your browser."
+    },
+    {
+      "question": "Do these terms cover my recordings?",
+      "answer": "Your recordings stay on your device unless you download or share them yourself. We never upload them, so we cannot access, review or restore them. Deleting a session removes the takes permanently."
+    },
+    {
+      "question": "Can the terms change?",
+      "answer": "Yes. Material changes will be reflected on this page with an updated date. Continued use of the site after a change means you accept the revised terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use — Video Interview Practice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice",
+      "url": "https://videointerviewpractice.com/"
+    }
+  }
+}

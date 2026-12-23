@@ -1,0 +1,195 @@
+{
+  "title": "Video Interview Practice — Free Browser Mock Studio",
+  "description": "Practise video interview questions on camera for free: timed prep and answer countdowns, recording playback, retakes, and a downloadable STAR report.",
+  "h1": "Video Interview Practice",
+  "heroText": "A free mock interview studio that runs in your browser: pick a question, answer on camera, then watch the take and download the playable file. Nothing is recorded anywhere but your own device, and no account is needed to practise.",
+  "ctas": [
+    {
+      "label": "Start a mock interview",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try a no-camera sample",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-practice",
+      "title": "How to practise",
+      "body": "A full run is three questions with 30 seconds of prep and 90 seconds to answer, or one question if you want a single take. You can skip the prep, stop early, and the timer stops itself at zero.",
+      "steps": [
+        {
+          "title": "Answer on camera",
+          "body": "The question card shows one question at a time. Your prep countdown runs first, then the recording. Retake any answer you are not happy with."
+        },
+        {
+          "title": "Replay and retake",
+          "body": "Each take plays back in the page. Retake as often as you like, then download the file you want to keep with a matching extension."
+        },
+        {
+          "title": "Rate yourself and export",
+          "body": "The STAR checklist asks you to rate your own answer — Situation, Task, Action, Result — and the report shows how long each answer took, with next steps. There is no scoring."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-local-recording",
+      "title": "Local recording, nothing uploaded",
+      "body": "Your camera and microphone are read and recorded by your browser on your device, and your takes are played back and downloaded from there. Leave the page and the camera stops.",
+      "items": [
+        {
+          "title": "Asked before the camera is on",
+          "body": "The studio explains what it will record before you click enable, and asks your browser for permission only then."
+        },
+        {
+          "title": "Delete in one click",
+          "body": "Clear session removes every take kept in this browser. Leaving a run with a take still unsaved asks you first."
+        }
+      ]
+    },
+    {
+      "id": "fallbacks-and-limits",
+      "title": "No camera, no problem",
+      "body": "If you deny camera access, have no device, or your browser cannot record, the same timers run a text practice instead: read the question, answer out loud or in notes, and check yourself against the checklist.",
+      "items": [
+        {
+          "title": "Retry when you want",
+          "body": "Each failed attempt offers a retry with a clear message about what happened."
+        }
+      ]
+    },
+    {
+      "id": "questions-by-role",
+      "title": "Questions by role and competency",
+      "body": "Original practice sets cover general, engineering, sales, and customer support interviews, plus common behavioural competencies. Shuffle them or paste your own — [see the mock video interview page](/mock-video-interview/) for the full list and deep links into practice.",
+      "table": {
+        "caption": "Original question sets in the studio",
+        "columns": [
+          "Set",
+          "What it covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "General",
+              "Common opener and closing questions every interview uses."
+            ]
+          },
+          {
+            "cells": [
+              "Engineering",
+              "Technical and collaboration questions for engineering roles."
+            ]
+          },
+          {
+            "cells": [
+              "Sales",
+              "Pipeline, quota and objection questions for sales roles."
+            ]
+          },
+          {
+            "cells": [
+              "Customer support",
+              "Ticket, escalation and empathy questions for support roles."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "pro-saves",
+      "title": "Pro keeps your sets and history",
+      "body": "Practice itself stays free, with no cap on sessions. The paid plans keep what you build: Pro saves 20 custom question sets and 12 months of practice history, at $6 a month or $60 a year. The Prep Pass is $12 once for 30 days, with one month of history. Media is never saved — only your question sets and progress. [See the pricing page](/pricing/) for what each plan includes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free?",
+      "answer": "Yes. Practice is free and anonymous, with no account and no paywall. The free plan covers every question set, every take, and every download."
+    },
+    {
+      "question": "Where are my takes stored?",
+      "answer": "In your browser on your own device. Clear session deletes them at any time, and no audio or video ever leaves your device."
+    },
+    {
+      "question": "What if I have no camera?",
+      "answer": "The studio falls back to timed text practice with the same prep and answer countdowns, so you can still rehearse and check your answers."
+    },
+    {
+      "question": "Do you score my answers?",
+      "answer": "No. There is no AI scoring or grading. You rate yourself against the STAR checklist and export what you produced."
+    },
+    {
+      "question": "Can I use my own questions?",
+      "answer": "Yes. Paste any question into the studio, or randomise the built-in sets. Pro saves your custom sets so they are waiting next time."
+    },
+    {
+      "question": "How long do I keep my takes?",
+      "answer": "As long as you want them in this browser — until you clear session or switch devices. Download the file to keep it anywhere you like."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Video Interview Practice",
+    "description": "Practise video interview questions on camera for free: timed prep and answer countdowns, recording playback, retakes, and a downloadable STAR report.",
+    "url": "https://videointerviewpractice.com/",
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Practice is free and anonymous, with no account and no paywall. The free plan covers every question set, every take, and every download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are my takes stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In your browser on your own device. Clear session deletes them at any time, and no audio or video ever leaves your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I have no camera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The studio falls back to timed text practice with the same prep and answer countdowns, so you can still rehearse and check your answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you score my answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no AI scoring or grading. You rate yourself against the STAR checklist and export what you produced."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own questions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste any question into the studio, or randomise the built-in sets. Pro saves your custom sets so they are waiting next time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I keep my takes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As long as you want them in this browser — until you clear session or switch devices. Download the file to keep it anywhere you like."
+          }
+        }
+      ]
+    }
+  }
+}
