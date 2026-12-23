@@ -270,7 +270,7 @@ export default function MockInterviewStudio({
   const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
   const total = phase === "prep" ? prepUsed : answerSeconds;
   const state =
-    phase === "idle" ? "idle" : phase === "review" ? (exported ? "success" : "result") : "working";
+    phase === "idle" ? "idle" : phase === "review" ? "success" : "working";
 
   return (
     <div
