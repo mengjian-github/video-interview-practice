@@ -36,7 +36,6 @@ export default function MockInterviewStudio({
   const [ratings, setRatings] = useState<Rating>(ZERO_RATING);
   const [exported, setExported] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   const streamRef = useRef<MediaStream | null>(null);
@@ -141,7 +140,6 @@ export default function MockInterviewStudio({
     }
     setError(null);
     setExported(false);
-    setBusy(true);
     let useCamera = mode === "camera";
     if (useCamera) {
       try {
@@ -172,7 +170,6 @@ export default function MockInterviewStudio({
     } else {
       setFallback(false);
     }
-    setBusy(false);
     setPrepUsed(prepSeconds);
     setPhase("prep");
     phaseRef.current = "prep";
