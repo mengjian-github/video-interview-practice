@@ -3,6 +3,14 @@
    page components add their own rules further down. The layout kit
    (app/frame.css) sets the page's lines, spacing scale and type scale. */
 
+/* The hero H1 keeps its long title on whole words: the kit's shared
+   `overflow-wrap: anywhere` squeezed "Video Interview Practice" to one
+   or two characters a line at 390px, so the heading breaks at word
+   boundaries instead (prose keeps the kit's rule). */
+.ss-hero-head > h1 {
+  overflow-wrap: break-word;
+}
+
 :root {
   /* Brand: ink green stage, warm ivory ground, deep teal actions. */
   --color-stage: #14231f;
