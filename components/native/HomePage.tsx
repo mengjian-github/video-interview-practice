@@ -1,0 +1,83 @@
+import { HeroTool, ToolFrame, Section, Points, Cards, Faq, Closing, inline } from "../Layout";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import MockInterviewStudio from "./MockInterviewStudio";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { PageContent, PageSection } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import type { Route } from "@/lib/content";
+
+/** Render one approved copy section: prose first, then its items, steps or table, in the copy's order. */
+export function CopySection({ section, level }: { section: PageSection; level?: 2 | 3 }) {
+  return (
+    <Section id={section.id} title={section.title} lead={undefined} level={level}>
+      {section.body ? <div>{inline(section.body)}</div> : null}
+      {section.items?.length ? (
+        section.items.length >= 3 && !section.body ? (
+          <Cards>
+            {section.items.map((item, index) => (
+              <article key={index} className="ss-card">
+                <h3>{item.title}</h3>
+                <p>{inline(item.body)}</p>
+              </article>
+            ))}
+          </Cards>
+        ) : (
+          <Points items={section.items.map((item, index) => ({ key: String(index), title: item.title, text: inline(item.body) }))} />
+        )
+      ) : null}
+      {section.steps?.length ? (
+        <Points ordered items={section.steps.map((step, index) => ({ key: String(index), title: step.title, text: inline(step.body) }))} />
+      ) : null}
+      {section.table ? (
+        <div className="ss-scroll">
+          <table>
+            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+            <thead>
+              <tr>{section.table.columns.map((column, index) => <th key={index} scope="col">{column}</th>)}</tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row, index) => (
+                <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
+export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const strings = uiStringsFor("en");
+  const last = content.sections[content.sections.length - 1];
+  const actionLabel = content.ctas[0]?.label ?? "Start a mock interview";
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <HeroTool id="studio" title={content.h1} intro={content.heroText}>
+          <ToolFrame id="studio-frame" label={strings["studio.frameLabel"]} state="idle">
+            <MockInterviewStudio strings={strings} toolSectionId="studio" />
+          </ToolFrame>
+        </HeroTool>
+        {content.sections.map((section) => (
+          <CopySection key={section.id} section={section} />
+        ))}
+        {content.faq?.length ? (
+          <Section id="faq" title="Frequently asked questions">
+            <Faq items={content.faq.map((entry, index) => ({ key: String(index), question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+        {last ? (
+          <Closing
+            id="start"
+            title="Start your first mock interview"
+            line="Everything runs in this tab — no sign-up, nothing uploaded."
+            action={<a className="ss-primary" href="#studio">{actionLabel}</a>}
+          />
+        ) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

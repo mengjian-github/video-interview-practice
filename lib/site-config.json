@@ -1,0 +1,1316 @@
+{
+  "title": "Video Interview Practice",
+  "description": "Practice video interviews in your browser: timed questions, camera recording, replay, STAR self-rating and a downloadable report. No sign-up; recordings stay on your device.",
+  "brandName": "Video Interview Practice",
+  "domain": "videointerviewpractice.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Video Interview Practice — Free Browser Mock Studio",
+      "description": "Practise video interview questions on camera for free: timed prep and answer countdowns, recording playback, retakes, and a downloadable STAR report.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7eabf7b01d771d4796c3b3b86b0dddb94b6252ade88af8342c9f50de09f48cb4",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f8fd836d38083a6a438e600ea084e02b53b98113e8ffdbdf167258181a0b24fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/mock-video-interview/",
+      "contentKey": "mock-video-interview",
+      "title": "Mock Video Interview — Timed Practice in Your Browser",
+      "description": "Run a mock video interview with a question card, prep and answer timers, recording and playback. Free, private, in your browser — nothing is uploaded.",
+      "index": true,
+      "canonical": "/mock-video-interview/",
+      "navLabel": "Mock Interview",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/mock-video-interview/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9720cee8867fdb07b06fbcb38aad1873132a1fc1e0a9edcb2f8449ede13e90ab",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a16d2a0da9dcc3c930a5b31dd1d1fc5256711b2f3eb2715c092c23e126e1efff",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Free Practice and Pro Saves",
+      "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6 a month, or $12 for a 30-day Prep Pass.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fc82154c2a765ac54d5c0e201fd0c81f8bd655edc002e4b7a01ea82195812a49",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f9797acee91fe0bca09ac34c9af5a6a1041100f6ca345c426dd7f1bbabe267bb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/hirevue-practice/",
+      "contentKey": "hirevue-practice",
+      "title": "HireVue Practice — Independent Timed Video Practice",
+      "description": "Practise a one-way video interview on your own terms: timed prep and answer countdowns, camera preview, retakes and a downloadable report. Free, in your browser.",
+      "index": true,
+      "canonical": "/hirevue-practice/",
+      "navLabel": "HireVue Practice",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hirevue-practice/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f5788103cd4e5a1715da45b438d69c5ae4e1232f5a9b8e19d25ae7d0a8b5d997",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8cd61803976eab26b18d6eec6357d75e627f247ba2f08d951aa0051fe09a4dcb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Video Interview Practice",
+      "description": "Write to Video Interview Practice about a wrong result, a missing feature, a billing question or a privacy request. Every message from the form is read.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "373d3bcae087d331a2a2478854bd5f85089cf96707da08b0c83bc82f6b546007",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:02d54b2113b526b79c73c6765bc5bfb8e3bc18393d2d24ef599bf48759549bac",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Video Interview Practice",
+      "description": "What Video Interview Practice records, what it stores on your device, and what it never does with your recordings. Written in plain English.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bd64a53cba1f16d42a29ec4dabd173845fc699af64eed529ea61fa669370472c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Video Interview Practice",
+      "description": "The terms that apply when you practice mock video interviews on Video Interview Practice and subscribe to Pro or Prep Pass.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d7d3bf10f3a04feabdb29e743a0b3ae74efb2cb0e811c0ccf58c54eed56910a4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Video Interview Practice",
+      "description": "How Video Interview Practice uses cookies: what is stored in your browser, why, and how to clear it.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Video Interview Practice",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3ea0b191e3ae1f5f4c00cfa8f10735c7529eba288b6b50d58e6319f770f21a99",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds — Video Interview Practice",
+      "description": "Billing and refunds for Video Interview Practice plans: what you pay, how to cancel, and how to request a refund.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds — Video Interview Practice",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bbede142b47089b0d8d6b8972ad60a9a0b897d01f14128cffee7aa81c0afe028",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Mock Interview",
+          "href": "/mock-video-interview/"
+        },
+        {
+          "label": "HireVue Practice",
+          "href": "/hirevue-practice/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#f6f2e9",
+    "surface": "#ffffff",
+    "text": "#17211f",
+    "accent": "#0f766e",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A stage band under the header carrying the tool, then a sing",
+    "navigationModel": "Mark and wordmark at the left, four page links grouped with",
+    "heroComposition": "One compact tool title line on the ink-green stage, the full",
+    "radiusFamily": "Workbench and plan cards 16px, controls and buttons 10px, sm",
+    "buttonGeometry": "Primary 52px filled coral with white label at 10px radius; s",
+    "surfaceTreatment": "Flat tonal steps only: ink-green stage field, white workbenc",
+    "backgroundTexture": "None; the only repeated graphic is the code-drawn countdown",
+    "dataDisplay": "Durations and countdowns as tabular figures beside their rin",
+    "iconLanguage": "20px grid, 2px rounded strokes, functional only: record, pla",
+    "sectionSequence": [
+      "stage-title-and-workbench",
+      "short-answer",
+      "how-to-practise-three-beats",
+      "what-stays-local",
+      "no-camera-fallback",
+      "question-sets-table",
+      "one-line-of-pro",
+      "questions",
+      "closing-verb"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "countdown ring sweeping once per second",
+      "timecode ticking while recording",
+      "result rows arriving with a 200ms lift"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f6f2e9",
+      "surface": "#ffffff",
+      "text": "#17211f",
+      "accent": "#0f766e",
+      "secondary": "#14231f",
+      "gradient": {
+        "angle": 180,
+        "from": "#dae3da",
+        "to": "#b1cdc4"
+      },
+      "font": "'Public Sans', system-ui, sans-serif",
+      "headingFont": "'Source Serif 4', Georgia, serif"
+    },
+    "variantDefaults": {
+      "hero": "Tool pages carry one compact single-line title at the left c",
+      "tool": "One bounded white workbench across the content width: camera",
+      "primary": "52px filled deep teal #0F766E, white label, 10px radius; not",
+      "secondary": "44px white with 2px ink border; hover tints the stone well a",
+      "table": "One ink rule under the header, even rows tinted with the sto",
+      "cards": "Frameless definition rows: heading above one sentence, equal",
+      "faq": "Single column, question above answer, no boxes, no rules.",
+      "actions": "One underlined tool-verb link back to this page's #tool, 44p",
+      "toast": "One live role=status line at the workbench's bottom edge nam"
+    },
+    "aestheticDirection": "ink & ivory interview stage",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.4,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The clock starts when you do.",
+      "lede": "Pick a question, answer on camera, replay the take and take the report with you — nothing leaves your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line-tool-title",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "stage-workbench",
+          "capability": "mock-interview-studio"
+        },
+        {
+          "type": "toast",
+          "label": "studio status line"
+        },
+        {
+          "type": "prose",
+          "variant": "short-answer",
+          "source": "opening"
+        },
+        {
+          "type": "steps",
+          "variant": "three-beats",
+          "source": "how-to-practice"
+        },
+        {
+          "type": "cards",
+          "variant": "frameless-rows",
+          "source": "privacy-and-local-recording"
+        },
+        {
+          "type": "cards",
+          "variant": "frameless-rows",
+          "source": "fallbacks-and-limits"
+        },
+        {
+          "type": "table",
+          "variant": "ink-rule-table",
+          "source": "questions-by-role",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "variant": "one-line-offer",
+          "source": "pro-saves"
+        },
+        {
+          "type": "faq",
+          "variant": "plain-dl"
+        },
+        {
+          "type": "actions",
+          "variant": "closing-verb",
+          "label": "Start a mock interview"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/mock-video-interview/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line-tool-title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage-workbench",
+            "capability": "mock-interview-studio"
+          },
+          {
+            "type": "toast",
+            "label": "studio status line"
+          },
+          {
+            "type": "prose",
+            "variant": "short-answer",
+            "source": "opening"
+          },
+          {
+            "type": "table",
+            "variant": "ink-rule-table",
+            "source": "mock-formats",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "role-question-sets"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "review-and-star-checklist"
+          },
+          {
+            "type": "media",
+            "variant": "unframed-figure",
+            "source": "review-and-star-checklist"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "browser-fallbacks"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-verb",
+            "label": "Start a mock interview"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/hirevue-practice/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line-tool-title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage-workbench",
+            "capability": "mock-interview-studio"
+          },
+          {
+            "type": "toast",
+            "label": "studio status line"
+          },
+          {
+            "type": "prose",
+            "variant": "short-answer",
+            "source": "opening"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "official-vs-independent"
+          },
+          {
+            "type": "table",
+            "variant": "ink-rule-table",
+            "source": "typical-questions",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "variant": "three-beats",
+            "source": "timed-studio-walkthrough"
+          },
+          {
+            "type": "media",
+            "variant": "unframed-figure",
+            "source": "timed-studio-walkthrough"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "what-this-tool-does-not-cover"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-verb",
+            "label": "Start a mock interview"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing-head",
+            "emphasis": "lead"
+          },
+          {
+            "type": "table",
+            "variant": "plan-cards",
+            "source": "plans",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "table",
+            "variant": "ink-rule-table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "plain-dl",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line-page-title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "quiet",
+            "source": "what-we-cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line-tool-title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage-workbench",
+            "capability": "mock-interview-studio"
+          },
+          {
+            "type": "toast",
+            "label": "studio status line"
+          },
+          {
+            "type": "prose",
+            "variant": "short-answer",
+            "source": "opening"
+          },
+          {
+            "type": "steps",
+            "variant": "three-beats",
+            "source": "how-to-practice"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "privacy-and-local-recording"
+          },
+          {
+            "type": "cards",
+            "variant": "frameless-rows",
+            "source": "fallbacks-and-limits"
+          },
+          {
+            "type": "table",
+            "variant": "ink-rule-table",
+            "source": "questions-by-role",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "variant": "one-line-offer",
+            "source": "pro-saves"
+          },
+          {
+            "type": "faq",
+            "variant": "plain-dl"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-verb",
+            "label": "Start a mock interview"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "mock-interview-studio",
+      "title": "Timed mock interview studio",
+      "jtbd": "Runs a timed mock interview in the browser: a question card with prep and answer countdowns records, replays and lets you retake the take, download it as a playable file, then rate it with a STAR checklist and export the report.",
+      "inputs": [
+        {
+          "id": "question-set",
+          "kind": "select",
+          "label": "Question set",
+          "required": true,
+          "options": [
+            {
+              "value": "general",
+              "label": "General"
+            },
+            {
+              "value": "engineering",
+              "label": "Engineering"
+            },
+            {
+              "value": "sales",
+              "label": "Sales"
+            },
+            {
+              "value": "support",
+              "label": "Customer support"
+            },
+            {
+              "value": "custom",
+              "label": "Custom"
+            }
+          ]
+        },
+        {
+          "id": "custom-question",
+          "kind": "text",
+          "label": "Your own question",
+          "placeholder": "Paste a question to answer instead"
+        },
+        {
+          "id": "prep-seconds",
+          "kind": "number",
+          "label": "Prep seconds",
+          "required": true
+        },
+        {
+          "id": "answer-seconds",
+          "kind": "number",
+          "label": "Answer seconds",
+          "required": true
+        },
+        {
+          "id": "camera-enabled",
+          "kind": "select",
+          "label": "Practice mode",
+          "required": true,
+          "options": [
+            {
+              "value": "camera",
+              "label": "Camera"
+            },
+            {
+              "value": "text",
+              "label": "Text practice"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Replayable take, timings, STAR self-rating and a downloadable report",
+        "description": "Each answer's duration, the recorded file with a matching extension, the STAR self-rating, and a report the visitor downloads."
+      },
+      "acceptance": [
+        {
+          "id": "grant-record-replay",
+          "given": {
+            "question-set": "general",
+            "prep-seconds": "30",
+            "answer-seconds": "90",
+            "camera-enabled": "camera"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "prep"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "deny-falls-back",
+          "given": {
+            "question-set": "general",
+            "prep-seconds": "30",
+            "answer-seconds": "90",
+            "camera-enabled": "text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "text practice"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "stop-early",
+          "given": {
+            "question-set": "general",
+            "prep-seconds": "30",
+            "answer-seconds": "90",
+            "camera-enabled": "camera"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "take"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "clear-session",
+          "given": {
+            "question-set": "custom",
+            "custom-question": "Tell me about a time you disagreed with a teammate.",
+            "prep-seconds": "30",
+            "answer-seconds": "90",
+            "camera-enabled": "text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "start"
+            }
+          ]
+        },
+        {
+          "id": "export-report",
+          "given": {
+            "question-set": "general",
+            "prep-seconds": "30",
+            "answer-seconds": "90",
+            "camera-enabled": "text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "report"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Runs entirely in this browser. getUserMedia and MediaRecorder keep every take on the device; nothing is uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Runs a timed mock interview in the browser: a question card with prep and answer countdowns records, replays and lets you retake the take, download it as a playable file, then rate it with a STAR checklist and export the report."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "8a89aeaad65ad49ab9dc2bf53c5ae006a3eaf1aaca9d3aa8b76407d4c0db18bc",
+  "assetPlan": [
+    {
+      "path": "/images/entities/general.svg",
+      "subject": "General",
+      "purpose": "",
+      "alt": "General",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "General",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/engineering.svg",
+      "subject": "Engineering",
+      "purpose": "",
+      "alt": "Engineering",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Engineering",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sales.svg",
+      "subject": "Sales",
+      "purpose": "",
+      "alt": "Sales",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sales",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/customer-support.svg",
+      "subject": "Customer support",
+      "purpose": "",
+      "alt": "Customer support",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Customer support",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-quick.svg",
+      "subject": "Quick run",
+      "purpose": "",
+      "alt": "Quick run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-quick",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/format-full.svg",
+      "subject": "Full run",
+      "purpose": "",
+      "alt": "Full run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "format-full",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/role-general.svg",
+      "subject": "General",
+      "purpose": "",
+      "alt": "General",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "role-general",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/role-engineering.svg",
+      "subject": "Engineering",
+      "purpose": "",
+      "alt": "Engineering",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "role-engineering",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/role-sales.svg",
+      "subject": "Sales",
+      "purpose": "",
+      "alt": "Sales",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "role-sales",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/role-support.svg",
+      "subject": "Customer support",
+      "purpose": "",
+      "alt": "Customer support",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "role-support",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro-yearly.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-prep-pass.svg",
+      "subject": "Prep Pass (30 days)",
+      "purpose": "",
+      "alt": "Prep Pass (30 days)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-prep-pass",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/what-it-is.svg",
+      "subject": "What it is",
+      "purpose": "",
+      "alt": "What it is",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "What it is",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/who-sets-the-questions-and-timers.svg",
+      "subject": "Who sets the questions and timers",
+      "purpose": "",
+      "alt": "Who sets the questions and timers",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Who sets the questions and timers",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/how-long-a-recorded-answer-runs.svg",
+      "subject": "How long a recorded answer runs",
+      "purpose": "",
+      "alt": "How long a recorded answer runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "How long a recorded answer runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-your-recording-goes.svg",
+      "subject": "Where your recording goes",
+      "purpose": "",
+      "alt": "Where your recording goes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where your recording goes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/whether-you-are-affiliated.svg",
+      "subject": "Whether you are affiliated",
+      "purpose": "",
+      "alt": "Whether you are affiliated",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Whether you are affiliated",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F6F2E9;--surface:#FFFFFF;--text:#17211F;--accent:#0F766E;--stage:#14231F;--line:#D9D2C2;--on-accent:#FFFFFF;--stone:#EDE7DA;--error:#B4231A;--radius-lg:16px;--radius:10px;--radius-sm:4px;--font-display:'Source Serif 4',Georgia,serif;--font-body:'Public Sans',system-ui,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nbody{margin:0}\nh1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);height:52px;padding:0 26px;font-size:17px;font-weight:600;cursor:pointer}\n.ss-primary:hover{background:#0B5B55}\n.ss-primary:active{background:#084741;transform:translateY(1px)}\n.ss-primary[aria-disabled=true]{background:#A9D3CE;color:#123F3B;cursor:not-allowed}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--stage);border-radius:var(--radius);height:44px;padding:0 20px;font-size:16px;cursor:pointer}\n.ss-secondary:hover{background:var(--stone);border-color:var(--accent)}\n.ss-tool{background:var(--surface);border-radius:var(--radius-lg);border:2px solid var(--line)}\n.ss-tool input,.ss-tool select,.ss-tool textarea{font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--stage);border-radius:var(--radius);height:48px;padding:0 14px}\n.ss-tool textarea{height:auto;padding:12px 14px;line-height:1.5}\n.ss-tool input:hover,.ss-tool select:hover,.ss-tool textarea:hover{border-color:var(--accent)}\n.timer-ring{position:relative;width:96px;height:96px}\n.timer-ring svg{transform:rotate(-90deg)}\n.timer-ring .track{fill:none;stroke:var(--stone);stroke-width:10}\n.timer-ring .prog{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round}\n.timer-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.stage{background:var(--stage);color:#FFFFFF}\n.figure-band{display:block;width:100%;height:auto}\nfigcaption{font-size:14px;color:#3F4B45;margin-top:10px}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "mock-interview-studio"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Practice",
+      "links": [
+        {
+          "label": "Mock Interview",
+          "href": "/mock-video-interview/"
+        },
+        {
+          "label": "HireVue Practice",
+          "href": "/hirevue-practice/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Video Interview Practice is an independent site. It is not affiliated with, endorsed by, or sponsored by any employer or interview platform, including HireVue. Practice runs in your browser; recordings never leave your device. Self-ratings are your own, not professional advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-1LTH7MHRRZ",
+    "clarity": "zxkk67ycg6",
+    "gtm": "GTM-M934FG9H",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "videointerviewpractice.com"
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Pricing — Free Practice and Pro Saves",
+  "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6 a month, or $12 for a 30-day Prep Pass.",
+  "h1": "Pricing: free practice, Pro saves",
+  "heroText": "Everything you need to rehearse is free, with no cap on sessions: try the [mock interview studio](/mock-video-interview/) without a sign-up and without a card. The plans below are for job seekers who want their own question sets and their progress kept between visits.",
+  "ctas": [
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link",
+      "product": "pro"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link",
+      "product": "pro-yearly"
+    },
+    {
+      "label": "Buy the Prep Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link",
+      "product": "prep-pass"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick a plan by what you want kept, not by what you can run — every plan runs the same practice.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "No sign-up, no card. Recordings stay on your device until you clear them, and nothing is saved between visits."
+        },
+        {
+          "title": "Pro — $6 a month",
+          "body": "For steady preparation. Your custom question sets (up to 20) and 12 months of progress history are saved to your account, with no cap on practice sessions."
+        },
+        {
+          "title": "Pro yearly — $60 a year",
+          "body": "The same saves for a year at $5 a month equivalent — save about 17% against paying monthly."
+        },
+        {
+          "title": "Prep Pass (30 days) — $12",
+          "body": "A pass covering 30 access days for one interview deadline: the same 20 saved question sets and a month of progress history, expiring after 30 days."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One table, every difference between them.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Plan",
+          "Price",
+          "Billed",
+          "Saved question sets",
+          "Progress history",
+          "Practice sessions",
+          "Access"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "—",
+              "None",
+              "None",
+              "No cap",
+              "Ongoing"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$6",
+              "Monthly",
+              "20",
+              "12 months",
+              "No cap",
+              "Ongoing"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$60 ($5/mo equiv.)",
+              "Yearly",
+              "20",
+              "12 months",
+              "No cap",
+              "Ongoing"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Prep Pass (30 days)",
+              "$12",
+              "Once",
+              "20",
+              "1 month",
+              "No cap",
+              "30 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-prep-pass",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How billing, cancelling and refunds work. Anything else, [write to us](/contact/).",
+      "items": [
+        {
+          "title": "Can I cancel Pro anytime?",
+          "body": "Yes. Cancel from your account whenever you like; you keep access to your saved question sets and history until the end of the period you have already paid for, then the plan stops renewing."
+        },
+        {
+          "title": "Do you offer refunds?",
+          "body": "Refunds follow the policy on the [refund page](/refund/). If a charge went out in error or the product did not work for you, get in touch and we will make it right."
+        },
+        {
+          "title": "What happens to my saved sets when a plan ends?",
+          "body": "On the monthly or yearly Pro plan, question sets and history are kept on your account and come back if you resubscribe. On a Prep Pass they are kept for the 30 access days and the one month of history the pass covers."
+        },
+        {
+          "title": "Are practice sessions capped on the free plan?",
+          "body": "No — sessions have no cap on every plan, including free. The paid plans never gate the practice itself; they only add saving."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Video Interview Practice",
+            "item": "https://videointerviewpractice.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://videointerviewpractice.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Video Interview Practice",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Prep Pass",
+            "price": "12",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel from your account whenever you like; you keep access until the end of the period you have already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are practice sessions capped on the free plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — sessions have no cap on every plan, including free."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

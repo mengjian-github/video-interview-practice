@@ -1,0 +1,16 @@
+{
+  "name": "Video Interview Practice",
+  "short_name": "Video Interview Practice",
+  "description": "Practice video interviews in your browser: timed questions, camera recording, replay, STAR self-rating and a downloadable report. No sign-up; recordings stay on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f2e9",
+  "theme_color": "#f6f2e9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

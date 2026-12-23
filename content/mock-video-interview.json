@@ -1,0 +1,263 @@
+{
+  "title": "Mock Video Interview — Timed Practice in Your Browser",
+  "description": "Run a mock video interview with a question card, prep and answer timers, recording and playback. Free, private, in your browser — nothing is uploaded.",
+  "h1": "Mock Video Interview",
+  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing.",
+  "ctas": [
+    {
+      "label": "Start a mock interview",
+      "href": "/mock-video-interview/",
+      "primary": true
+    },
+    {
+      "label": "See Pro saves",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "mock-formats",
+      "title": "Two mock interview formats",
+      "body": "Choose the format that matches the time you have. Both use the same recording and playback, so you can switch between them as often as you like.",
+      "items": [
+        {
+          "title": "Quick run: 1 question",
+          "body": "One question, one take. Ideal the night before an interview: warm up your voice, check your framing, and get comfortable talking to a countdown instead of a person."
+        },
+        {
+          "title": "Full run: 3 questions",
+          "body": "Three questions back to back, the way a recorded one way video interview usually works. You answer each one cold, in sequence, which is the part most candidates never rehearse."
+        }
+      ],
+      "table": {
+        "caption": "Default timing for each format",
+        "columns": [
+          "Format",
+          "Questions",
+          "Prep timer",
+          "Answer timer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Quick run",
+              "1",
+              "30 seconds (editable)",
+              "90 seconds (editable)"
+            ],
+            "status": "working",
+            "recordKey": "format-quick",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Full run",
+              "3",
+              "30 seconds per question (editable)",
+              "90 seconds per question (editable)"
+            ],
+            "status": "working",
+            "recordKey": "format-full",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "role-question-sets",
+      "title": "Questions by role",
+      "body": "Question sets are written for four roles, with behavioral questions included in each. Randomize the order for unpredictability, or paste in your own question list and drill exactly the questions you expect.",
+      "table": {
+        "caption": "Sample question from each role set",
+        "columns": [
+          "Role",
+          "Format",
+          "Sample question"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "General",
+              "Behavioral + situational",
+              "Tell me about a time you had to learn something quickly."
+            ],
+            "status": "working",
+            "recordKey": "role-general",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Engineering",
+              "Behavioral + collaboration",
+              "Describe a technical decision you disagreed with and what you did."
+            ],
+            "status": "working",
+            "recordKey": "role-engineering",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Sales",
+              "Persuasion + objection handling",
+              "Walk me through how you turned a hesitant prospect around."
+            ],
+            "status": "working",
+            "recordKey": "role-sales",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Customer support",
+              "Empathy + de-escalation",
+              "How do you handle a customer who is angry before you speak?"
+            ],
+            "status": "working",
+            "recordKey": "role-support",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "review-and-star-checklist",
+      "title": "Review your take",
+      "body": "After each answer the studio shows its duration and plays the recording back. At the end you get a practice report: the questions you faced, how long each answer ran, your ratings and suggested next steps.",
+      "items": [
+        {
+          "title": "STAR checklist, self-rated",
+          "body": "Rate each take yourself on Situation, Task, Action, Result — one box per part, filled in honestly while the take is fresh. No algorithm scores you."
+        },
+        {
+          "title": "Playback first",
+          "body": "Watch yourself before judging yourself. Playback shows the filler words, the rushed opening and the dead air you cannot hear while speaking."
+        },
+        {
+          "title": "Download and retake",
+          "body": "Download the recording of any take as a playable file, redo it as often as you like, and download the finished practice report with it."
+        }
+      ]
+    },
+    {
+      "id": "browser-fallbacks",
+      "title": "If the camera does not cooperate",
+      "body": "The studio explains what the camera permission is for before you enable it, and your browser asks you to confirm.",
+      "items": [
+        {
+          "title": "Practice does not stop",
+          "body": "If you decline permission, have no camera, or use a browser that cannot record, you get the same question card with timed text practice: type your answer against the same countdown."
+        },
+        {
+          "title": "Retry, not dead ends",
+          "body": "Every permission error carries a clear message and a retry. When you leave, the camera and microphone are switched off."
+        },
+        {
+          "title": "Where recordings live",
+          "body": "Recording stays on your device — see how the privacy side of that works on the [home page](/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a full mock video interview take?",
+      "answer": "A full three-question run is roughly six minutes of recording: 30 seconds of preparation and 90 seconds of answer time per question, plus whatever you spend on playback and rating. Most people finish a complete cycle — record, review, retake — in 10 to 15 minutes."
+    },
+    {
+      "question": "Do I need an account to practice?",
+      "answer": "No. Practice is free and anonymous with no cap on sessions, and you never sign in to run an interview. An optional Pro plan exists only if you want your custom question sets and progress history saved across visits; the studio itself works without one."
+    },
+    {
+      "question": "Can I practice for HireVue or other one-way interview platforms?",
+      "answer": "Yes in substance: HireVue-style interviews are recorded one-way takes against a timer, which is exactly what this studio runs. For a page dedicated to that format, see [HireVue Practice — Independent Timed Video Practice](/hirevue-practice/). The site is independent and not affiliated with any employer or hiring platform."
+    },
+    {
+      "question": "Is there any scoring?",
+      "answer": "No. There is no automated scoring and no one rates your answers but you. The practice report records what actually happened — answer durations and your own STAR checklist — so the judgment stays yours, where it does the most good."
+    },
+    {
+      "question": "What happens to my recordings?",
+      "answer": "Recordings are made and kept on your device only. You can replay, retake or download each take, and clearing your session deletes the local takes. The site never uploads your audio or video and there is no account tied to them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mock Video Interview studio",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Video Interview Practice",
+            "item": "https://videointerviewpractice.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mock Video Interview",
+            "item": "https://videointerviewpractice.com/mock-video-interview/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does a full mock video interview take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full three-question run is roughly six minutes of recording: 30 seconds of preparation and 90 seconds of answer time per question, plus playback and rating time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to practice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Practice is free and anonymous with no cap on sessions, and you never sign in to run an interview."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I practice for HireVue or other one-way interview platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HireVue-style interviews are recorded one-way takes against a timer, which is exactly what this studio runs. The site is independent and not affiliated with any employer or hiring platform."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there any scoring?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no automated scoring and no one rates your answers but you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my recordings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recordings are made and kept on your device only. The site never uploads your audio or video."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
