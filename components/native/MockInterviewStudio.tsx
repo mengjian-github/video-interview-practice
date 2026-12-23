@@ -280,7 +280,7 @@ export default function MockInterviewStudio({
 
   const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
   const total = phase === "prep" ? prepUsed : answerSeconds;
-  const state = phase === "idle" ? "idle" : phase === "review" ? "success" : "working";
+  const state = phase === "idle" ? "idle" : "success";
   const busy = phase === "prep" || phase === "answer";
 
   return (
@@ -431,6 +431,11 @@ export default function MockInterviewStudio({
                 : blobUrl || cameraOn
                 ? t["phase.answerHint.camera"]
                 : t["phase.answerHint.text"]}
+            </p>
+            <p className="tool-hint">
+              {mode === "text" || fallback
+                ? t["phase.liveStatus.text"]
+                : t["phase.liveStatus"]}
             </p>
             {(phase === "prep" || mode === "camera") && (
               <div className="tool-preview">

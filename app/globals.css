@@ -1032,9 +1032,11 @@ a:hover {
 /* Chrome bar (SiteChrome.tsx class names) */
 .vip-header-bar {
   max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-5);
-  display: flex; align-items: center; gap: var(--space-6); min-height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-6); min-height: 64px; overflow-x: visible;
 }
-.vip-header .vip-brand span { color: var(--color-ground); white-space: nowrap; min-width: 0; }
+.vip-header .vip-brand { flex: 0 0 auto; min-width: max-content; }
+.vip-header .vip-brand span { color: var(--color-ground); white-space: nowrap; flex: none; overflow-wrap: normal; word-break: normal; }
 .vip-menu-button {
   background: none; border: 1px solid rgba(246,242,233,0.35);
   border-radius: var(--radius-s); color: var(--color-ground); min-width: 44px; min-height: 44px;
@@ -1101,9 +1103,8 @@ a:hover {
 .vip-footer-group h2 { color: var(--color-ground); font-size: 14px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 var(--space-3); }
 
 /* Brand name stays one readable line: the phone row gives it the room it needs. */
-.vip-header .vip-brand span { white-space: nowrap; }
+.vip-header .vip-brand span { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
 @media (max-width: 480px) {
-  .vip-header .vip-brand { min-width: 0; }
   .vip-header .vip-brand span { font-size: 13px; }
   .vip-header-bar { gap: var(--space-2); padding: 0 var(--space-3); }
   .vip-header-end { gap: var(--space-2); }
