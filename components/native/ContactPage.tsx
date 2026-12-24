@@ -23,7 +23,7 @@ export default function ContactPage({ route, content, config }: { route: Route; 
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), path: window.location.pathname }),
       });
       const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
       if (response.ok && data?.ok) {

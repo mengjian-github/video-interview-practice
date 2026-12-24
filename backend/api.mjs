@@ -315,6 +315,17 @@ async function contact(request, env) {
     "SELECT COUNT(*) AS n FROM contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, Date.now() - 3600_000).first();
   if ((recent?.n ?? 0) >= 5) return errorJson("rate_limited", 429, "Too many messages this hour. Try again later.");
+  const name = String(body.name ?? "").trim().slice(0, 200);
+  const path = String(body.path ?? "/contact/").slice(0, 300) || "/contact/";
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+  const payload = JSON.stringify({ name, email: email.slice(0, 200), message });
+  // QA reads the owner's inbox queue from shipsite_contact_messages: id,
+  // path, payload JSON (name, email, message), created_at (unix ms).
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, path, payload, Date.now()).run();
+  // contact_messages keeps the legacy rows and the hourly rate-limit count.
   await env.DB.prepare(
     "INSERT INTO contact_messages (id, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)"
   ).bind(crypto.randomUUID(), email.slice(0, 200), message, ipHash, Date.now()).run();

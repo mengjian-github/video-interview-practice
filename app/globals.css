@@ -5,6 +5,7 @@
 
 :root {
   /* Brand: ink green stage, warm ivory ground, deep teal actions. */
+  --accent: #0f766e;
   --color-stage: #14231f;
   --color-ground: #f6f2e9;
   --color-ground-2: #efe9dc;
@@ -147,26 +148,33 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Primary: one filled hue, kept through every state. */
-.btn-primary {
+/* Primary: one filled hue, kept through every state. The tool's primary action
+   ("Start the interview") carries `btn primary`, so `.primary` is this same
+   filled hue — a tool's one primary action, never a near-white outline. */
+.btn-primary,
+.primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
   border-color: var(--color-accent);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.primary:hover {
   background: var(--color-accent-deep);
   border-color: var(--color-accent-deep);
   color: var(--color-on-accent);
 }
 
-.btn-primary:active {
+.btn-primary:active,
+.primary:active {
   background: #094a45;
   border-color: #094a45;
 }
 
 .btn-primary[aria-disabled="true"],
-.btn-primary:disabled {
+.btn-primary:disabled,
+.primary[aria-disabled="true"],
+.primary:disabled {
   background: var(--color-accent-soft);
   border-color: #bcd6d2;
   color: #2f4a46;
@@ -175,7 +183,9 @@ a:hover {
 }
 
 .btn-primary[aria-disabled="true"]:hover,
-.btn-primary:disabled:hover {
+.btn-primary:disabled:hover,
+.primary[aria-disabled="true"]:hover,
+.primary:disabled:hover {
   background: #d3e4e1;
   border-color: #a9c8c3;
   color: #26403c;
@@ -662,6 +672,34 @@ a:hover {
   color: #ffffff;
 }
 
+/* The one filled primary action of a tool: solid accent, readable on the ivory
+   ground. The button classes carry the colour; --accent is set above, so the
+   rule never falls back to the near-white surface. */
+.btn-primary,
+.primary {
+  background: var(--accent);
+  color: var(--color-on-accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover,
+.primary:hover {
+  background: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
+}
+
+/* The tool's primary action at a narrow width: same solid accent, more
+   breathing room so it stays one unmistakable filled button on a phone. */
+@media (max-width: 480px) {
+  .btn-primary,
+  .primary {
+    min-height: 48px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-size: 16px;
+  }
+}
+
 .menu-toggle {
   display: none;
   margin-left: auto;
@@ -1035,8 +1073,10 @@ a:hover {
   display: flex; align-items: center; justify-content: space-between;
   gap: var(--space-6); min-height: 64px; overflow-x: visible;
 }
-.vip-header .vip-brand { flex: 0 0 auto; min-width: max-content; }
-.vip-header .vip-brand span { color: var(--color-ground); white-space: nowrap; flex: none; overflow-wrap: normal; word-break: normal; }
+.vip-header .vip-brand { flex: 0 1 auto; min-width: 0; }
+/* The brand name is two words: let it wrap to a second line rather than being
+   squeezed to a 13px column by the Menu button beside it. */
+.vip-header .vip-brand span { color: var(--color-ground); white-space: normal; flex: none; overflow-wrap: normal; word-break: normal; }
 .vip-menu-button {
   background: none; border: 1px solid rgba(246,242,233,0.35);
   border-radius: var(--radius-s); color: var(--color-ground); min-width: 44px; min-height: 44px;
@@ -1066,6 +1106,13 @@ a:hover {
 .vip-contact-form .ss-primary {
   justify-self: start;
   min-height: 44px;
+}
+/* The one filled primary action stays a solid accent fill at every width,
+   including the 390px phone row where a transparent Canvas fallback would
+   wash it out to near-white on ivory. */
+.ss-primary {
+  background: var(--accent);
+  color: var(--color-on-accent);
 }
 .vip-contact-form [data-shipsite-status] {
   min-height: 1.4rem;
@@ -1102,10 +1149,12 @@ a:hover {
 .vip-header-end { display: inline-flex; align-items: center; gap: var(--space-3); }
 .vip-footer-group h2 { color: var(--color-ground); font-size: 14px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 var(--space-3); }
 
-/* Brand name stays one readable line: the phone row gives it the room it needs. */
+/* The brand keeps its own readable column: the row lets the nav and the
+   menu button wrap instead of squeezing the name into a 13px ribbon. */
 .vip-header .vip-brand span { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
 @media (max-width: 480px) {
-  .vip-header .vip-brand span { font-size: 13px; }
-  .vip-header-bar { gap: var(--space-2); padding: 0 var(--space-3); }
-  .vip-header-end { gap: var(--space-2); }
+  .vip-header-bar { flex-wrap: wrap; row-gap: var(--space-2); column-gap: var(--space-3); padding: 0 var(--space-3); }
+  .vip-header .vip-brand { flex: 1 0 100%; }
+  .vip-header .vip-brand span { font-size: 15px; }
+  .vip-header-end { gap: var(--space-2); margin-left: auto; }
 }
