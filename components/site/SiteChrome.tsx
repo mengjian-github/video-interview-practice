@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
+import { SiteEvents } from "@/components/SiteEvents";
 
 const SKIP_LABEL = "Skip to content";
 
@@ -26,6 +27,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <header className="vip-header">
+      {/* Every route renders this chrome, so the site's own event kit is mounted here:
+          a page_view (with entrance on the first view of a tab), the tool's task
+          events from ToolFrame's data-state and export on a download press. */}
+      <SiteEvents />
       <a className="vip-skip" href="#main">{SKIP_LABEL}</a>
       <div className="vip-header-bar">
         <Link href="/" className="vip-brand" aria-label={config.brandName}>

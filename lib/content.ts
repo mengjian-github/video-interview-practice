@@ -17,6 +17,12 @@
 // "fs", "path", next/headers, next/server and server-only — the JS admission
 // gate (shared/js-admission.ts) enforces the same boundary on authored code.
 import type { Route, SiteConfig } from "./site-config";
+// Frozen plan copy documents, inlined into the client-safe module tree (the
+// server-only loader cannot reach them without dragging fs into the browser
+// bundle, so the loader reads the JSON and this module owns the .md text).
+import frozenTerms from "../content/terms.frozen.md";
+import frozenCookies from "../content/cookies.frozen.md";
+import frozenRefund from "../content/refund.frozen.md";
 // slug → the icon file the build emitted (a generated mark or a planned icon).
 import entityMarks from "./entity-marks.json";
 
@@ -74,6 +80,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Frozen plan copy (copy-freeze) rendered on the page. */
+  frozen?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
