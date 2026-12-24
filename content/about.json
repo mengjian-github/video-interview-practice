@@ -1,0 +1,81 @@
+{
+  "title": "About Video Interview Practice — Our Browser Studio",
+  "description": "What this video interview practice studio does, how a timed rehearsal runs in your browser, and why recordings never leave your device.",
+  "h1": "About Video Interview Practice",
+  "heroText": "This is a free, anonymous browser studio for the job seeker rehearsing alone: a realistic one-way timed mock video interview that starts in the page — no sign-up, no download, nothing installed. This page explains who it serves, exactly how a practice run works, what happens to your data, and why the timing matters.",
+  "ctas": [
+    {
+      "label": "Open the practice studio",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Questions? Contact us",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-run-works",
+      "title": "How a practice run works",
+      "body": "A rehearsal is a short, repeatable loop. You never leave the page and never create an account to run it.",
+      "items": [
+        {
+          "title": "Pick your questions",
+          "body": "Choose from the role and competency question sets, or paste your own list and drill exactly the questions you expect."
+        },
+        {
+          "title": "Face the question card",
+          "body": "Your question appears on the question card beside a live camera preview, so you can check your framing before the timer starts."
+        },
+        {
+          "title": "Prep timer, then answer timer",
+          "body": "A preparation countdown gives you time to choose your story and plan it, then the answer countdown starts and the studio records in your browser."
+        },
+        {
+          "title": "Replay, retake, download",
+          "body": "Replay each take immediately, redo it as many times as you like, and download the recordings you want to keep."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Where your recordings live",
+      "body": "The privacy boundary is simple: your camera and microphone are read and recorded by your own browser, on your own device. Audio and video are never uploaded for processing — there is no cloud copy of your practice. Camera and microphone tracks stop when you leave the page, and one click on clear session deletes every take from the run."
+    },
+    {
+      "id": "no-camera-fallback",
+      "title": "No camera is not a dead end",
+      "body": "If camera permission is denied, no camera exists on the device, or your browser cannot record video, practice does not stop. The same preparation and answer timers run a text practice fallback instead: the same question card, the same countdowns, your answer typed rather than filmed."
+    },
+    {
+      "id": "star-method",
+      "title": "Practicing behavioral answers with STAR",
+      "body": "The studio is built to make the STAR method concrete. Use the preparation timer to choose one Situation and Task story, plan the Action steps you personally took, and finish with a Result you can state as an outcome. Then rate each take against the STAR checklist in the practice report — honestly, while the take is fresh."
+    },
+    {
+      "id": "why-timing-matters",
+      "title": "Why the timing matters",
+      "body": "The default timers are 30 seconds of preparation and 90 seconds to answer, because that is how the real one-way format runs. Rehearsing against them shows whether your STAR answer actually fits the clock — before the real interview does. The full mock interview format is described on [Mock Video Interview](/mock-video-interview/), and HireVue-style one-way screening rounds on [HireVue Practice](/hirevue-practice/)."
+    },
+    {
+      "id": "start-now",
+      "title": "Start practicing now",
+      "body": "If an interview is on your calendar, the most useful next step is a timed take. Open the [homepage studio](/) and record your first answer, run a [mock video interview](/mock-video-interview/), or drill the one-way format on the [HireVue practice](/hirevue-practice/) page. If you have a question this page does not answer, reach us on the [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there any automated scoring of my answers?",
+      "answer": "No. Nothing grades your answers and no algorithm rates you. The practice report records answer durations and your own STAR checklist, so the judgment stays yours."
+    },
+    {
+      "question": "Do I need to pay or register to practice?",
+      "answer": "No. Practice is free and anonymous, with no sign-up in front of a run. The studio works fully without an account."
+    },
+    {
+      "question": "Is this site affiliated with HireVue or any hiring platform?",
+      "answer": "No. The site is independent and not affiliated with any employer or interview platform. The HireVue practice page simply rehearses the one-way recorded format such platforms use."
+    }
+  ]
+}

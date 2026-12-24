@@ -266,6 +266,17 @@
       "copyContractRef": "copy:bbede142b47089b0d8d6b8972ad60a9a0b897d01f14128cffee7aa81c0afe028",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Video Interview Practice — Our Browser Studio",
+      "description": "What this video interview practice studio does, how a timed rehearsal runs in your browser, and why recordings never leave your device.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-24",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [
@@ -1278,6 +1293,10 @@
       "title": "Site",
       "links": [
         {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
         },
@@ -1298,6 +1317,7 @@
   ],
   "footerNote": "Video Interview Practice is an independent site. It is not affiliated with, endorsed by, or sponsored by any employer or interview platform, including HireVue. Practice runs in your browser; recordings never leave your device. Self-ratings are your own, not professional advice.",
   "contactEmail": "hello@videointerviewpractice.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1305,7 +1325,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-1LTH7MHRRZ",
     "clarity": "zxkk67ycg6",

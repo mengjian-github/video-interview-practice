@@ -1044,6 +1044,11 @@ a:hover {
 .vip-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .vip-footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-ground); font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: var(--space-3); }
 .vip-footer-brand img { width: 28px; height: 28px; border-radius: 7px; }
+/* The footer brand row wraps: the note drops below the name instead of
+   squeezing the brand name into a per-character ribbon at phone widths. */
+.vip-footer-brand { flex-wrap: wrap; }
+.vip-footer-brand .vip-brand { flex: 0 0 auto; }
+.vip-footer-brand .vip-brand span { white-space: nowrap; }
 .vip-footer-note { margin: var(--space-6) 0 0; font-size: 13px; line-height: 1.6; color: rgba(246, 242, 233, 0.6); max-width: 75ch; }
 .vip-footer-copy { margin: var(--space-4) 0 0; font-size: 13px; color: rgba(246, 242, 233, 0.6); }
 
