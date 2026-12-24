@@ -1298,6 +1298,7 @@
   ],
   "footerNote": "Video Interview Practice is an independent site. It is not affiliated with, endorsed by, or sponsored by any employer or interview platform, including HireVue. Practice runs in your browser; recordings never leave your device. Self-ratings are your own, not professional advice.",
   "contactEmail": "hello@videointerviewpractice.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1305,7 +1306,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-1LTH7MHRRZ",
     "clarity": "zxkk67ycg6",

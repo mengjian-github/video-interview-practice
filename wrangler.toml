@@ -61,6 +61,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# Public project id this site is known by (Shipsite relay, product metadata).
+# OWNER_RELAY_SECRET is a Worker secret, never a var.
+SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 
 [[d1_databases]]
 binding = "DB"

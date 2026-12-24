@@ -7,6 +7,12 @@
 // Degraded mode, per backend-contract.md: without GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET the sign-in routes answer the contract's declared
 // errors; without a Stripe key the pay routes answer 503 stripe_not_connected.
+//
+// Relay (POST /api/pay/relay): a fresh, HMAC-SHA256-signed probe from
+// Shipsite's relay verifies this host and project only. It fails closed
+// without OWNER_RELAY_SECRET, answers only the probe (never a mutation),
+// and leaves every event, entitlement and checkout check below untouched.
+import { timingSafeEqual } from "node:crypto";
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const SESSION_COOKIE = "vip_session";
@@ -266,6 +272,74 @@ async function payWebhook(request, env) {
   return json({ received: true });
 }
 
+// ---- Shipsite relay (POST /api/pay/relay) ----
+// Shipsite's relay reaches this Worker to verify that this host and this
+// project belong together before it opens a real relay. It verifies a fresh
+// Stripe-Signature over the raw body with OWNER_RELAY_SECRET, then answers
+// the one probe type it carries — never a mutation. It fails closed when
+// the secret is not on the Worker, and it never touches orders, entitlements
+// or checkout. Real event validation stays in the webhook below, unchanged.
+const RELAY_PROBE_TYPE = "shipsite.relay.probe";
+const RELAY_EXPECTED_PROJECT = "prj_ab25c2bd-330";
+const RELAY_EXPECTED_HOST = "videointerviewpractice.com";
+const RELAY_SIGNATURE_MAX_AGE_S = 300;
+
+function hexEqual(a, b) {
+  const left = Buffer.from(String(a), "utf8");
+  const right = Buffer.from(String(b), "utf8");
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
+async function relaySignatureValid(request, env, rawBody) {
+  // Fail closed: no secret, no relay — a probe can never verify by luck.
+  const secret = env.OWNER_RELAY_SECRET;
+  if (typeof secret !== "string" || secret.length === 0) return false;
+  const header = request.headers.get("Stripe-Signature") ?? "";
+  const parts = new Map();
+  for (const piece of header.split(",")) {
+    const idx = piece.indexOf("=");
+    if (idx > 0) parts.set(piece.slice(0, idx).trim(), piece.slice(idx + 1).trim());
+  }
+  const t = parts.get("t") ?? "";
+  const v1 = (parts.get("v1") ?? "").toLowerCase();
+  if (!/^\d{1,15}$/.test(t) || !/^[0-9a-f]{64}$/.test(v1)) return false;
+  // Freshness first: a signature outside the freshness window is refused
+  // before any digest is computed or compared.
+  const age = Math.abs(Math.floor(Date.now() / 1000) - Number(t));
+  if (age > RELAY_SIGNATURE_MAX_AGE_S) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${rawBody}`));
+  const digest = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return hexEqual(digest, v1);
+}
+
+async function payRelay(request, env) {
+  if (request.method !== "POST") return errorJson("method_not_allowed", 405, "Send a POST.");
+  const rawBody = await request.text();
+  if (!(await relaySignatureValid(request, env, rawBody))) {
+    return errorJson("bad_signature", 403, "Relay signature did not verify.");
+  }
+  let payload;
+  try { payload = JSON.parse(rawBody); } catch { return errorJson("bad_payload", 403, "Relay body is not JSON."); }
+  // Only the signed probe is accepted here, and only the probe's type, project
+  // and host — never a transaction id or data. Every other shape is refused
+  // before any transaction validation, with no business data touched.
+  if (payload?.type !== RELAY_PROBE_TYPE) {
+    return errorJson("unsupported_relay_type", 403, "Only the relay probe is accepted here.");
+  }
+  // Compare against this site's configured project and hostname, never values
+  // inferred from the probe itself.
+  const configuredHost = String(env.SHIPSITE_SITE_DOMAIN ?? RELAY_EXPECTED_HOST).split(",")[0].trim().toLowerCase() || RELAY_EXPECTED_HOST;
+  const configuredProject = String(env.SHIPSITE_PROJECT_ID ?? RELAY_EXPECTED_PROJECT).trim() || RELAY_EXPECTED_PROJECT;
+  const probeProject = typeof payload.project === "string" ? payload.project : "";
+  const probeHost = typeof payload.host === "string" ? payload.host.trim().toLowerCase() : "";
+  if (probeProject !== configuredProject || probeHost !== configuredHost) {
+    return errorJson("relay_mismatch", 403, "Relay project or host did not match this site.");
+  }
+  // 204 carries no body, so no probe detail is echoed back.
+  return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": configuredHost } });
+}
+
 async function payPlan(request, env) {
   const session = await currentSession(env, request);
   const active = await activePlan(env, session);
@@ -276,9 +350,9 @@ async function payPlan(request, env) {
     limits: limitsFor(active.tier),
     plans: [
       { id: "free", name: "Free", price_usd: 0, limits: PLAN_LIMITS.free, entitlements: ["unlimited sessions", "all question sets", "camera + text answer"] },
-      { id: "pro_monthly", name: "Pro (monthly)", price_usd: 9, limits: PLAN_LIMITS.pro_monthly, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "pro_annual", name: "Pro (annual)", price_usd: 72, limits: PLAN_LIMITS.pro_annual, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "prep_pass", name: "Prep Pass (one-time)", price_usd: 19, limits: PLAN_LIMITS.prep_pass, entitlements: ["20 saved question sets", "3 months of history"] },
+      { id: "pro_monthly", name: "Pro (monthly)", price_usd: 6, limits: PLAN_LIMITS.pro_monthly, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
+      { id: "pro_annual", name: "Pro (annual)", price_usd: 60, limits: PLAN_LIMITS.pro_annual, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
+      { id: "prep_pass", name: "Prep Pass (one-time)", price_usd: 12, limits: PLAN_LIMITS.prep_pass, entitlements: ["20 saved question sets", "1 month of history"] },
     ],
   });
 }
@@ -465,6 +539,8 @@ export async function handleApi(request, env, ctx) {
         return payReturn(request, env);
       case "/api/pay/webhook":
         return payWebhook(request, env);
+      case "/api/pay/relay":
+        return payRelay(request, env);
       case "/api/pay/plan":
         return payPlan(request, env);
       case "/api/pay/portal":
