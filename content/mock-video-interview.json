@@ -2,7 +2,8 @@
   "title": "Mock Video Interview — Timed Practice in Your Browser",
   "description": "Run a mock video interview with a question card, prep and answer timers, recording and playback. Free, private, in your browser — nothing is uploaded.",
   "h1": "Mock Video Interview",
-  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing. The [one way video interview guide](/one-way-video-interview/) explains the format and the questions to expect.",
+  "hint": "Pick a run length, allow the camera, and the question card times your read, answer and pause for you.",
+  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded, so this is free video interview practice that needs no account and no sign-up. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing. The [one way video interview](/one-way-video-interview/) guide explains the format and the questions to expect.",
   "ctas": [
     {
       "label": "Start a mock interview",
@@ -15,6 +16,53 @@
       "primary": false
     }
   ],
+  "workedExample": {
+    "heading": "A worked take: what one run looks like on screen",
+    "body": "This example is a complete run you can copy into the studio and change. The inputs are what you would actually set; the output is what the page prints when the run finishes. Swap the question for one from the Engineering set and the output changes with it.",
+    "fields": [
+      {
+        "label": "Run",
+        "value": "Quick run, 1 question"
+      },
+      {
+        "label": "Question set",
+        "value": "Engineering"
+      },
+      {
+        "label": "Question",
+        "value": "Describe a technical decision you disagreed with and what you did."
+      },
+      {
+        "label": "Prep timer",
+        "value": "30 seconds"
+      },
+      {
+        "label": "Answer timer",
+        "value": "90 seconds"
+      },
+      {
+        "label": "STAR self-rating",
+        "value": "Situation 4, Task 4, Action 5, Result 3"
+      }
+    ],
+    "output": [
+      "Question: Describe a technical decision you disagreed with and what you did.",
+      "Prep: 30 seconds, read once, no notes.",
+      "Answer: 1 take, 88 seconds of the 90 allowed, recorded in this browser.",
+      "STAR self-rating: Situation 4, Task 4, Action 5, Result 3.",
+      "Report: the question, the answer length, the four ratings, and the next step you wrote yourself.",
+      "Next step I wrote: cut the opening scene-setting to ten seconds so the action starts before 00:30."
+    ],
+    "limitations": [
+      "The report records durations and your own ratings. Nothing scores, grades or ranks the take, and no audio or video leaves the device.",
+      "One worked take is one take. It shows the shape of an answer, not what any employer will decide."
+    ],
+    "troubleshooting": [
+      "Prep ran out before you finished reading: shorten the question card or give yourself 45 seconds of prep in the run settings.",
+      "The answer ends past the timer: the studio stops recording at zero, so trim the last anecdote before you start.",
+      "Playback has no sound: check the browser's microphone permission for this site, then retry the take."
+    ]
+  },
   "sections": [
     {
       "id": "mock-formats",
@@ -64,6 +112,270 @@
         ],
         "lastCheckedAt": "2026-12-23"
       }
+    },
+    {
+      "id": "three-round-timing",
+      "title": "Three-round practice timing plan: read, answer, and pause allocation",
+      "body": "Every question in this studio runs three short rounds in a row: you read the question, you answer against a countdown, and a pause sits between them so the next question does not arrive mid-thought. Allocating those rounds before you press start is the difference between a practice video interview that teaches you something and one that just records you talking. The numbers below are the defaults the studio ships with; all three are editable, so treat them as a starting plan rather than a rule.",
+      "table": {
+        "caption": "A three-round allocation for one 90-second answer",
+        "columns": [
+          "Round",
+          "Default",
+          "What you do in it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Read",
+              "First 8–10 seconds of prep",
+              "Read the question once, out loud, and name the situation you will use."
+            ]
+          },
+          {
+            "cells": [
+              "Answer",
+              "Up to 90 seconds",
+              "Speak to the camera as if the countdown were the interviewer."
+            ]
+          },
+          {
+            "cells": [
+              "Pause",
+              "Last 10–15 seconds of prep",
+              "Stop, breathe, and check the framing before the recording starts."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      },
+      "items": [
+        {
+          "title": "Read round: one pass, no highlighting",
+          "body": "Thirty seconds of prep is enough to read a question twice and pick the example you will use. Candidates who read three or four times spend the whole prep round reading and start the answer with no story chosen."
+        },
+        {
+          "title": "Answer round: aim for two thirds of the clock",
+          "body": "A 90-second answer that uses 60 to 70 seconds leaves room to stop cleanly. Answers that run to the last second end abruptly, and an abrupt ending is what a reviewer remembers."
+        },
+        {
+          "title": "Pause round: settle before the red light",
+          "body": "The pause is where you check your framing, put your shoulders down and exhale. Recording straight from reading into speaking produces the rushed opening that playback later reveals."
+        }
+      ]
+    },
+    {
+      "id": "second-by-second-breakdown",
+      "title": "Second-by-second breakdown of a real answer and common overtime points",
+      "body": "A real 90-second answer has a shape you can plan for. The breakdown below is the shape this studio's own default question set produces when the answer is prepared properly; the overtime points are where answers in practice actually overrun, and each one has a fix you can apply before the next take.",
+      "table": {
+        "caption": "Where a 90-second answer spends its seconds",
+        "columns": [
+          "Time",
+          "What happens",
+          "Overtime risk"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "00:00–00:08",
+              "Greeting, restating the question, naming the situation.",
+              "Restating the question word for word wastes ten seconds."
+            ]
+          },
+          {
+            "cells": [
+              "00:08–00:25",
+              "Context: the team, the deadline, what was at stake.",
+              "Backstory about the company history runs long here."
+            ]
+          },
+          {
+            "cells": [
+              "00:25–00:55",
+              "Your own actions, in order, with one specific detail each.",
+              "Listing every tool you touched instead of the decision."
+            ]
+          },
+          {
+            "cells": [
+              "00:55–01:20",
+              "The result, in numbers or a named consequence.",
+              "Result deferred to 'and in the end it worked out'."
+            ]
+          },
+          {
+            "cells": [
+              "01:20–01:30",
+              "One sentence back to the question, then stop.",
+              "A second anecdote starts with 10 seconds left."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      },
+      "items": [
+        {
+          "title": "The 00:08 overrun",
+          "body": "Restating the prompt costs the first eight seconds and adds no information. The question card is still on screen for the reviewer's side; start with your situation."
+        },
+        {
+          "title": "The 00:25 overrun",
+          "body": "Context that explains the whole department rather than the one decision. Cut the org chart; keep the deadline."
+        },
+        {
+          "title": "The 00:55 overrun",
+          "body": "Actions listed as a inventory of tools. One action explained beats five actions named."
+        },
+        {
+          "title": "The last-ten-seconds overrun",
+          "body": "Starting a second story when the clock is nearly out. The studio stops recording at zero, so the second story is cut off mid-sentence — worse than a clean stop."
+        }
+      ]
+    },
+    {
+      "id": "playback-self-review",
+      "title": "Playback self-review checklist: eye contact, pacing, structure weights",
+      "body": "Watch the take once without judgement, then again with the checklist. The weights below are how a reviewer typically splits their attention in the first ninety seconds of a recorded answer; use them to decide what to fix first when you can only change two things before the next take. The studio plays the take back in the page and records your own STAR ratings next to it, so you can score against these weights while the take is still fresh.",
+      "table": {
+        "caption": "How much of the first impression each signal carries",
+        "columns": [
+          "Signal",
+          "Weight",
+          "What good looks like in playback"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Eye contact with the lens",
+              "35%",
+              "Lens at eye level, eyes on it during the answer rather than on your own preview."
+            ]
+          },
+          {
+            "cells": [
+              "Pacing and pauses",
+              "30%",
+              "Sentences end. A pause after the result reads as confidence, not hesitation."
+            ]
+          },
+          {
+            "cells": [
+              "Structure: situation, action, result",
+              "25%",
+              "A listener could retell your story in three sentences afterwards."
+            ]
+          },
+          {
+            "cells": [
+              "Audio, framing, filler words",
+              "10%",
+              "Voice level steady, head in frame, 'um' count low enough to ignore."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      },
+      "items": [
+        {
+          "title": "Eye contact: watch where you looked",
+          "body": "In playback, look at your own eyes. If they sit on the preview thumbnail rather than the lens, the reviewer sees someone reading. Raise the camera to lens height so looking at the lens does not feel like looking away."
+        },
+        {
+          "title": "Pacing: count the silences",
+          "body": "Note every pause longer than a second. Pauses you planned read as composure; pauses where you lost the thread read as uncertainty. The second kind is what the second take removes."
+        },
+        {
+          "title": "Structure: retell it back",
+          "body": "After one viewing, close the player and retell the answer in three sentences. If you cannot, the structure did not land, and no amount of delivery fixes it — rewrite the middle before you record again."
+        }
+      ]
+    },
+    {
+      "id": "star-compression",
+      "title": "Use STAR to compress long stories into two minutes",
+      "body": "Most candidates arrive with a story that needs five minutes and a clock that allows ninety seconds. STAR — Situation, Task, Action, Result — is the compression format: four labelled slots, each with a fixed job and a fixed share of the clock. The practice below takes the same story through two passes: first the full version, then the version that fits, so you can see exactly what was cut and keep it cut for the next run.",
+      "table": {
+        "caption": "Compressing one story into 90 seconds",
+        "columns": [
+          "STAR slot",
+          "Share of the clock",
+          "What stays",
+          "What goes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Situation",
+              "15 seconds",
+              "One sentence: team, deadline, what was at risk.",
+              "Company history, team size, how you joined."
+            ]
+          },
+          {
+            "cells": [
+              "Task",
+              "10 seconds",
+              "What you were personally responsible for.",
+              "What everyone else was responsible for."
+            ]
+          },
+          {
+            "cells": [
+              "Action",
+              "45 seconds",
+              "The two or three things you did, with one detail each.",
+              "Tools you evaluated and rejected; meetings you attended."
+            ]
+          },
+          {
+            "cells": [
+              "Result",
+              "20 seconds",
+              "A number, a date, or a named consequence.",
+              "'And it worked out well' with nothing after it."
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      },
+      "items": [
+        {
+          "title": "Cut by role, not by detail",
+          "body": "The detail is what makes a story credible; the roles around you are what make it long. Keep every specific number and drop every person who is not you."
+        },
+        {
+          "title": "Keep one consequence",
+          "body": "A result without a consequence is a summary. 'We shipped on Friday' is a summary; 'We shipped on Friday and the rollout held through the weekend' is a result."
+        },
+        {
+          "title": "Practise the cut out loud",
+          "body": "Reading the compressed version once during prep is enough to install it. Candidates who rehearse the long version out loud arrive at the answer with the long version in their mouth."
+        }
+      ]
+    },
+    {
+      "id": "formal-timed-rules",
+      "title": "How to transition into formal one-way video interview timed rules",
+      "body": "When the practice stops feeling like practice, move to the real constraints. A formal one-way video interview gives you a fixed prep window, a fixed answer window, and usually no retake — the three things this page lets you edit. The transition is a set of constraints you turn on one at a time, so the format stops being a studio setting and starts being a rule you are used to. The full rules of that format, including the question types employers actually send, are in the [one way video interview](/one-way-video-interview/) guide. When you want those constraints against an employer-branded invitation instead of a studio setting, the [hirevue practice](/hirevue-practice/) page runs the same timers at the limits a HireVue-style invitation names.",
+      "items": [
+        {
+          "title": "Step 1: lock the timers",
+          "body": "Set prep to the number the invitation states, usually 30 or 60 seconds, and set the answer to its limit. Editable timers were for rehearsal; fixed timers are for the transition."
+        },
+        {
+          "title": "Step 2: remove the retake",
+          "body": "Run three questions back to back with one take each, exactly as a full run does. The retake button is the habit to break first, because the real format does not have one."
+        },
+        {
+          "title": "Step 3: add the environment",
+          "body": "Record at the desk, in the clothes, with the door closed, at the hour your interview is scheduled. The timer is only half of what the format tests."
+        },
+        {
+          "title": "Step 4: hold the pause rule",
+          "body": "In a formal run the pause between questions is often fixed at ten seconds and sometimes silent. Practise ending your answer and settling in that window instead of filling it."
+        }
+      ]
     },
     {
       "id": "role-question-sets",
@@ -190,6 +502,7 @@
         "name": "Mock Video Interview studio",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web browser",
+        "description": "A browser-based mock video interview studio with question cards, prep and answer timers, camera recording, playback and a downloadable practice report.",
         "offers": {
           "@type": "Offer",
           "price": "0",
