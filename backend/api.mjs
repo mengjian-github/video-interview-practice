@@ -4,6 +4,11 @@
 // sets and practice history. Every table lives in the site's D1 database
 // (binding DB, migrations/0001_create_tables.sql).
 //
+// The Shipsite relay probe is implemented in ./relay.mjs and reached at
+// /api/pay/relay; it verifies its own raw body and never touches the DB.
+
+import { payRelay } from "./relay.mjs";
+//
 // Degraded mode, per backend-contract.md: without GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET the sign-in routes answer the contract's declared
 // errors; without a Stripe key the pay routes answer 503 stripe_not_connected.
@@ -465,6 +470,8 @@ export async function handleApi(request, env, ctx) {
         return payReturn(request, env);
       case "/api/pay/webhook":
         return payWebhook(request, env);
+      case "/api/pay/relay":
+        return payRelay(request, env);
       case "/api/pay/plan":
         return payPlan(request, env);
       case "/api/pay/portal":

@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -39,6 +40,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -59,7 +61,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
+NEXT_PUBLIC_SITE_URL = "https://videointerviewpractice.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[d1_databases]]
