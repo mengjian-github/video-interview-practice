@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/payments.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -204,6 +207,18 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // Platform-owned mounts: sign-in/session routes and the relay receiver.
+    // Each returns null for paths it does not own, so every other route falls
+    // through to handleApi (and static assets) below. Mounted before the
+    // /api/ dispatch, the static fallback and the catch-all 404 so these
+    // modules answer their own paths first.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return handleApi(request, env, ctx);
     }

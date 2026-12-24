@@ -176,13 +176,20 @@ await writeFile(harnessPath, harnessSrc);
 
 const mockPath = path.join(ROOT, "tests", ".checkout-mock.mjs");
 const mockSrc = `// Mock payment provider installed by the offline harness (no network, no spawn).
+// The harness runs as its own process, so every Stripe-shaped call is also
+// appended to a file the test process can read.
+import { appendFile } from "node:fs/promises";
+
+const CALLS_FILE = new URL("./offline-mock-calls.json", import.meta.url);
 export const calls = [];
 
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (url, init = {}) => {
   const target = String(url);
   if (target.includes("api.stripe.com")) {
-    calls.push({ url: target, body: String(init.body ?? "") });
+    const entry = { url: target, body: String(init.body ?? "") };
+    calls.push(entry);
+    try { await appendFile(CALLS_FILE, JSON.stringify(entry) + "\\n", "utf8"); } catch {}
     if (target.includes("/v1/checkout/sessions")) {
       return new Response(JSON.stringify({
         id: "cs_test_offline_1",
