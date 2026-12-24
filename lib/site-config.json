@@ -277,6 +277,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-24",
       "canonical": "/about/"
+    },
+    {
+      "path": "/one-way-video-interview/",
+      "contentKey": "one-way-video-interview",
+      "role": "guide",
+      "title": "One Way Video Interview: Format, Questions, Practice",
+      "description": "What a one way video interview is, the questions to expect, how prep and answer timers work, and a 90-second STAR example you can rehearse.",
+      "index": true,
+      "navLabel": "One-way interview",
+      "lastModified": "2026-12-24",
+      "canonical": "/one-way-video-interview/"
     }
   ],
   "nav": [
@@ -304,6 +315,10 @@
         {
           "label": "HireVue Practice",
           "href": "/hirevue-practice/"
+        },
+        {
+          "label": "One-way interview",
+          "href": "/one-way-video-interview/"
         }
       ]
     }
@@ -1273,6 +1288,10 @@
         {
           "label": "HireVue Practice",
           "href": "/hirevue-practice/"
+        },
+        {
+          "label": "One-way interview",
+          "href": "/one-way-video-interview/"
         }
       ]
     },

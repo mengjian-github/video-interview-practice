@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HirevuePracticePage from "./HirevuePracticePage";
 import MockVideoInterviewPage from "./MockVideoInterviewPage";
+import OneWayVideoInterviewPage from "./OneWayVideoInterviewPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/hirevue-practice/": HirevuePracticePage,
   "/mock-video-interview/": MockVideoInterviewPage,
+  "/one-way-video-interview/": OneWayVideoInterviewPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

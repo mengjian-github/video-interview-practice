@@ -1,0 +1,168 @@
+{
+  "title": "One Way Video Interview: Format, Questions, Practice",
+  "description": "What a one way video interview is, the questions to expect, how prep and answer timers work, and a 90-second STAR example you can rehearse.",
+  "h1": "One Way Video Interview: Format, Questions, and Timed Practice",
+  "heroText": "A one way video interview is a recorded round: you answer a fixed list of questions alone on camera, with no interviewer present, and send the takes back by a deadline. This page explains how the format works, which questions come up most, how to read your own invitation, and how to rehearse a full round under the same timing before the real one.",
+  "ctas": [
+    {
+      "label": "Rehearse a full round",
+      "href": "/mock-video-interview/",
+      "primary": true
+    },
+    {
+      "label": "Practise a HireVue-style round",
+      "href": "/hirevue-practice/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a one way video interview actually is",
+      "body": "The employer sends a link. You open it, see a question on screen, and record an answer to a camera instead of to a person. The questions are set in advance and identical for every candidate, which is why the format is used as a screening round: it is cheap to run at volume and it gives the same prompt to everyone. Four rules shape every round, and each one is decided by the employer rather than by the format itself.",
+      "items": [
+        {
+          "title": "A preparation window",
+          "body": "After a question appears, a short countdown usually runs before recording begins. Use it to read the prompt twice, choose the story you will tell, and decide your first sentence. It is not reading time to be spent drafting the whole answer — you cannot see the question again once the clock is running in some platforms, and in others you can, so check which you have."
+        },
+        {
+          "title": "An answer limit",
+          "body": "Recording stops when the answer timer runs out, whether or not you have finished. That cap is what makes one way video interview questions feel harder than the same question in a conversation: you are not being cut off politely, you are being cut off by software."
+        },
+        {
+          "title": "One take, or a set number of retakes",
+          "body": "Some rounds give you a single take per question. Others allow a fixed number of re-records, and some let you re-record only before you move on. A retake is not a free extra answer in every platform, so treat the first take as the one that counts."
+        },
+        {
+          "title": "A submission deadline",
+          "body": "The invitation carries a window in which the whole round must be completed. You can usually pause between questions, which means the round can be spread across a day — but the deadline is fixed, and an unsubmitted round is a missed round."
+        }
+      ]
+    },
+    {
+      "id": "question-types",
+      "title": "The three question types you will meet most",
+      "body": "One way video interview questions cluster into three types, and each behaves differently once a countdown is running. Knowing which type you are looking at tells you how to spend the seconds you have. This is a guide to how the types behave, not a question bank — the prompts below are examples of the shape, not a list to memorise.",
+      "items": [
+        {
+          "title": "Motivation questions",
+          "body": "Prompts look like: why do you want this role, what made you apply, what are you looking for in your next job, why are you leaving your current one. Under a countdown these collapse into a single risk: a long, general answer about your career that never mentions the job. Open with the role and one concrete reason — a piece of the work, the product, the team problem — then give the evidence behind it and stop. The clock rewards a specific answer far more than a sincere one."
+        },
+        {
+          "title": "Behavioural questions",
+          "body": "Prompts look like: tell me about a time you had to learn something quickly, describe a situation where you disagreed with a decision, walk me through a project that did not go to plan. These ask for a story from your past, and the countdown is the whole difficulty: a story that takes four minutes in conversation has to fit the cap. Choose one story before you start talking, name the situation in a sentence, and keep the middle on what you personally did. A second story is almost never better than a finished first one."
+        },
+        {
+          "title": "Role-situation questions",
+          "body": "Prompts look like: a customer says they will leave unless you match a competitor's price — what do you do, your teammate misses a deadline that your own work depends on, you are given a task with no instructions and no one to ask. These are hypothetical, so there is no past story to reach for and the temptation is to talk in principles. Say what you would do first, what you would check, and what you would trade off. Naming your assumption out loud is what turns a vague answer into a usable one."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A 90-second answer, second by second",
+      "body": "Below is an example answer structure, not a format employers guarantee to score. It is one way to spend a 90-second answer timer on a behavioural question, shown with the sample question the studio uses and a plain answer built from it. Rehearse the shape rather than the words: the split is what makes the answer land, and the wording should stay yours.",
+      "items": [
+        {
+          "title": "The sample question",
+          "body": "Tell me about a time you had to learn something quickly."
+        },
+        {
+          "title": "0–15 seconds — Situation",
+          "body": "“Our support team started handling billing disputes, and I had never used the billing system.” One sentence, no backstory. The listener needs the scene, not the history of the team."
+        },
+        {
+          "title": "15–30 seconds — Task",
+          "body": "“I had a short deadline to become the person colleagues asked when a refund looked wrong.” This is where most answers skip ahead — they describe what happened without saying what was expected of them, and the result lands with no weight."
+        },
+        {
+          "title": "30–70 seconds — Action",
+          "body": "“I read the documentation end to end, sat beside experienced colleagues on live tickets, and kept a short note of every rule I got wrong. Each evening I replayed the hardest ticket of the day in my own words, out loud.” This is the longest block on purpose: it is the part a reviewer is actually assessing, and it is where your own decisions belong."
+        },
+        {
+          "title": "70–90 seconds — Result",
+          "body": "“I was closing disputes without help, and my notes became the checklist the team still uses.” End on the outcome and stop talking. A result that trails into a new story is the most common way to lose the last seconds of a capped answer."
+        },
+        {
+          "title": "What this split fixes",
+          "body": "Three mistakes disappear when the clock is divided this way: an opening that runs long because the speaker is still deciding what to say, a middle that lists what the team did instead of what you did, and an ending that is cut off mid-result. If your take runs out before the result, the fix is almost never a faster speaking pace — it is a shorter situation and a task stated in one line."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-invitation",
+      "title": "Read your own invitation before you practise",
+      "body": "Preparation time, answer cap and re-record rules vary by employer and by platform, and the only reliable source for your round is the invitation you were sent. Open it and write down the three numbers that matter before you rehearse anything. The timers in this site's studio are defaults you can change to match your round; they are not a statement about what employers require, and no two invitations should be assumed to be the same.",
+      "items": [
+        {
+          "title": "Preparation time",
+          "body": "Find how long you get between the question appearing and the recording starting, and whether the question stays on screen while you answer. If it disappears, your first sentence has to carry the whole prompt back to you."
+        },
+        {
+          "title": "Answer cap",
+          "body": "Find the maximum length of each take. That number sets how much story you can afford, and it is the single most useful input to rehearsal: an answer built for a generous cap will be cut in half by a tight one."
+        },
+        {
+          "title": "Re-record rules",
+          "body": "Find whether you get one take, several, or a re-record only before you advance. Knowing this changes how you speak: a single-take round rewards a prepared opening, a multi-take round rewards a specific thing to fix between takes."
+        }
+      ]
+    },
+    {
+      "id": "practice-the-round",
+      "title": "Rehearse the round under your own timing",
+      "body": "Reading about the format does not tell you how you sound against a countdown. [Run a full round in the mock video interview studio](/mock-video-interview/) with the timers set to the ones in your invitation, and treat it as the real thing: no pausing to think, no second attempt at the same question until the round is finished. Nothing scores you — you watch the take back and judge it yourself.",
+      "items": [
+        {
+          "title": "Question card, then two countdowns",
+          "body": "The studio shows the question on a card, runs a preparation countdown, then runs an answer countdown while you record. You can set both timers to match your invitation, so the pressure you rehearse under is the pressure you will face."
+        },
+        {
+          "title": "Replay and retake",
+          "body": "After each answer the studio plays the take back and shows how long it ran. Retake as often as you like, and watch before you judge: the rushed opening and the dead air are far easier to hear on playback than while you are speaking."
+        },
+        {
+          "title": "Recording stays on your device",
+          "body": "Takes are recorded and kept locally in your browser. You can download a take as a playable file, and nothing is uploaded to a server or tied to an account."
+        },
+        {
+          "title": "No camera, no dead end",
+          "body": "If you decline the camera permission, have no device, or use a browser that cannot record, the studio gives you the same question card and countdown with timed text practice instead: you type your answer against the clock."
+        },
+        {
+          "title": "Platform-specific rounds",
+          "body": "If your invitation comes from a named platform, [practise a HireVue-style round here](/hirevue-practice/) — the same timed studio, framed for that format. The site is independent and not affiliated with any employer or hiring platform."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "If retakes are allowed, how many should I use?",
+      "answer": "Use them against a specific fault rather than a general feeling. Watch the take, name the one thing that went wrong — a long opening, a missing result, an answer that ran out of time — and retake to fix that. A retake spent chasing a better-sounding version of an answer that already worked usually makes it longer and less clear. Check your invitation for how many you are allowed before deciding how much to spend."
+    },
+    {
+      "question": "Nobody is watching live — does that change how I should answer?",
+      "answer": "It changes what you have to supply yourself. There are no reactions, no nods and no follow-up questions, so nothing in the recording tells you whether you were understood. Answer in complete units: state the situation, say what you did, close with the result, and stop. Do not leave a thought hanging because a live interviewer would have asked you to continue."
+    },
+    {
+      "question": "Can I practise without a camera and still get value from it?",
+      "answer": "You can practise the part that most people get wrong, which is structure under a clock. Timed text practice forces you to commit to a story, fit it to the cap and finish with a result — all of that transfers to a recorded round. What it cannot train is delivery: pace, eye line, and how you look when the timer is running. Use it when a camera is not available, not as a substitute for a recorded take."
+    },
+    {
+      "question": "Two of my invitations have different timers. Which one should I practise?",
+      "answer": "The one in the invitation you are actually preparing for. Timers are set per employer and per platform, so a round you did last month tells you nothing about the next one. Set the studio's preparation and answer timers to the numbers in the current invitation and rehearse there, then adjust if the invitation changes."
+    },
+    {
+      "question": "What if I go blank when the countdown starts?",
+      "answer": "Buy yourself a sentence rather than silence. Repeat the question back in your own words — “a time I had to learn something quickly” — and start with the first thing you actually did, even if it feels small. Keep two or three stories ready that cover the common behavioural prompts, because going blank is usually not a memory failure but a choice failure: with no story chosen in advance, the clock decides for you."
+    },
+    {
+      "question": "Where do my recordings go when I clear the session or close the tab?",
+      "answer": "They never leave your device, so there is nothing to delete on a server. Clearing the session removes the local takes, and closing the tab can lose them too — download anything you want to keep before you do either. The site does not upload your audio or video, and there is no account holding a copy."
+    },
+    {
+      "question": "How many practice rounds should I run before the real one?",
+      "answer": "Enough that the countdown stops surprising you, which for most people is a handful of full rounds rather than a long single session. Run one round, watch it back, fix the one fault you saw, and run another. Stop when you can start an answer without hesitating and finish inside the cap — that is the signal the format has stopped being the problem."
+    }
+  ]
+}

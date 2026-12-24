@@ -2,7 +2,7 @@
   "title": "Mock Video Interview — Timed Practice in Your Browser",
   "description": "Run a mock video interview with a question card, prep and answer timers, recording and playback. Free, private, in your browser — nothing is uploaded.",
   "h1": "Mock Video Interview",
-  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing.",
+  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing. The [one way video interview guide](/one-way-video-interview/) explains the format and the questions to expect.",
   "ctas": [
     {
       "label": "Start a mock interview",
