@@ -56,7 +56,7 @@ async function currentSession(env, request) {
   if (!token || !env.DB) return null;
   const tokenHash = await hashHex(token);
   const row = await env.DB.prepare(
-    "SELECT id, token_hash, user_sub, user_email, name, picture, expires_at FROM shipsite_sessions WHERE token_hash = ?"
+    "SELECT id, token_hash, user_sub, user_email, user_name, user_picture, expires_at FROM shipsite_sessions WHERE token_hash = ?"
   ).bind(tokenHash).first();
   if (!row) return null;
   const expiresAt = Date.parse(row.expires_at);
@@ -65,8 +65,8 @@ async function currentSession(env, request) {
     id: row.id,
     google_sub: row.user_sub,
     email: row.user_email,
-    name: row.name ?? null,
-    picture: row.picture ?? null,
+    name: row.user_name ?? null,
+    picture: row.user_picture ?? null,
     expires_at: row.expires_at,
   };
 }

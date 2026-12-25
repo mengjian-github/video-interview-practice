@@ -83,7 +83,7 @@ function normalizedId(row) {
 async function eventIdHandled(env, eventId) {
   if (typeof eventId !== "string" || eventId === "") return false;
   const row = await env.DB
-    .prepare("SELECT id FROM shipsite_webhook_events WHERE event_id = ? LIMIT 1")
+    .prepare("SELECT event_id FROM shipsite_webhook_events WHERE event_id = ? LIMIT 1")
     .bind(eventId).first();
   return Boolean(row);
 }
@@ -94,11 +94,31 @@ async function claimEvent(env, eventId) {
   if (typeof eventId !== "string" || eventId === "") return false;
   try {
     await env.DB
-      .prepare("INSERT INTO shipsite_webhook_events (event_id, received_at) VALUES (?, ?)")
-      .bind(eventId, new Date().toISOString()).run();
+      .prepare(
+        "INSERT INTO shipsite_webhook_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)",
+      )
+      .bind(eventId, "event", Date.now()).run();
     return true;
   } catch {
     return false; // already claimed by another delivery of the same event
+  }
+}
+
+/** Order + business effect dedupe, shared by the webhook and the relay:
+ *  a purchase is applied once per order, a refund once per refund. Returns
+ *  true when this delivery is the first to apply the effect. */
+async function claimOrderEffect(env, orderKey, effect) {
+  if (typeof orderKey !== "string" || orderKey === "") return true;
+  try {
+    await env.DB
+      .prepare(
+        "INSERT INTO shipsite_webhook_events (event_id, event_type, order_key, effect, processed_at_ms) " +
+          "VALUES (?, ?, ?, ?, ?)",
+      )
+      .bind(`order:${orderKey}:${effect}`, "effect", orderKey, effect, Date.now()).run();
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -259,8 +279,12 @@ export async function fulfillStripeEvent(event, env) {
     return { received: true };
   }
 
+  // The checkout session object is shared by the refund path (which names its
+  // order through metadata.order_id) and the checkout path below; it must not
+  // be block-scoped to the refund branch or the checkout path throws.
+  const session = object;
+
   if (type === "charge.refunded") {
-    const session = object;
     // A refund event names its order through the session it settles against.
     const orderId = session && typeof session.metadata?.order_id === "string"
       ? session.metadata.order_id : "";
