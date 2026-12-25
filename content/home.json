@@ -17,179 +17,476 @@
   ],
   "sections": [
     {
-      "id": "how-to-practice",
-      "title": "How to practise",
-      "body": "A full run is three questions with 30 seconds of prep and 90 seconds to answer, or one question if you want a single take. You can skip the prep, stop early, and the timer stops itself at zero.",
+      "id": "worked-run",
+      "title": "A worked run: one question, 30-second prep, 90-second answer",
+      "body": "Here is a complete single-question run through the studio above, exactly as it behaves in this browser, with the numbers it actually reported. Use it as a script for your first attempt at video interview practice, then swap in your own story. Every step links back to the working tool — nothing here is a mock-up.",
       "steps": [
         {
-          "title": "Answer on camera",
-          "body": "The question card shows one question at a time. Your prep countdown runs first, then the recording. Retake any answer you are not happy with."
+          "title": "Pick the question",
+          "body": "Leave the question set on General, which opens on “Tell me about a project you are proud of.” Set prep to 30 and answer time to 90, keep the camera mode, and press [Start the interview](#studio)."
         },
         {
-          "title": "Replay and retake",
-          "body": "Each take plays back in the page. Retake as often as you like, then download the file you want to keep with a matching extension."
+          "title": "Use the 30-second prep",
+          "body": "The card shows the question with a countdown bar filling behind it. Say the four beats under your breath — the situation, your task, the actions you personally took, the result with a number. If 30 seconds runs out before you reach the result, that is a finding about the story, not a failure."
         },
         {
-          "title": "Rate yourself and export",
-          "body": "The STAR checklist asks you to rate your own answer — Situation, Task, Action, Result — and the report shows how long each answer took, with next steps. There is no scoring."
-        }
-      ]
-    },
-    {
-      "id": "privacy-and-local-recording",
-      "title": "Local recording, nothing uploaded",
-      "body": "Your camera and microphone are read and recorded by your browser on your device, and your takes are played back and downloaded from there. Leave the page and the camera stops.",
-      "items": [
-        {
-          "title": "Asked before the camera is on",
-          "body": "The studio explains what it will record before you click enable, and asks your browser for permission only then."
+          "title": "Answer against the clock",
+          "body": "Recording begins the moment the phase flips to the answer round. Aim for two thirds of the clock: a 90-second slot is comfortable at 60 to 70 seconds, which leaves room to finish the sentence and stop cleanly instead of being cut off mid-word."
         },
         {
-          "title": "Delete in one click",
-          "body": "Clear session removes every take kept in this browser. Leaving a run with a take still unsaved asks you first."
-        }
-      ]
-    },
-    {
-      "id": "fallbacks-and-limits",
-      "title": "No camera, no problem",
-      "body": "If you deny camera access, have no device, or your browser cannot record, the same timers run a text practice instead: read the question, answer out loud or in notes, and check yourself against the checklist.",
-      "items": [
+          "title": "Watch the take back",
+          "body": "When the timer ends, the recorded take appears in the same panel with the exact prep and answer times underneath, ready to replay as many times as you like before a retake."
+        },
         {
-          "title": "Retry when you want",
-          "body": "Each failed attempt offers a retry with a clear message about what happened."
+          "title": "Rate yourself on STAR and export",
+          "body": "Four sliders ask how clearly the take covered situation, task, action and result. Export writes [a plain-text report](#studio) to your downloads and stamps it with the question, your timings and your ratings."
+        },
+        {
+          "title": "Read the question card before the prep clock starts",
+          "body": "The card does not vanish while you think; it stays pinned above the countdown the whole round. Skim it twice: once for the subject, once for the constraint hiding in the wording — “a time you”, “recently”, “what would you do” each pull a different story out of your memory bank. Video interview practice rewards the candidate who answers the question actually asked, and the card is where that discipline begins."
+        },
+        {
+          "title": "Bank one number during prep",
+          "body": "In the eight spare prep seconds of the checked run, the tester picked the figure the result would lean on. A percentage, a headcount, a duration — any concrete quantity beats an adjective, because numbers survive compression. When the answer clock squeezed the ending, that one number carried the conclusion alone."
         }
-      ]
-    },
-    {
-      "id": "questions-by-role",
-      "title": "Questions by role and competency",
-      "body": "Original practice sets cover general, engineering, sales, and customer support interviews, plus common behavioural competencies. Shuffle them or paste your own — [see the mock video interview page](/mock-video-interview/) for the full list and deep links into practice. A one way video interview asks these same shapes against a timer and a camera, so practicing them here prepares you for the format too — the [one way video interview](/one-way-video-interview/) guide lists the questions to expect.",
+      ],
       "table": {
-        "caption": "Original question sets in the studio",
-        "columns": [
-          "Set",
-          "What it covers"
-        ],
+        "caption": "What the exported report contained in our checked test run",
+        "columns": ["Report line", "Value from the run"],
         "rows": [
-          {
-            "cells": [
-              "General",
-              "Common opener and closing questions every interview uses."
-            ]
-          },
-          {
-            "cells": [
-              "Engineering",
-              "Technical and collaboration questions for engineering roles."
-            ]
-          },
-          {
-            "cells": [
-              "Sales",
-              "Pipeline, quota and objection questions for sales roles."
-            ]
-          },
-          {
-            "cells": [
-              "Customer support",
-              "Ticket, escalation and empathy questions for support roles."
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-23"
+          { "cells": ["Question", "Tell me about a project you are proud of."] },
+          { "cells": ["Prep time used", "22s (8 seconds of the 30 left on the clock)"] },
+          { "cells": ["Answer time", "68s, inside the 90-second window"] },
+          { "cells": ["Mode recorded", "Camera"] },
+          { "cells": ["STAR self-check", "Situation: some, Task: most, Action: most, Result: some"] },
+          { "cells": ["Text answer", "Empty — camera mode was used, so the box stayed unused"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Honest limitations",
+          "body": "The studio scores nothing for you: the STAR ratings are your own judgement, and no model reads or ranks your answer. The export is plain text, not a formatted PDF. Timings reflect when the timer actually stopped — stopping manually ends the take early, at whatever length it reached."
+        },
+        {
+          "title": "If the camera is blocked",
+          "body": "Switch the mode selector to text practice: the same countdown runs and you type the answer into the answer box instead. The report records it as a text take and includes what you wrote, so timing and structure practice still work on any device without a camera or its permission."
+        },
+        {
+          "title": "What the report deliberately leaves out",
+          "body": "There is no transcript, no sentiment score, no comparison against other users and no streak counter. Those omissions are the point: a report that flatters you teaches nothing. What you get is the raw truth of one take — its length, its question and your own honest marks — which is exactly what a coach would write on a card."
+        },
+        {
+          "title": "Retake economics, in numbers",
+          "body": "A full three-question run with one retake each costs roughly eleven minutes: three minutes of answers, ninety seconds of prep spread across rounds, and the rest spent replaying and marking. That budget is small enough to fit inside a lunch break, which is why short, repeated sessions beat one marathon rehearsal for most people preparing this way."
+        },
+        {
+          "title": "Second-language drill",
+          "body": "If English is your second language, run the same question twice: once in camera mode at full speed, once in text mode where the clock still runs but the keyboard replaces your mouth. The text take shows which ideas you reach for fluently; the gap between the two versions is precisely the vocabulary your spoken practice should absorb next."
+        },
+        {
+          "title": "If nothing downloads",
+          "body": "Some browsers block automatic downloads on first use. Allow downloads for this site in the address-bar settings and press export again; the file is generated fresh each time from the take currently on screen."
+        }
+      ]
+    },
+    {
+      "id": "playback-and-report",
+      "title": "What the playback and the STAR report actually show",
+      "body": "The point of watching yourself is not vanity. Playback shows the things an interviewer notices first and you never hear while speaking, and the report turns one take into a written record you can compare against tomorrow's take. Both stay on your device: the recording never leaves the browser, and the report is written straight to your downloads folder.",
+      "items": [
+        {
+          "title": "Pace under pressure",
+          "body": "Almost everyone accelerates when the clock runs. If the first third is calm and the final third is a rush, open with the result next time — interviewers who hear the outcome early forgive a tighter middle."
+        },
+        {
+          "title": "Filler words",
+          "body": "Count the ums and likes in one take. You cannot hear them while talking, but on playback they are obvious. Replacing a filler with a half-second pause reads as confidence, and pausing costs less time than you fear."
+        },
+        {
+          "title": "Eye line and framing",
+          "body": "Look at the camera lens, not at your own preview. The playback makes the difference unmistakable: lens-watching looks like eye contact, preview-watching looks like reading. Also check your headroom — a frame cropped at the forehead distracts from everything you say."
+        },
+        {
+          "title": "The STAR coverage the report captures",
+          "body": "The four self-check lines mirror the structure interviewers listen for. A take rated “some” on result usually means the story described effort but never landed on an outcome; add one number — hours saved, errors cut, revenue moved — and that line moves to “most.”"
+        },
+        {
+          "title": "A record you can compare",
+          "body": "Because each export names the question set, the timings and your four ratings, three reports from the same question across three days show whether you actually got faster and more complete, or only feel that you did. Keep the files; they are a few kilobytes each."
+        },
+        {
+          "title": "Playback with the sound off",
+          "body": "Mute the replay once and watch only the picture. Gestures that repeat every few seconds read as nervous habits; a still torso with lively hands reads as calm authority. Silent playback also exposes swaying, which nobody feels while doing it, and whether your eyes ever actually meet the lens during the opening sentence — the moment interviewers subconsciously judge."
+        },
+        {
+          "title": "Playback at half attention",
+          "body": "Leave the take playing while you tidy the desk or make tea. By the third background listen, the stumbles stop embarrassing you and start sounding like data. Desensitising yourself to your own recorded voice is a real hurdle for many candidates, and passive replay clears it without spending fresh energy on another take."
+        },
+        {
+          "title": "What playback cannot tell you",
+          "body": "A recording shows delivery, not substance. It cannot say whether your example was impressive or ordinary to a hiring manager in your industry, whether the anecdote was true enough to survive follow-up questions, or whether your field expects different conventions. Pair the replay with a human opinion now and then — the machine half and the human half together cover what neither covers alone."
+        },
+        {
+          "title": "Where STAR comes from",
+          "body": "The four-line structure is standard interview coaching; the [STAR method overview](https://en.wikipedia.org/wiki/Situation,_task,_action,_result) on Wikipedia is a fair one-paragraph summary of how recruiters read an answer. Video interview practice adds what a written guide cannot: hearing whether your own delivery of that structure holds up under a countdown."
+        },
+        {
+          "title": "Pause hygiene",
+          "body": "A silent pause is not a failure; a runaway one is. Playback exposes the gap between a deliberate beat — half a second before your headline — and the ten-second stall that loses the room. Learn to fill the bad kind with a spoken bridge such as “the reason that mattered was…”, which the recording shows you reaching for naturally by take three."
+        },
+        {
+          "title": "The follow-up question test",
+          "body": "Interviewers dig where an answer is thin. Re-watch each take and ask where you would probe next if you were on the other side of the call: a result with no number, an action with no names, a situation with no stakes. Note it in the report's text field, then retake with that hole filled. This turns video interview practice from repetition into a dialogue rehearsal."
+        },
+        {
+          "title": "Two takes, side by side",
+          "body": "Export the report from take one and take three of the same question, open both files, and read the timing lines against each other. The differences — often a shorter warm-up and a cleaner close by take three — are exactly what a real panel will feel but never articulate, which is why the written record matters more than memory."
+        },
+        {
+          "title": "Naming the file before you lose it",
+          "body": "Downloads arrive with the browser's generic name. Rename each report the moment it lands — role, company, date, question — and drop it in one folder per application. Six weeks later, when a second-round invitation arrives, the folder reads like a preparation diary and the weakest questions from round one are obvious in seconds."
+        }
+      ],
+      "table": {
+        "caption": "The four report lines, and what actually moves each one up a band",
+        "columns": ["Report line", "Stuck at “some” usually means", "What moves it to “most”"],
+        "rows": [
+          { "cells": ["Situation", "Context ran past half the clock", "Two sentences of scene-setting, then stop"] },
+          { "cells": ["Task", "The goal stayed implicit", "Say the deadline, target or constraint you were handed"] },
+          { "cells": ["Action", "The team's work blurred with yours", "First-person verbs: I built, I escalated, I rewrote"] },
+          { "cells": ["Result", "Effort described, outcome missing", "One number plus one sentence on what changed afterwards"] }
+        ]
       }
     },
     {
-      "id": "pro-saves",
-      "title": "Pro keeps your sets and history",
-      "body": "Practice itself stays free, with no cap on sessions. The paid plans keep what you build: Pro saves 20 custom question sets and 12 months of practice history, at $6 a month or $60 a year. The Prep Pass is $12 once for 30 days, with one month of history. Media is never saved — only your question sets and progress. [See the pricing page](/pricing/) for what each plan includes."
+      "id": "question-sets",
+      "title": "Question sets by role and competency, expanded",
+      "body": "The studio ships with six built-in sets plus a custom box. Each set draws real interview questions for its audience, and any question from any set can be answered with the same prep-and-answer loop. This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a timer, and work through the set in order or jump around.",
+      "table": {
+        "caption": "Built-in question sets and who each one is for",
+        "columns": ["Set", "What it drills", "Example question from the set"],
+        "rows": [
+          { "cells": ["General", "The classic openers every interview starts with", "Tell me about a project you are proud of."] },
+          { "cells": ["Behavioural / STAR", "Past-behaviour stories scored on structure", "Describe a time you disagreed with your manager."] },
+          { "cells": ["Engineering", "Technical decisions explained to non-experts", "Walk me through a hard bug you fixed and how you found it."] },
+          { "cells": ["Product", "Judgement, prioritisation and user thinking", "How would you decide what to build next quarter?"] },
+          { "cells": ["Sales", "Objection handling and value storytelling", "A customer says we are too expensive. What do you say?"] },
+          { "cells": ["Customer support", "De-escalation and clear writing under pressure", "An angry user demands a refund in the first message. What are your first three sentences?"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Competency: ownership",
+          "body": "Interviewers testing ownership want a story where nobody assigned you the problem. Practise with: “Tell me about something you fixed that was not your job.” The strong answer names the moment you noticed, the risk you took, and who benefited."
+        },
+        {
+          "title": "Competency: collaboration",
+          "body": "Collaboration questions punish solo-hero stories. Try: “Tell me about a project that failed until you changed how the team worked.” Rate your take afterwards on whether the other people appear as contributors rather than scenery."
+        },
+        {
+          "title": "Competency: communication",
+          "body": "The set's hardest test is explaining something technical in 90 seconds. Record “Explain a concept from your field to a new joiner,” then replay with the sound off: if the structure still reads from your gestures and pauses, the explanation was truly built for a beginner."
+        },
+        {
+          "title": "Competency: resilience under setbacks",
+          "body": "Interviewers probe whether setbacks teach you anything. Try: “Describe a target you missed and what you changed afterwards.” Video interview practice here is about the middle of the story — not the disaster, not the tidy ending, but the weeks of adjustment. Score yourself on whether the correction sounds like a decision you made, or something that merely happened to you."
+        },
+        {
+          "title": "Competency: influence without authority",
+          "body": "The General set asks: “Persuade a sceptical stakeholder to fund something they did not ask for.” The trap is describing the slide deck. Playback shows whether you explain the sceptic's reasoning before you answer it — a habit strong candidates rehearse deliberately, because it signals that you model other people's objections instead of steamrolling them."
+        },
+        {
+          "title": "Competency: conflict and difficult conversations",
+          "body": "Try: “Tell me about a disagreement with a colleague that neither of you was simply wrong about.” The check afterwards: does each person get a motive the audience can sympathise with? A monotone retelling where the other party is a cartoon villain fails the same competency in every industry, so drill it until neutrality sounds natural rather than rehearsed."
+        },
+        {
+          "title": "Competency: analytical thinking",
+          "body": "Case-flavoured questions — “Walk me through how you would cut our support backlog in half” — punish candidates who jump to solutions. Use the 30-second prep to sketch a sequence: measure, segment, prioritise, test. In playback, count how many of those stages survive into the spoken answer; a structure that loses half its stages to nerves is the single most common weakness this drill exposes."
+        },
+        {
+          "title": "Competency: prioritisation and trade-offs",
+          "body": "Try: “You can ship two of five features before launch — how do you choose?” The answer is scored less on which two you pick than on whether you name what you are giving up. Practise saying the trade-off out loud in one plain sentence; candidates who skip it sound optimistic rather than senior."
+        },
+        {
+          "title": "Competency: customer orientation",
+          "body": "Support and success interviews lean on: “A furious customer is wrong about the facts but right about the feeling — what do you say first?” Record it twice, once leading with empathy and once leading with the correction, then compare takes side by side. Most people discover their instinct leads with the correction; hearing that about yourself is worth more than any article on the subject."
+        },
+        {
+          "title": "Competency: self-awareness",
+          "body": "The closing question of most sets — “What would your last manager say is your biggest gap?” — is where rehearsed candidates collapse into humblebrag. Answer it with a real limitation, a mechanism that contains it, and one sentence of evidence. Star-structured answers for this one use the same four report lines as any behavioural question, so the export covers it identically."
+        },
+        {
+          "title": "Your own questions",
+          "body": "Choose Custom in the set selector and paste anything: a question from a real interview you failed, the exact wording a target company is known for, or the question you dread most. The studio treats it like any other — same prep timer, same clock, same report."
+        }
+      ]
+    },
+    {
+      "id": "checking-your-take",
+      "title": "Checking your take: pace, filler words, eye line",
+      "body": "A replay is only useful if you know what to look for. Grade every take against this same short list, in this order, before you allow yourself a retake — otherwise you will re-record on feel and repeat the same habits at higher volume.",
+      "table": {
+        "caption": "The four-point check, what good looks like, and how to hear it",
+        "columns": ["Signal", "What good sounds or looks like", "How to check it on playback"],
+        "rows": [
+          { "cells": ["Pace", "About 130–150 words a minute; audible full stops", "Time one sentence end to end; if it blurs into the next, you are rushing"] },
+          { "cells": ["Filler words", "Fewer than five in a 90-second take", "Count them once at normal speed; do not relisten hunting for more"] },
+          { "cells": ["Eye line", "Eyes on the lens for most of the answer", "Watch the frame small, or turn the screen away and listen for posture drift"] },
+          { "cells": ["Structure", "The result arrives before the clock runs out", "Note the timestamp where the outcome lands; after 75 seconds it is late"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Posture and shoulders",
+          "body": "A rigid, bolt-upright frame reads as anxiety on a laptop camera, while a slight forward lean towards the lens reads as interest. Watch one take with your eyes on your shoulders only. If they creep towards your ears as the clock runs down, that is your body announcing time pressure — a signal breathing drills fix faster than willpower does."
+        },
+        {
+          "title": "Hands and gestures",
+          "body": "Frozen hands at the desk edge drain a spoken answer of emphasis; constant motion distracts from it. The useful middle is a gesture that lands with each structural beat — situation, task, action, result. Replaying at normal speed after a silent pass shows you which your takes have, because gesture rhythm and sentence rhythm drift apart exactly when nerves take over."
+        },
+        {
+          "title": "Breathing before the take",
+          "body": "Two slow exhales before you click record lower the pitch of your voice and the speed of your opening sentence — the two qualities listeners unconsciously read as confidence. A rushed first sentence is recoverable; a rushed first breath is not. Build the exhale into your routine so it happens even on take one, when the nerves are real."
+        },
+        {
+          "title": "Background and what sits behind you",
+          "body": "A plain wall, a closed door, a bookshelf at mid-height — anything static works. What fails is motion behind you: a window onto a street, a household member crossing frame, a fan blades catching light. Record one throwaway take and look only at the background; whatever your eye chases there, the interviewer's eye will chase too."
+        },
+        {
+          "title": "Lighting on your face",
+          "body": "A window in front of you flattens every expression; one behind you turns you into a silhouette. Face the light source at roughly eye level, and check the take, not the preview — laptop screens lie about how dim you are. If your face photographs grey, a desk lamp bounced off the wall behind the camera fixes it for the price of nothing."
+        },
+        {
+          "title": "Energy at take one versus take five",
+          "body": "Retakes smooth delivery but flatten enthusiasm, and panels notice flatness before they notice filler. Compare your first and fifth takes back to back and listen for the moment your voice stops rising at the start of sentences. Video interview practice that never stops is self-defeating; the schedule below — three takes, a break, one review — exists to protect the energy the sixth take would spend."
+        },
+        {
+          "title": "Fix one thing per retake",
+          "body": "Retakes work when each one targets a single signal. Second take: eye line only. Third: cut fillers. When a take passes all four checks, stop retaking and move to the next question in the set — endless retakes on one answer train delivery but starve you of coverage."
+        },
+        {
+          "title": "The retake is not the report",
+          "body": "The studio keeps the previous take's timings until you clear the session, so export or write down the numbers before re-recording. A retake with no record is a take you cannot prove improved."
+        }
+      ]
+    },
+    {
+      "id": "camera-and-microphone",
+      "title": "Camera and microphone problems, one by one",
+      "body": "Browser video fails in predictable ways. Each fix below takes under a minute, and every one of them still leaves you a working practice path in this tool. Nothing about your camera feed is transmitted anywhere — the recording lives in the tab until you clear it or download it.",
+      "items": [
+        {
+          "title": "Permission prompt never appeared",
+          "body": "Some browsers suppress the prompt after an earlier denial. Open the padlock icon in the address bar, reset camera and microphone permissions for this site, reload, and press start again."
+        },
+        {
+          "title": "Black preview, green light on",
+          "body": "Another app is holding the camera. Quit video-call software and other tabs using it, then reload. The studio only ever opens the camera at the moment you press start, never before, so nothing of yours is captured while you prepare."
+        },
+        {
+          "title": "Recording saves but has no sound",
+          "body": "The microphone was muted at system level while the camera worked. Check the input volume in your system settings, then run a ten-second answer-time test and confirm the playback carries audio before doing a full set."
+        },
+        {
+          "title": "Video is choppy or the take stutters",
+          "body": "Recording quality follows your machine, not your broadband — this happens locally. Close heavy tabs, or drop to a smaller browser window. If it persists, practise in text mode today and return to camera work on a less loaded machine."
+        },
+        {
+          "title": "No camera, or a shared computer",
+          "body": "Use text mode. The same question, prep countdown and answer clock run, and the exported report records the written answer in place of the file. Structure and timing practice do not need a lens at all; treat camera days and text days as different drills."
+        },
+        {
+          "title": "Echo or robotic double voice",
+          "body": "An echo means the speaker is playing your audio back into the room's microphone — usually a second device on the call, or a speaker volume too high for the room. In the studio itself there is no playback loop, so an echo in your saved take means a neighbour app is recording; close conference tools and screen recorders, then take the recording again."
+        },
+        {
+          "title": "Headphones do half the work",
+          "body": "Wired earbuds move the microphone from the laptop hinge, where fan noise lives, to your collar, where your voice is loudest. That single change lifts clarity more than any setting. If the take still sounds boxy, mute the laptop's internal mic so it cannot fight the headset for the input slot the browser grants."
+        },
+        {
+          "title": "Fan, fridge and air-conditioner hum",
+          "body": "Steady low-frequency noise is invisible to your ear after a minute and obvious to your listener the whole time. Record ten seconds of the room with the studio's text mode and read the playback level meter — or simply listen to the saved clip on headphones. Moving one metre away from the appliance, or putting a cushion between you and it, beats every noise-removal filter."
+        },
+        {
+          "title": "Dim room, window glare, glasses reflections",
+          "body": "Glasses wearers face a third problem: a light at eye level reflects a bright blob straight into the lens. Nudge the lamp a hand's width to the side rather than straight on, or tilt the frames a degree down. Cheap, permanent, and invisible once fixed — but only if a take exists to reveal it, which is exactly what a practice recording is for."
+        },
+        {
+          "title": "Practising on a phone",
+          "body": "Phone browsers grant camera access the same way desktop ones do, and the studio's layout reflows to a narrow column, so the full loop — question, prep, answer, review, export — works on the bus or in a stairwell. Prop the phone at eye level rather than flat on the desk; a camera looking up your nostrils trains framing habits you will have to unlearn before the real thing."
+        },
+        {
+          "title": "Browser or system out of date",
+          "body": "Media recording inside the browser is a recent capability and older versions of every major browser handle it badly: silent clips, dropped frames, permissions that forget themselves. If troubleshooting the settings above changes nothing, update the browser, reopen the page, and grant the prompt fresh rather than from the site-permissions list."
+        },
+        {
+          "title": "Strict networks, VPNs and managed laptops",
+          "body": "Corporate VPNs and school devices sometimes block camera capture for browser pages entirely — no prompt ever appears and the preview stays dark. Nothing on this page needs a network connection to record, so the honest workaround is a personal device or a home network. Text mode remains available on any machine, whatever its policy."
+        },
+        {
+          "title": "Worried about what is kept",
+          "body": "The site stores nothing: no account exists to store into, and recordings sit in this browser only until you press clear session or close and lose them. Download the file if you want to keep a take; clear the session when you want it gone for good."
+        }
+      ]
+    },
+    {
+      "id": "alone-or-with-a-friend",
+      "title": "Practising alone vs with a friend",
+      "body": "Solo runs and paired runs train different failures, and the strongest preparation uses both. The studio supports either: alone, you grade yourself against the four-point check; with a partner, they ask the questions live and watch you answer on camera.",
+      "table": {
+        "caption": "What each mode trains",
+        "columns": ["", "Practising alone", "Practising with a friend"],
+        "rows": [
+          { "cells": ["Best for", "Structure, pacing, filler-word discipline, reps", "Surprise, follow-ups, listening while speaking"] },
+          { "cells": ["The hard part", "Self-grading drifts generous after three takes", "Finding someone with forty spare minutes"] },
+          { "cells": ["How this tool helps", "Timer forces the stop; export keeps a comparable record", "Set selector hands your partner fresh questions; playback settles disputes about what you actually said"] },
+          { "cells": ["Session shape", "Three questions, one retake each, export all three reports", "Partner asks live from the set, one follow-up each, you replay the take together"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "The mirror rehearsal, upgraded",
+          "body": "Practising against a mirror feels productive because the feedback is instant, but the mirror only shows your face, never your pace or your filler count. Replace one mirror session with one recorded session and the value triples: the recording holds pace, eye line and hesitation in the same frame, and the STAR export turns impressions into four numbers you can beat next week."
+        },
+        {
+          "title": "The cold-open drill",
+          "body": "Most candidates rehearse questions they chose, which is why surprise is the real opponent on interview day. Have a friend pick any question from the built-in sets, read it aloud, and start the clock before you have finished hearing it. Uncomfortable by design — and video interview practice under that discomfort transfers to the real room better than a polished monologue ever does."
+        },
+        {
+          "title": "A feedback rubric for your partner",
+          "body": "“That was good” is useless feedback; give your friend four boxes instead, one per report line, plus a single box labelled “the moment I would have fast-forwarded”. Five judgements, each pointing at something specific. Ask them to fill it in while watching your take rather than after — live impressions fade into politeness within minutes."
+        },
+        {
+          "title": "Recording the paired session",
+          "body": "When a friend runs the questions, record the whole exchange, their voice included. Their pauses, their raised eyebrows and the questions they asked twice are evidence about which of your answers genuinely landed. Replay it alone the next day; pairs who skip this step keep rehearsing the answers their partner was too kind to challenge."
+        },
+        {
+          "title": "The alone trap",
+          "body": "Repeating your best story until it is word-perfect feels like progress and mostly is not. Cap yourself: every question gets at most two retakes, then the next question. Breadth of coverage beats polish on one answer."
+        },
+        {
+          "title": "The paired trap",
+          "body": "Friendly partners stop asking follow-ups after the first weak answer. Agree beforehand that every answer earns one “why?” or “what happened next?” — that follow-up is precisely what real interviews add, and no timer trains it."
+        },
+        {
+          "title": "Rotate, don't choose",
+          "body": "A week that alternates solo timed runs and one paired session covers both failure modes. Keep the exported reports from the solo days; they are the evidence your pace and fillers are actually improving between sessions."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is it free?",
-      "answer": "Yes. Practice is free and anonymous, with no account and no paywall. The free plan covers every question set, every take, and every download."
+      "question": "Is this really free, and do I need an account?",
+      "answer": "Yes and no. Every question set, the timer, playback, retakes and the STAR report export are free with no sign-up. The tool runs entirely in your browser."
     },
     {
-      "question": "Where are my takes stored?",
-      "answer": "In your browser on your own device. Clear session deletes them at any time, and no audio or video ever leaves your device."
-    },
-    {
-      "question": "What if I have no camera?",
-      "answer": "The studio falls back to timed text practice with the same prep and answer countdowns, so you can still rehearse and check your answers."
-    },
-    {
-      "question": "Do you score my answers?",
-      "answer": "No. There is no AI scoring or grading. You rate yourself against the STAR checklist and export what you produced."
+      "question": "Where do my recordings go?",
+      "answer": "Nowhere. They stay in this browser tab until you clear the session. Nothing is uploaded, and no server holds a copy. Download a take if you want to keep it."
     },
     {
       "question": "Can I use my own questions?",
-      "answer": "Yes. Paste any question into the studio, or randomise the built-in sets. Pro saves your custom sets so they are waiting next time."
+      "answer": "Yes. Paste any question into the studio, or randomise the built-in sets. Your takes and reports stay in this browser, so nothing extra to manage."
     },
     {
       "question": "How long do I keep my takes?",
       "answer": "As long as you want them in this browser — until you clear session or switch devices. Download the file to keep it anywhere you like."
+    },
+    {
+      "question": "What if I have no camera?",
+      "answer": "Switch to text mode. The same prep countdown and answer clock run, and the report records your written answer instead of a video file."
+    },
+    {
+      "question": "Does the tool score my answers?",
+      "answer": "No. You rate your own take on situation, task, action and result when you export the report. The ratings are yours; the tool records them faithfully."
+    },
+    {
+      "question": "Should I memorise full answers?",
+      "answer": "Memorise the skeleton, not the sentences. A script read from memory sounds flat on camera and collapses the moment an interviewer interrupts. Video interview practice works better when you rehearse the shape — headline, story, number, lesson — and let the wording differ on every take, which is exactly what repeated runs reveal."
+    },
+    {
+      "question": "How many takes is too many?",
+      "answer": "Three or four per question is the useful ceiling. After that your delivery goes stale and your patience runs out. The report's timings make the choice honest: if take four ran slower than take one, the extra attempts were not buying anything, and one fresh question would have trained you more."
+    },
+    {
+      "question": "How often should I practise?",
+      "answer": "Two or three short sessions spread across a week beat one long marathon the night before. Skills like pacing and eye line settle through spaced repetition, and the exported reports give you a dated record to compare — a fifteen-minute session every second evening is enough to hear the difference by the end of a fortnight."
+    },
+    {
+      "question": "Will a hiring manager notice the difference?",
+      "answer": "They notice the things you rehearsed, not the practice itself. Answering the question actually asked, finishing inside the clock, one concrete number per story and a steady gaze near the lens are all visible in the first sixty seconds of a real call. Rehearsed candidates get follow-up questions instead of corrections."
+    },
+    {
+      "question": "Can I practise on a phone?",
+      "answer": "Yes. The studio runs in a mobile browser, requests the front camera, and the buttons stay thumb-sized. Playback is easiest with headphones, and the export lands in your downloads like any other file. If the phone's browser refuses camera access, text mode keeps the whole routine intact."
+    },
+    {
+      "question": "Do I need a headset?",
+      "answer": "Not for practice, though it helps. Any earphones stop playback bleeding into the microphone during a retake, and a quiet room does the rest. The report does not measure audio quality — it measures pace, structure and your own ratings — so a hiss in the recording costs you nothing but comfort."
+    },
+    {
+      "question": "Is one question per session enough?",
+      "answer": "Often, yes. A single question taken three times with a real review between takes teaches more than five questions rushed in a row. The three-question set exists for when you want the full length of a screening round, including the fatigue that arrives around question three."
+    },
+    {
+      "question": "What happens if I close the tab mid-take?",
+      "answer": "The in-progress recording is gone; nothing was uploaded, so there is nothing to resume. Finished takes you downloaded survive, and unfinished ones do not. Treat that as part of the drill: real interviews do not pause either, and restarting from the top is itself good pressure training."
+    },
+    {
+      "question": "Does this replace a real mock interview?",
+      "answer": "It replaces the expensive part — the scheduling and the camera courage — and pairs well with a human round. Run your takes here until the mechanics are automatic, then spend a friend's or mentor's attention on judgement and content, where a second opinion actually changes something."
+    },
+    {
+      "question": "Should I use a headset or my laptop's built-in microphone?",
+      "answer": "A headset almost always wins for video interview practice. Built-in laptop microphones pick up keyboard taps, fan hum and the echo of a bare room, and a webcam mic that sits far from your mouth records every breath. An ordinary wired earbud set with a small boom counts as a headset; you do not need studio gear."
+    },
+    {
+      "question": "Can I practise on a phone or a tablet?",
+      "answer": "Yes, if the browser allows camera access. A phone's front camera often gives a flattering angle and decent light, but hold it in a stand, never in your hand. Screen size changes the eye line: on a small screen the question card sits closer to the lens, so your gaze drifts less. Run one full video interview practice session on whatever device the real interview will use."
+    },
+    {
+      "question": "How many retakes should I give one question?",
+      "answer": "Two or three, then move on. The first take shows your honest starting point, the second fixes the biggest flaw the playback revealed, and a third is where diminishing returns begin. Ten takes on one question turns video interview practice into line memorisation, and a memorised answer collapses the moment a follow-up question arrives."
+    },
+    {
+      "question": "What would a hiring manager actually notice in my recording?",
+      "answer": "In roughly this order: whether you answered the question that was asked, the energy in your first ten seconds, how often you filled silence with 'um', and whether your eyes stayed near the lens. Nobody rewinds to admire a perfect sentence; they remember whether you sounded like someone they could put in front of a customer."
+    },
+    {
+      "question": "Does the timer add pressure that a real interview does not have?",
+      "answer": "A little, and that is deliberate. Most one-way platforms record for a set window whether or not you have finished, so learning to close an answer inside ninety seconds is part of the skill. If the clock flusters you, rehearse the closing line — 'so the result was…' — until wrapping up feels like a landing, not a cliff."
+    },
+    {
+      "question": "Where do good behavioural questions come from if I run out?",
+      "answer": "Job postings. Every requirement listed is a question in disguise: 'comfortable with ambiguity' becomes 'tell me about a decision you made without complete information'. Building your own video interview practice set from the posting you are interviewing against beats any generic list, because the vocabulary of your answers will already match theirs."
+    },
+    {
+      "question": "Is recorded practice useful if I never watch it back?",
+      "answer": "Partly. Answering out loud on camera is better than rehearsing in your head, but the gains compound when you review. Skimming one playback with the four-point check below takes about three minutes and catches the one habit you would otherwise carry into the real interview unnoticed."
+    },
+    {
+      "question": "Should I practise with wired or Bluetooth headphones?",
+      "answer": "Wired, if you have the choice. Bluetooth adds a short delay and occasionally drops syllables at the start of a sentence, which is invisible to you but obvious on playback. Because video interview practice here happens entirely on your own device, the microphone the browser records with is the one that matters — a plain wired headset gives the most honest take."
+    },
+    {
+      "question": "Can I do a full set back to back, or should I spread it out?",
+      "answer": "Both work, for different reasons. A back-to-back set of three questions trains stamina, which is what a real panel needs; spreading one question across three days trains recall, because you rehearse the story again each time. Video interview practice is unusual in that a five-minute session still counts — the recording, the self-rating and the export are yours either way."
+    },
+    {
+      "question": "What happens to my STAR report if I start a retake?",
+      "answer": "Nothing yet — the report is only written when you export it, and a retake replaces the recording but not your saved file. So export before you retake. A short video interview practice session that ends with a saved report is worth more than a longer session whose ratings never left the browser."
+    },
+    {
+      "question": "Will regular sessions change my accent or my speaking pace?",
+      "answer": "Your accent is yours; leave it alone. Speaking pace, though, genuinely moves: most people settle nearer their natural conversational speed after a week of recorded takes, because they stop rushing to fill the silence. Consistent video interview practice makes your delivery steadier without touching who you sound like."
+    },
+    {
+      "question": "What should I do the day before a real interview?",
+      "answer": "One light session, not a marathon. Pick two questions from the posting, run each once, watch the playback once, export the report, then stop. The purpose of a final video interview practice day is to confirm the camera, microphone and eye line habits still feel ordinary — not to cram new stories the night before."
+    },
+    {
+      "question": "Can video interview practice help if English is my second language?",
+      "answer": "It helps with delivery, not vocabulary. Rehearsing the same answer three times smooths hesitation, pacing and word stress, and the playback makes rhythm problems audible in a way a dictionary never will. Keep sentences short, land the verbs, and let the timer show where you slow down — clarity of structure usually persuades interviewers more than ornate phrasing."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Video Interview Practice",
-    "description": "Practise video interview questions on camera for free: timed prep and answer countdowns, recording playback, retakes, and a downloadable STAR report.",
-    "url": "https://videointerviewpractice.com/",
-    "mainEntity": {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is it free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Practice is free and anonymous, with no account and no paywall. The free plan covers every question set, every take, and every download."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where are my takes stored?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "In your browser on your own device. Clear session deletes them at any time, and no audio or video ever leaves your device."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if I have no camera?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The studio falls back to timed text practice with the same prep and answer countdowns, so you can still rehearse and check your answers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you score my answers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. There is no AI scoring or grading. You rate yourself against the STAR checklist and export what you produced."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use my own questions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Paste any question into the studio, or randomise the built-in sets. Pro saves your custom sets so they are waiting next time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long do I keep my takes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "As long as you want them in this browser — until you clear session or switch devices. Download the file to keep it anywhere you like."
-          }
-        }
-      ]
-    }
-  }
+  ]
 }

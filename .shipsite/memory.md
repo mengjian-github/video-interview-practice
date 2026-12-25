@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · 转化复核回放 /mock-video-interview/（桌面与 390px，作答→STAR 自评→导出报告，核对下载文件含题目、用时、自评）因 cloud_browser_held 及候选预览不可用，2026-12-25 04:24 UTC 顺延；重试用 browse（origin https://videointerviewpractice.com）并更新 resultChecks。 — why: 浏览器能力恢复后需完成该项验证，不能视为已通过。 (from dijiang:turn_31df48414e5c476190d0)
 
 ## Lessons
 - 2026-12-23 · Brand tokens settled as ink green #14231F stage, warm ivory #F6F2E9 ground, deep teal #0F766E actions and Source Serif 4 display + Public Sans body; never reintroduce the earlier coral #E4572E accent or Fraunces display  — why: Coral on ivory read as the banned cream-plus-clay template and Fraunces collided with a recent site's look; deep teal also matches the project brief's "teal actions" and clears AA with white labels. (from run_b2f72820-34b-design)
