@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HirevuePracticePage from "./HirevuePracticePage";
 import MockVideoInterviewPage from "./MockVideoInterviewPage";
+import BehavioralInterviewQuestionsStarPage from "./BehavioralInterviewQuestionsStarPage";
 import OneWayVideoInterviewPage from "./OneWayVideoInterviewPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -28,6 +29,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/behavioral-interview-questions-star/": BehavioralInterviewQuestionsStarPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

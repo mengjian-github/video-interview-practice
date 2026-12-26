@@ -288,6 +288,17 @@
       "navLabel": "One-way interview",
       "lastModified": "2026-12-24",
       "canonical": "/one-way-video-interview/"
+    },
+    {
+      "path": "/behavioral-interview-questions-star/",
+      "contentKey": "behavioral-interview-questions-star",
+      "role": "guide",
+      "title": "Behavioral Interview Questions STAR: 8 to Practice Timed",
+      "description": "Learn the four-step STAR answer structure, see 8 common behavioral interview questions, study a timed 90-second sample, then record each one on camera.",
+      "index": true,
+      "navLabel": "STAR interview questions",
+      "lastModified": "2026-12-26",
+      "canonical": "/behavioral-interview-questions-star/"
     }
   ],
   "nav": [
@@ -319,6 +330,10 @@
         {
           "label": "One-way interview",
           "href": "/one-way-video-interview/"
+        },
+        {
+          "label": "STAR interview questions",
+          "href": "/behavioral-interview-questions-star/"
         }
       ]
     }
@@ -1292,6 +1307,10 @@
         {
           "label": "One-way interview",
           "href": "/one-way-video-interview/"
+        },
+        {
+          "label": "STAR interview questions",
+          "href": "/behavioral-interview-questions-star/"
         }
       ]
     },

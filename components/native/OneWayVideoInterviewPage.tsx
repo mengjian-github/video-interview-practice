@@ -20,6 +20,7 @@ export default function OneWayVideoInterviewPage({ content, config }: NativeRout
   const related: { label: string; href: string; line: string }[] = [
     { label: "Mock video interview", href: "/mock-video-interview/", line: "Practise the full mock format, question by question, with feedback on the answers you give." },
     { label: "HireVue practice", href: "/hirevue-practice/", line: "Practise a timed set in the same on-screen conditions a one-way screen asks for." },
+    { label: "STAR interview questions", href: "/behavioral-interview-questions-star/", line: "Answer eight common behavioral questions with STAR, rehearsed to a 90-second clock." },
   ];
   return (
     <>

@@ -1,0 +1,201 @@
+{
+  "title": "Behavioral Interview Questions STAR: 8 to Practice Timed",
+  "description": "Learn the four-step STAR answer structure, see 8 common behavioral interview questions, study a timed 90-second sample, then record each one on camera.",
+  "h1": "Behavioral Interview Questions: Answer 8 with STAR in 90 Seconds",
+  "heroText": "Interviewers ask behavioral questions because your past is the cheapest evidence of your future: a hypothetical invites a polished theory, a real story shows what you actually did when it counted. The STAR structure turns any story into a tight answer — Situation, Task, Action, Result — and this page gives you the eight questions that come up most, one worked 90-second example with a per-beat time budget, the compression rules that make a story fit the clock, and a way to record and self-rate every question on camera today.",
+  "ctas": [
+    {
+      "label": "Record these 8 questions now",
+      "href": "/mock-video-interview/",
+      "primary": true
+    },
+    {
+      "label": "See the one-way format",
+      "href": "/one-way-video-interview/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "star-in-30-seconds",
+      "title": "STAR in 30 seconds",
+      "body": "STAR is a four-beat shape for answering any question that starts with \"tell me about a time.\" It works because it forces you to pick one real story and spend most of the answer on what you did, rather than on the setting or the moral. Here is each beat and the one thing it must prove.",
+      "items": [
+        {
+          "title": "Situation",
+          "body": "Set the scene in one or two sentences: where you were, what was happening, why it mattered. What it must prove: this is a real, specific moment — not a general habit. If the listener cannot picture the scene, nothing that follows has weight."
+        },
+        {
+          "title": "Task",
+          "body": "State what you were responsible for in that moment. What it must prove: the stakes were yours. A task owned by \"the team\" or left vague makes the action that follows impossible to credit to you."
+        },
+        {
+          "title": "Action",
+          "body": "Walk through what you personally did, step by step, with the decisions you made visible. This is the longest beat on purpose — it is the part the interviewer is actually assessing, and it is where the answer is won or lost."
+        },
+        {
+          "title": "Result",
+          "body": "Say what changed because of your action, and stop talking. What it must prove: the story had an outcome. An answer that ends on the action, or trails into a second story, reads as unfinished no matter how good the middle was."
+        }
+      ]
+    },
+    {
+      "id": "why-behavioral",
+      "title": "Why interviewers ask behavioral questions instead of hypotheticals",
+      "body": "A hypothetical — \"what would you do if a teammate missed a deadline?\" — tests how well you construct an answer on the spot. A behavioral question — \"tell me about a time a teammate missed a deadline\" — tests what you have already done, which cannot be invented in the room. That is the whole reason behavioral questions dominate screening rounds, including recorded ones: they are harder to rehearse generically and easier to verify. The trade-off for you is that the format rewards preparation more than improvisation. Interviewers generally expect a story with a beginning, a middle and an end, delivered inside whatever the clock allows — and that is a shape you can practice until it is automatic."
+    },
+    {
+      "id": "the-8-questions",
+      "title": "The 8 behavioral questions to practice",
+      "body": "These eight cover the competencies that come up in nearly every behavioral round. Practice one story per question — one story, not a menu of stories — because under a countdown the story you have already chosen is the one you will tell.",
+      "items": [
+        {
+          "title": "1. Tell me about a time you worked on a team project.",
+          "body": "Tests collaboration: whether you can describe a shared outcome while keeping your own contribution visible."
+        },
+        {
+          "title": "2. Describe a conflict with a coworker and how you resolved it.",
+          "body": "Tests emotional control: whether you can disagree without villainizing anyone, and land on a resolution you drove."
+        },
+        {
+          "title": "3. Tell me about a time you failed.",
+          "body": "Tests honesty and learning: whether you own a real failure, name what you did about it, and can point to what changed afterward."
+        },
+        {
+          "title": "4. Give an example of when you led a team.",
+          "body": "Tests leadership: whether you can show direction, delegation and accountability rather than just doing the most work."
+        },
+        {
+          "title": "5. Describe a time you worked under pressure.",
+          "body": "Tests composure and prioritization: what you cut, what you protected, and how you kept the deliverable intact."
+        },
+        {
+          "title": "6. Tell me about a time you took initiative.",
+          "body": "Tests ownership: whether you act on problems nobody assigned to you, and follow through past the first step."
+        },
+        {
+          "title": "7. Describe a time you had to adapt to significant change.",
+          "body": "Tests flexibility: how you re-planned when the ground moved, without pretending the change was painless."
+        },
+        {
+          "title": "8. Tell me about a time you persuaded someone.",
+          "body": "Tests influence: whether you can change a decision with evidence and listening rather than volume or rank."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A 90-second model answer, beat by beat",
+      "body": "Below is a complete model answer to question 2 — the team-conflict question — timed for a 90-second answer cap. It is an example, written to show the shape; rewrite it with your own story before you record. The time budget beneath it is the working split: roughly 15 seconds of situation, 10 of task, 40 of action, 25 of result. Read the answer once, then read only the budgets and say your own version of each beat out loud — that second pass is where the rehearsal actually happens.",
+      "items": [
+        {
+          "title": "The question",
+          "body": "Describe a conflict with a coworker and how you resolved it."
+        },
+        {
+          "title": "0–15 seconds — Situation",
+          "body": "\"Last spring I was on a four-person team rebuilding our customer onboarding flow, and our developer and I disagreed on whether to launch with manual workarounds or wait two more weeks for full automation.\" One sentence of scene, one of stakes. No company history, no how-the-team-was-formed."
+        },
+        {
+          "title": "15–25 seconds — Task",
+          "body": "\"I owned the launch date and the customer commitment tied to it, so the decision could not just sit unresolved.\" This line is short because it should be: its only job is to put the problem in your hands."
+        },
+        {
+          "title": "25–65 seconds — Action",
+          "body": "\"First I stopped debating in group threads and asked him for a one-on-one, because half the disagreement was about who would carry the manual work after launch, not the launch itself. I asked him to walk me through his timeline, and I learned his real concern was that our team would inherit the workaround permanently. So I wrote a two-week plan: launch with the manual steps, with me covering them personally for the first week, and a named automation slot in the following sprint. I took the plan to our manager for a sanity check, then brought it back to him and asked him to change anything he thought was unrealistic. He changed the handover date and signed on.\" Notice what this beat contains: what you noticed, what you decided, what you wrote, who you looped in. Decisions are what make an action beat sound like a person, not a process."
+        },
+        {
+          "title": "65–90 seconds — Result",
+          "body": "\"We launched on the original date with the manual steps, I covered them for the week as promised, and the automation shipped in the next sprint. He and I later used the same plan format on two more launches, and it became the default for deadline disagreements on that team.\" One outcome for the project, one for the relationship, then stop. Resist the urge to add a lesson — the result already implies it."
+        },
+        {
+          "title": "The blank version — fill this in with your story",
+          "body": "Situation (0–15s): one sentence of scene, one of stakes — where, when, what was at issue. Task (15–25s): what you personally owned. Action (25–65s): the decision to act, what you did first, what you learned that changed your approach, what you built or proposed, who you brought in. Result (65–90s): what changed, and one line on what lasted. Four prompts, four beats, one story. Write it once in full sentences, then compress it with the rules below."
+        }
+      ]
+    },
+    {
+      "id": "compression-rules",
+      "title": "Five compression rules for the 90-second cap",
+      "body": "Every story fits 90 seconds if you cut the right things. These five rules are the whole discipline of star method interview practice under a timer — apply them to your written draft, then rehearse aloud against a clock until each beat lands inside its budget without you counting seconds in your head.",
+      "items": [
+        {
+          "title": "Cut backstory to two sentences",
+          "body": "The situation beat is two sentences, maximum. Anything about how the team was formed, what the company does, or how the project started gets deleted. If a listener needs a fact to follow the story, it goes in those two sentences; everything else, they will not miss."
+        },
+        {
+          "title": "Keep one concrete number",
+          "body": "One number — four people, two weeks, thirty tickets — anchors the story and makes the result feel measured. One. A number per sentence turns an answer into a report, and stacking figures eats seconds you need for the action beat."
+        },
+        {
+          "title": "Drop extra characters",
+          "body": "Two named roles at most: you, and the one other person or group the story turns on. Every additional colleague, manager or department costs an introduction you cannot afford, and splits the credit the action beat is meant to earn."
+        },
+        {
+          "title": "Mark your breath points",
+          "body": "On your written draft, put a slash at the three places you will breathe: end of situation, end of task, before the result. A marked pause reads as composure; an unmarked one arrives as you run out of air mid-sentence, which on camera reads as running out of answer."
+        },
+        {
+          "title": "Rehearse aloud against a timer",
+          "body": "Reading your draft in your head always runs fast; saying it runs true. Say the whole answer out loud against a clock, note where you blow the budget, cut there, and repeat until it fits with room to breathe. Two or three aloud passes beat twenty silent ones."
+        }
+      ]
+    },
+    {
+      "id": "record-each-question",
+      "title": "Record all 8 questions in the studio",
+      "body": "Reading about answers builds the map; recording builds the reflex. The mock video interview studio on this site runs the full timed loop in your browser — question on screen, prep countdown, answer recording, replay, self-rating and a report — with no sign-up and nothing uploaded anywhere. Here is how to run all eight questions through it in one sitting.",
+      "items": [
+        {
+          "title": "Open the studio and choose your questions",
+          "body": "Open /mock-video-interview/. You can start with the default question set right away, but for this drill pick the custom question option and paste each of the eight questions above into the custom question box, one per line, in the order you want to face them — start with the ones that feel weakest while you still have energy for retakes."
+        },
+        {
+          "title": "Set the timing to prep 30 / answer 90",
+          "body": "Set preparation time to 30 seconds and answer time to 90 seconds, the budget the model answer above is built for. During prep the question card stays visible on screen while the countdown runs, so you can re-read the prompt as you choose your story — and recording starts the moment the phase flips to the answer timer, which is exactly the pressure you are rehearsing for."
+        },
+        {
+          "title": "Run the round",
+          "body": "Answer each question in one take, out loud, at your normal pace. Do not restart a take to fix a stumble — the real round may not let you, and a take that survives one imperfect sentence is worth more practice than a perfect fourth attempt. Work through all eight before you review any of them; the fatigue at question six is part of what you are training."
+        }
+      ]
+    },
+    {
+      "id": "replay-and-self-review",
+      "title": "Replay, rate and export",
+      "body": "The review pass is where takes become answers. After the round, replay each recording and judge it against the same four beats you just studied, using what the studio reports rather than what you remember feeling.",
+      "items": [
+        {
+          "title": "Check STAR coverage against the reported times",
+          "body": "Play each take back and confirm all four beats arrived before the clock. The tool reports the exact prep and answer durations it recorded, so compare what you planned — 15 / 10 / 40 / 25 — against what actually happened. A take that never reached the result is the single most common miss, and it is a structure problem, not a speed problem: shorten the situation and the task, not the whole answer."
+        },
+        {
+          "title": "Rate each beat with the four STAR sliders",
+          "body": "The studio gives you a slider for each of the four STAR beats. Score honestly: a situation that ran three sentences is not a five, and an action beat that described the team rather than you is not one either. The gap between sliders is the useful signal — a strong action score beside a weak result score means you know what you did but not what it achieved, which is a fixable ending."
+        },
+        {
+          "title": "Export the report and avoid the three scoring mistakes",
+          "body": "Export the plain-text report, which carries your self-ratings stamped with the per-answer durations, and keep it next to your written drafts. As you review, watch for the mistakes that cost the most marks with a human reviewer: no result at all, a situation that rambles past its two sentences, and a take that is obviously being read from a script — flat delivery is audible, and it is why the compression rules end with rehearsing aloud rather than memorizing."
+        }
+      ]
+    },
+    {
+      "id": "no-camera-and-no-scoring",
+      "title": "No camera, and no score — the honest limits",
+      "body": "Two things about this loop should be said plainly, because both are load-bearing. First, if your browser denies camera permission or your device has no camera at all, the studio does not stop: the same countdown runs in timed text mode, so you still get the prep-and-answer clock, the pacing pressure and the report, and the loop completes either way. Second, nothing scores your answer. There is no AI assessment, no transcript, no automated score anywhere in the report — what you get is your own STAR self-rating alongside the recorded timings, and that is a feature rather than a gap: the judgement you practice making here, about whether your result beat landed, is close to the judgement an interviewer makes. A machine's number would teach you to chase the number; your own rating teaches you to hear your answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many stories do I need for a behavioral round?",
+      "answer": "Eight well-chosen stories — one per question above — cover most behavioral rounds, and many stories can flex between questions: a leadership story often contains a usable pressure beat. Build one story per question first, then look for overlaps rather than writing sixteen separate answers."
+    },
+    {
+      "question": "What if my real interview allows a different answer length than 90 seconds?",
+      "answer": "Keep the same proportional split — roughly one-sixth situation, one-ninth task, just under half action, the remainder result — and scale the budgets to your cap. The compression rules and the structure do not change with the clock; only the seconds per beat do."
+    },
+    {
+      "question": "Can I use the same practice loop for a one-way recorded interview?",
+      "answer": "Yes — the timed prep-and-answer structure in the studio mirrors how a one-way video interview works, so the takes you record here transfer directly. The one-way format page explains what changes when the answers are submitted rather than spoken live."
+    }
+  ]
+}

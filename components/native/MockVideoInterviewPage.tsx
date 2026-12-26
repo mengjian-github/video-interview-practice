@@ -1,4 +1,4 @@
-import { HeroTool, ToolFrame, Section, Points, Faq, Closing, inline } from "../Layout";
+import { HeroTool, ToolFrame, Section, Points, Cards, Faq, Closing, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
 import MockInterviewStudio from "./MockInterviewStudio";
@@ -109,6 +109,14 @@ export default function MockVideoInterviewPage({ content, config }: { route: Rou
               <Faq items={content.faq.map((entry, index) => ({ key: String(index), question: entry.question, answer: entry.answer }))} />
             </Section>
           ) : null}
+          <Section id="related-pages" title="Related pages">
+            <Cards>
+              <article className="ss-card">
+                <h3><a href="/behavioral-interview-questions-star/">STAR interview questions</a></h3>
+                <p>Answer eight common behavioral questions with STAR, rehearsed to a 90-second clock.</p>
+              </article>
+            </Cards>
+          </Section>
           {last ? (
             <Closing
               id="start"
