@@ -14,9 +14,10 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-26 · Display face moved from Source Serif 4 to Newsreader for this site; ink green #14231F stage, ivory #F6F2E9 ground, deep teal #0F766E actions and Public Sans body stay. — why: The design check flagged Source Serif 4 as shared with a recently published site (prj_13ee1b7e-607, teal + ivory + same serif); the owner's brief still names teal actions, so only the display face changed. Never reintroduce Coral #E4572E or Fraunces. (from run_c055beec-dea-design)
 
 ## Open issues
+- 2026-12-26 · 转化复核回放 /mock-video-interview/（桌面与 390px，作答→STAR 自评→导出报告，核对下载文件非空且含题目、用时、自评）在 2026-12-26 17:41 UTC 重试仍因云浏览器被占用未执行；resultChecks 继续保持待验证，不标记通过，且按工具提示不再自动排下一次重试。 — why: browse 返回云浏览器不可用并明确指示不要安排再次重试；保留待验证状态直到浏览器真正能运行。 (from dijiang:turn_174f3bb7af3d4078919e)
 - 2026-12-26 · /mock-video-interview/ 转化复核回放（桌面与 390px 作答→STAR 自评→导出报告）在 2026-12-26 11:41 UTC 重试 browse 仍返回 cloud_browser_held；每 2 小时循环跟进已存在（djfollow_93749e61bd5d4a34af4b，下次约 13:42 UTC），通过前 conversion-scorecard.json 的 resultChecks 保持 d — why: 云浏览器被占用，交互与下载文件未实测，不能把页面可打开当作回放通过；避免重复新建排程。 (from dijiang:turn_1249c85ff1114e3898ea)
 - 2026-12-26 · 转化复核回放 /mock-video-interview/（桌面与 390px，作答→STAR 自评→导出报告，核对下载文件非空且含题目、用时、自评）在 2026-12-26 07:41 UTC 重试 browse 仍返回 cloud_browser_held，已顺延至约 09:41 UTC 再试；通过前 resultChecks 保持待验证，不标记通过。 — why: 云浏览器仍被占用不可用，回放验证不能视为已完成，按约 2 小时间隔继续重试。 (from dijiang:turn_4fbc90f3c04944449019)
 

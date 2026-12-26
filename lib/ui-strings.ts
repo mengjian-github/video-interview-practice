@@ -42,9 +42,9 @@ const primary = {
   "phase.done": "Take recorded",
   "phase.text": "Answer out loud — this take is not recorded",
   "phase.liveStatus":
-    "The recording stays on this device. Stop to review it and download your report.",
+    "Your take stays on this device. Stop to review it and download your report.",
   "phase.liveStatus.text":
-    "Stop to review your answer and download it. Your text stays on this device.",
+    "Stop to review your text practice answer and download your report. Your text stays on this device.",
   "state.error": "This run could not start",
   "state.empty": "No take yet",
 
