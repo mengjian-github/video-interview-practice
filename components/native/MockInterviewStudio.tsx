@@ -482,7 +482,7 @@ export default function MockInterviewStudio({
             <p className="tool-hint">
               {mode === "text" || fallback
                 ? t["phase.liveStatus.text"]
-                : t["phase.liveStatus"]}
+                : t["phase.liveStatus"] || t["control.stopTake"]}
             </p>
             {(cameraOn || (phase === "answer" && mode === "text")) && (
               <div className="tool-preview">
@@ -516,6 +516,7 @@ export default function MockInterviewStudio({
           <p className="tool-question" id="vipqtext-result">
             {question}
           </p>
+          <h3 className="tool-result-title">{t["phase.review"]}</h3>
           <dl className="tool-timings">
             <div>
               <dt>{t["report.prepTime"]}</dt>
