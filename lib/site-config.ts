@@ -199,6 +199,15 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The owner's analytics tags (kept current by Shipsite). Loaded by
+   *  components/site/AnalyticsTags.tsx, production builds only. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string } | null;
+  } | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
 };
