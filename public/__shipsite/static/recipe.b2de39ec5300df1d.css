@@ -113,6 +113,8 @@ button{font:inherit}
 }
 .ss-secondary:hover{background:var(--stone);border-color:var(--accent);color:#0B5B55}
 .ss-secondary:active{background:#E2DBC9;transform:translateY(1px)}
+.ss-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ss-actions .ss-primary,.ss-actions .ss-secondary{min-height:52px}
 .ss-secondary[data-wide="true"]{width:100%}
 .ss-link{
   background:none;border:0;padding:10px 2px;min-height:var(--tap);

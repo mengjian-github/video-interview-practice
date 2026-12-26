@@ -971,12 +971,17 @@ a:hover {
 
 /* ---- Site chrome (SiteChrome.tsx) ---- */
 .vip-skip {
-  position: absolute; left: -9999px; top: 0; z-index: 60;
+  position: absolute; transform: translateX(-110%); top: 0; z-index: 60;
   background: var(--color-accent); color: var(--color-on-accent);
   padding: var(--space-3) var(--space-4); border-radius: 0 0 var(--radius-m) 0;
   font-weight: 600;
 }
-.vip-skip:focus-visible { left: 0; }
+.vip-skip:focus-visible { transform: none; }
+.ss-updated { margin-top: var(--space-4, 2rem); font-size: 0.875rem; color: var(--muted, #5a6b66); }
+
+/* Widen the label (first) column of data tables so labels never wrap to two lines on narrow screens */
+.ss-scroll table th:first-child,
+.ss-scroll table td:first-child { min-inline-size: 9em; }
 .vip-header {
   background: var(--color-stage); color: var(--color-ground);
   border-bottom: 1px solid rgba(246, 242, 233, 0.14);

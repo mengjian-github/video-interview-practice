@@ -76,6 +76,9 @@ export default function HomePage({ route, content, config }: { route: Route; con
             action={<a className="ss-primary" href="#studio">{actionLabel}</a>}
           />
         ) : null}
+        {route.lastModified ? (
+          <p className="ss-updated">Last updated: {route.lastModified}</p>
+        ) : null}
       </main>
       <SiteFooter />
     </>

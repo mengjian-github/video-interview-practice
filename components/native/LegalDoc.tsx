@@ -1,4 +1,4 @@
-import { Section } from "../Layout";
+import { Faq, Section } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
 import type { PageContent, PageSection, Route } from "@/lib/content";
@@ -13,6 +13,11 @@ export default function LegalDoc({ route, content, config }: { route: Route; con
         {content.sections.map((section) => (
           <CopySection key={section.id} section={section as PageSection} />
         ))}
+        {content.faq?.length ? (
+          <Section id="faq" title="Frequently asked questions">
+            <Faq items={content.faq.map((entry, index) => ({ key: String(index), question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter />
     </>

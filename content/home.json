@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "id": "worked-run",
+      "id": "how-to-practice",
       "title": "A worked run: one question, 30-second prep, 90-second answer",
       "body": "Here is a complete single-question run through the studio above, exactly as it behaves in this browser, with the numbers it actually reported. Use it as a script for your first attempt at video interview practice, then swap in your own story. Every step links back to the working tool — nothing here is a mock-up.",
       "steps": [
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "id": "playback-and-report",
+      "id": "privacy-and-local-recording",
       "title": "What the playback and the STAR report actually show",
       "body": "The point of watching yourself is not vanity. Playback shows the things an interviewer notices first and you never hear while speaking, and the report turns one take into a written record you can compare against tomorrow's take. Both stay on your device: the recording never leaves the browser, and the report is written straight to your downloads folder.",
       "items": [
@@ -159,7 +159,7 @@
       }
     },
     {
-      "id": "question-sets",
+      "id": "questions-by-role",
       "title": "Question sets by role and competency, expanded",
       "body": "The studio ships with six built-in sets plus a custom box. Each set draws real interview questions for its audience, and any question from any set can be answered with the same prep-and-answer loop. This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a timer, and work through the set in order or jump around.",
       "table": {
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "id": "camera-and-microphone",
+      "id": "fallbacks-and-limits",
       "title": "Camera and microphone problems, one by one",
       "body": "Browser video fails in predictable ways. Each fix below takes under a minute, and every one of them still leaves you a working practice path in this tool. Nothing about your camera feed is transmitted anywhere — the recording lives in the tab until you clear it or download it.",
       "items": [
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "id": "alone-or-with-a-friend",
+      "id": "pro-saves",
       "title": "Practising alone vs with a friend",
       "body": "Solo runs and paired runs train different failures, and the strongest preparation uses both. The studio supports either: alone, you grade yourself against the four-point check; with a partner, they ask the questions live and watch you answer on camera.",
       "table": {
