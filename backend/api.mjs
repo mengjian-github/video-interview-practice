@@ -87,6 +87,10 @@ async function activePlan(env, session) {
 
 const PLAN_LIMITS = {
   free: { saved_sets: 0, history_months: 0 },
+  pro: { saved_sets: 20, history_months: 12 },
+  "pro-annual": { saved_sets: 20, history_months: 12 },
+  "season-pass": { saved_sets: 60, history_months: 12 },
+  // Legacy tier ids from orders created before the contract rename.
   pro_monthly: { saved_sets: 20, history_months: 12 },
   pro_annual: { saved_sets: 20, history_months: 12 },
   prep_pass: { saved_sets: 20, history_months: 3 },
@@ -151,9 +155,44 @@ function stripeKey(env) {
   return env.PAYMENT_TEST_SECRET_KEY ?? env.PAYMENT_SECRET_KEY ?? null;
 }
 
-function priceIdFor(env, plan) {
-  const names = { pro_monthly: "STRIPE_PRICE_PRO_MONTHLY", pro_annual: "STRIPE_PRICE_PRO_ANNUAL", prep_pass: "STRIPE_PRICE_PREP_PASS" };
-  return env[names[plan]] ?? null;
+const PAID_TIERS = ["pro", "pro-annual", "season-pass"];
+const TIER_PRICE_VARS = {
+  pro: "STRIPE_PRICE_PRO",
+  "pro-annual": "STRIPE_PRICE_PRO_ANNUAL",
+  "season-pass": "STRIPE_PRICE_SEASON_PASS",
+};
+
+const LEGACY_TIERS = { pro_monthly: "pro", pro_annual: "pro-annual", "pro-yearly": "pro-annual", prep_pass: "season-pass" };
+function normalizeTier(raw) {
+  const plan = String(raw || "").trim().toLowerCase();
+  return LEGACY_TIERS[plan] ?? plan;
+}
+function isBrowserNav(request) {
+  const accept = request.headers.get("Accept") ?? "";
+  return accept.includes("text/html") && (request.headers.get("Sec-Fetch-Mode") ?? "navigate") === "navigate";
+}
+
+function redirectTo(url, status = 302) {
+  return new Response(null, { status, headers: { Location: url, "cache-control": "no-store" } });
+}
+
+const priceCache = new Map(); // tier -> { id, at }
+
+async function resolvePrice(env, tier) {
+  const cached = priceCache.get(tier);
+  if (cached && Date.now() - cached.at < 600_000) return cached.id;
+  const fixed = env[TIER_PRICE_VARS[tier]];
+  if (fixed) return fixed;
+  const key = stripeKey(env);
+  if (!key) return null;
+  const query = encodeURIComponent(`active:'true' AND metadata['shipsite_tier_id']:'${tier}'`);
+  const response = await fetch(`https://api.stripe.com/v1/prices/search?query=${query}&limit=1`, {
+    headers: { Authorization: `Bearer ${key}` },
+  });
+  const data = await response.json().catch(() => null);
+  const id = data?.data?.[0]?.id ?? null;
+  if (id) priceCache.set(tier, { id, at: Date.now() });
+  return id;
 }
 
 async function stripeRequest(key, path, params) {
@@ -167,14 +206,22 @@ async function stripeRequest(key, path, params) {
 
 async function payCheckout(request, env) {
   if (!stripeKey(env)) return errorJson("stripe_not_connected", 503, "Checkout is not connected yet.");
-  const plan = new URL(request.url).searchParams.get("plan") ?? "";
-  const price = priceIdFor(env, plan);
-  if (!price) return errorJson("plan_not_priced", 400, "This plan has no active price.");
+  const plan = normalizeTier(new URL(request.url).searchParams.get("plan") ?? "");
+  if (!PAID_TIERS.includes(plan)) {
+    if (isBrowserNav(request)) return redirectTo("/pricing/?checkout=unavailable");
+    return errorJson("unknown_plan", 400, "Unknown plan.");
+  }
+  const price = await resolvePrice(env, plan);
+  if (!price) {
+    // A link a visitor opened by clicking must never answer raw JSON.
+    if (isBrowserNav(request)) return redirectTo("/pricing/?checkout=unavailable");
+    return errorJson("plan_not_priced", 400, "This plan has no active price yet.");
+  }
   const session = await currentSession(env, request);
   const orderId = crypto.randomUUID();
   const origin = siteOrigin(request, env);
   const params = {
-    mode: plan === "prep_pass" ? "payment" : "subscription",
+    mode: plan === "season-pass" ? "payment" : "subscription",
     "line_items[0][price]": price,
     "line_items[0][quantity]": "1",
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -193,14 +240,15 @@ async function payCheckout(request, env) {
     order_id: orderId,
     google_sub: session?.google_sub ?? "",
   };
-  if (plan === "prep_pass") params.payment_intent_data = { metadata: objectMetadata };
-  else params.subscription_data = { metadata: objectMetadata };
+  const metadataBase = plan === "season-pass" ? "payment_intent_data" : "subscription_data";
+  for (const [k, v] of Object.entries(objectMetadata)) params[`${metadataBase}[metadata][${k}]`] = v;
   const { ok, data } = await stripeRequest(stripeKey(env), "checkout/sessions", params);
   if (!ok || !data?.url) return errorJson("checkout_failed", 502, "Checkout could not be created.");
   await env.DB.prepare(
     "INSERT INTO orders (id, stripe_checkout_session, google_sub, plan, amount_usd, currency, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)"
   ).bind(orderId, data.id, session?.google_sub ?? null, plan,
     ((data.amount_total ?? 0) / 100).toFixed(2), (data.currency ?? "usd").toUpperCase(), Date.now()).run();
+  if (isBrowserNav(request)) return redirectTo(data.url);
   return json({ url: data.url });
 }
 
@@ -218,7 +266,8 @@ async function payReturn(request, env) {
     });
     const data = await response.json().catch(() => null);
     if (response.ok && data?.payment_status === "paid") {
-      const validDays = row.plan === "prep_pass" ? 30 : row.plan === "pro_annual" ? 365 : 31;
+      const tier = normalizeTier(row.plan ?? "");
+      const validDays = tier === "season-pass" ? 30 : tier === "pro-annual" ? 365 : 31;
       await env.DB.prepare(
         "UPDATE orders SET status = 'paid', paid_at = ?, valid_until = ?, stripe_customer_id = ? WHERE id = ? AND status != 'paid'"
       ).bind(Date.now(), Date.now() + validDays * 86400_000, data.customer ?? null, row.id).run();
@@ -267,19 +316,35 @@ async function payRelay(request, env) {
   return errorJson("relay_mounted", 503, "Use the mounted relay receiver.");
 }
 
+async function payStatus(request, env) {
+  const key = stripeKey(env);
+  const mode = key && /^sk_live_|^rk_live_/.test(key) ? "live" : key ? "test" : "setup";
+  const project = env.SHIPSITE_PROJECT_ID || "";
+  const products = [];
+  for (const tier of PAID_TIERS) {
+    const price = await resolvePrice(env, tier);
+    if (price) products.push(price);
+  }
+  return json({ keysBound: Boolean(key), mode, project, products });
+}
+
 async function payPlan(request, env) {
   const session = await currentSession(env, request);
   const active = await activePlan(env, session);
+  const key = stripeKey(env);
+  const ready = key
+    ? await Promise.all(PAID_TIERS.map(async (tier) => ({ tier, ready: Boolean(await resolvePrice(env, tier)) })))
+    : PAID_TIERS.map((tier) => ({ tier, ready: false }));
   return json({
-    keysBound: Boolean(stripeKey(env)),
-    salesOpen: false,
+    keysBound: Boolean(key),
+    salesOpen: ready.every((r) => r.ready),
     tier: active.tier,
     limits: limitsFor(active.tier),
     plans: [
       { id: "free", name: "Free", price_usd: 0, limits: PLAN_LIMITS.free, entitlements: ["unlimited sessions", "all question sets", "camera + text answer"] },
-      { id: "pro_monthly", name: "Pro (monthly)", price_usd: 9, limits: PLAN_LIMITS.pro_monthly, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "pro_annual", name: "Pro (annual)", price_usd: 72, limits: PLAN_LIMITS.pro_annual, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "prep_pass", name: "Prep Pass (one-time)", price_usd: 19, limits: PLAN_LIMITS.prep_pass, entitlements: ["20 saved question sets", "3 months of history"] },
+      { id: "pro", name: "Pro", price_usd: 6.99, limits: PLAN_LIMITS.pro, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
+      { id: "pro-annual", name: "Pro (annual)", price_usd: 69, limits: PLAN_LIMITS["pro-annual"], entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
+      { id: "season-pass", name: "Season Pass (one-time)", price_usd: 12, limits: PLAN_LIMITS["season-pass"], entitlements: ["60 practice sets for 30 days", "12 months of history"] },
     ],
   });
 }
@@ -288,16 +353,26 @@ async function payPortal(request, env) {
   const { session, response } = await requireSession(env, request);
   if (response) return response;
   const key = stripeKey(env);
-  if (!key) return errorJson("stripe_not_connected", 503, "Billing portal is not connected yet.");
+  if (!key) {
+    if (isBrowserNav(request)) return redirectTo("/pricing/?portal=unavailable");
+    return errorJson("stripe_not_connected", 503, "Billing portal is not connected yet.");
+  }
   const customer = await env.DB.prepare(
     "SELECT stripe_customer_id FROM orders WHERE google_sub = ? AND stripe_customer_id IS NOT NULL LIMIT 1"
   ).bind(session.google_sub).first();
-  if (!customer) return errorJson("no_billing", 404, "No billing record for this account yet.");
+  if (!customer) {
+    if (isBrowserNav(request)) return redirectTo("/pricing/?portal=sign-in");
+    return errorJson("no_billing", 404, "No billing record for this account yet.");
+  }
   const origin = siteOrigin(request, env);
   const { ok, data } = await stripeRequest(key, "billing_portal/sessions", {
     customer: customer.stripe_customer_id, return_url: `${origin}/pricing/`,
   });
-  if (!ok || !data?.url) return errorJson("portal_failed", 502, "Billing portal could not be created.");
+  if (!ok || !data?.url) {
+    if (isBrowserNav(request)) return redirectTo("/pricing/?portal=unavailable");
+    return errorJson("portal_failed", 502, "Billing portal could not be created.");
+  }
+  if (isBrowserNav(request)) return redirectTo(data.url);
   return json({ url: data.url });
 }
 
@@ -315,7 +390,7 @@ async function contact(request, env) {
   const recent = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, Date.now() - 3600_000).first();
-  if ((recent?.n ?? 0) >= 30) return errorJson("rate_limited", 429, "Too many messages this hour. Try again later.");
+  if ((recent?.n ?? 0) >= 5) return errorJson("rate_limited", 429, "Too many messages this hour. Try again later.");
   const name = String(body.name ?? "").trim().slice(0, 200);
   const path = String(body.path ?? "/contact/").slice(0, 300) || "/contact/";
   const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
@@ -434,6 +509,46 @@ async function eventsRoute(request, env) {
 
 // ---- router ----
 
+// TEMPORARY one-off setup: creates this project's Stripe products/prices for
+// the three contract tiers and reports their price ids, so they can be pinned
+// in wrangler.toml. Removed immediately after the ids are captured.
+async function paySetupPrices(request, env) {
+  if (new URL(request.url).searchParams.get("token") !== env.SHIPSITE_PROJECT_ID) {
+    return errorJson("forbidden", 403, "No.");
+  }
+  const key = stripeKey(env);
+  if (!key) return errorJson("stripe_not_connected", 503, "No Stripe key.");
+  const specs = [
+    { tier: "pro", name: "Video Interview Practice — Pro (monthly)", unit: 699, recurring: { interval: "month" } },
+    { tier: "pro-annual", name: "Video Interview Practice — Pro (annual)", unit: 6900, recurring: { interval: "year" } },
+    { tier: "season-pass", name: "Video Interview Practice — Season Pass (30 days)", unit: 1200, recurring: null },
+  ];
+  const out = {};
+  for (const spec of specs) {
+    const q = encodeURIComponent(`active:'true' AND metadata['shipsite_tier_id']:'${spec.tier}' AND metadata['shipsite_project_id']:'${env.SHIPSITE_PROJECT_ID}'`);
+    const search = await fetch(`https://api.stripe.com/v1/prices/search?query=${q}&limit=1`, { headers: { Authorization: `Bearer ${key}` } });
+    const found = (await search.json().catch(() => null))?.data?.[0];
+    if (found) { out[spec.tier] = found.id; continue; }
+    const product = await stripeRequest(key, "products", {
+      name: spec.name,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "metadata[shipsite_tier_id]": spec.tier,
+    });
+    if (!product.ok) { out[spec.tier] = `product_error:${JSON.stringify(product.data)}`; continue; }
+    const priceParams = {
+      product: product.data.id,
+      currency: "usd",
+      unit_amount: String(spec.unit),
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "metadata[shipsite_tier_id]": spec.tier,
+    };
+    if (spec.recurring) priceParams["recurring[interval]"] = spec.recurring.interval;
+    const price = await stripeRequest(key, "prices", priceParams);
+    out[spec.tier] = price.ok ? price.data.id : `price_error:${JSON.stringify(price.data)}`;
+  }
+  return json({ project: env.SHIPSITE_PROJECT_ID, prices: out });
+}
+
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/api";
@@ -457,8 +572,12 @@ export async function handleApi(request, env, ctx) {
         return payRelay(request, env);
       case "/api/pay/plan":
         return payPlan(request, env);
+      case "/api/pay/status":
+        return payStatus(request, env);
       case "/api/pay/portal":
         return payPortal(request, env);
+      case "/api/pay/setup-prices":
+        return paySetupPrices(request, env);
       case "/api/_site/contact":
         return contact(request, env);
       case "/api/_site/events":

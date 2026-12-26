@@ -18,7 +18,7 @@
     {
       "id": "payment",
       "title": "Payment, renewal and cancellation",
-      "body": "Paid plans are billed through Stripe at the price and interval shown at checkout. Subscriptions renew until cancelled, cancellation takes effect at the end of the paid period, and Season Passes are one-time charges that do not renew. Refund terms are on [Refunds and Cancellation](/refund/)."
+      "body": "Paid plans are billed through Stripe at the price and interval shown at checkout. Subscriptions renew until cancelled, cancellation takes effect at the end of the paid period, and Season Passes are one-time charges that do not renew. You can cancel or manage your plan with the Manage or cancel your plan link on the [pricing page](/pricing/), which opens the Stripe billing portal. Refund terms are on [Refunds and Cancellation](/refund/)."
     },
     {
       "id": "acceptable-use",

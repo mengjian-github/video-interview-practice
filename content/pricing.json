@@ -12,11 +12,11 @@
       "product": "pro"
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Start Pro annual",
       "href": "/pricing/",
       "primary": false,
       "action": "link",
-      "product": "pro-yearly"
+      "product": "pro-annual"
     },
     {
       "label": "Buy the Season Pass",
@@ -41,12 +41,12 @@
           "body": "For steady preparation. Your custom question sets (up to 20) and 12 months of progress history are saved to your account, with no cap on practice sessions."
         },
         {
-          "title": "Pro yearly — $69 a year",
-          "body": "The same saves for a year at about $5.75 a month equivalent — save about 18% against paying monthly."
+          "title": "Pro annual — $69 a year",
+          "body": "The same saves for a year at about $5.75 a month equivalent — save about 17% against paying monthly."
         },
         {
           "title": "Season Pass (30 days) — $12",
-          "body": "A pass covering 30 access days for one interview deadline: 60 saved question sets and 12 months of progress history, expiring after 30 access days."
+          "body": "A pass covering one interview deadline: 60 saved question sets and 12 months of progress history for 30 days, expiring at the end of them."
         }
       ]
     },
@@ -96,8 +96,8 @@
           },
           {
             "cells": [
-              "Pro yearly",
-              "$69 (about $5.75/mo equiv.)",
+              "Pro annual",
+              "$69 ($5.75/mo equiv.)",
               "Yearly",
               "20",
               "12 months",
@@ -105,7 +105,7 @@
               "Ongoing"
             ],
             "status": "working",
-            "recordKey": "plan-pro-yearly",
+            "recordKey": "plan-pro-annual",
             "observedAt": "2026-12-23"
           },
           {
@@ -133,7 +133,7 @@
       "items": [
         {
           "title": "Can I cancel Pro anytime?",
-          "body": "Yes. Cancel from your account whenever you like; you keep access to your saved question sets and history until the end of the period you have already paid for, then the plan stops renewing."
+          "body": "Yes. Use the Manage or cancel your plan link on this page, which opens the billing portal where you can cancel or update payment details; you keep access to your saved question sets and history until the end of the period you have already paid for, then the plan stops renewing."
         },
         {
           "title": "Do you offer refunds?",
@@ -141,7 +141,7 @@
         },
         {
           "title": "What happens to my saved sets when a plan ends?",
-          "body": "On the monthly or yearly Pro plan, question sets and history are kept on your account and come back if you resubscribe. On a Season Pass they are kept for the 30 access days and the 12 months of history the pass covers."
+          "body": "On the monthly or annual Pro plan, question sets and history are kept on your account and come back if you resubscribe. On a Season Pass they are kept for the 30 days the pass covers, along with the 12 months of history it includes."
         },
         {
           "title": "Are practice sessions capped on the free plan?",
@@ -184,7 +184,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Pro yearly",
+            "name": "Pro annual",
             "price": "69",
             "priceCurrency": "USD"
           },
@@ -204,7 +204,7 @@
             "name": "Can I cancel Pro anytime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancel from your account whenever you like; you keep access until the end of the period you have already paid for."
+              "text": "Yes. Use the Manage or cancel your plan link on the pricing page, which opens the billing portal; you keep access until the end of the period you have already paid for."
             }
           },
           {

@@ -43,6 +43,9 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+STRIPE_PRICE_PRO = "price_1Ur2gkGILeKe9UoaUYr5a27P"
+STRIPE_PRICE_PRO_ANNUAL = "price_1Ur2gkGILeKe9Uoarm5fMDAC"
+STRIPE_PRICE_SEASON_PASS = "price_1Ur2glGILeKe9UoafRtJiPMf"
 
 [env.production]
 name = "videointerviewpractice-com"

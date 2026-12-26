@@ -7,9 +7,9 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { Route } from "@/lib/content";
 
 const PLANS: Array<{ id: string; match: RegExp; action: string }> = [
-  { id: "pro", match: /pro\b/i, action: "Start Pro" },
-  { id: "pro-yearly", match: /pro yearly/i, action: "Start Pro yearly" },
-  { id: "season-pass", match: /season pass/i, action: "Buy the Season Pass" },
+  { id: "pro", match: /\bpro\b(?!.*(annual|yearly))/i, action: "Start Pro" },
+  { id: "pro-annual", match: /pro (annual|yearly)/i, action: "Start Pro annual" },
+  { id: "season-pass", match: /season pass|prep pass/i, action: "Buy the Season Pass" },
 ];
 
 function planFor(title: string) {
@@ -61,6 +61,9 @@ export default function PricingPage({ route, content, config }: { route: Route; 
         {copySections.map((section) => (
           <CopySection key={section.id} section={section as PageSection} />
         ))}
+        <p className="vip-note" style={{ textAlign: "center" }}>
+          <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>
+        </p>
         {faqItems.length ? (
           <Section id="faq" title="Frequently asked questions">
             <Faq items={faqItems.map((entry, index) => ({ key: String(index), question: entry.question, answer: entry.answer }))} />

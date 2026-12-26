@@ -159,7 +159,6 @@ function failureHint(kind: "PAY"|"AUTH"|"APP", root: Element) {
   root.append(hint);
 }
 
-
 export function SiteEvents(): null {
   const path = usePathname();
   useEffect(() => { watch(); }, []);

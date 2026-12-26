@@ -424,44 +424,6 @@
     border-radius: .375rem;
     font-weight: 600;
   }
-  /* Native contact pages use both wrapping labels and label/control pairs.
-     A reset removes even the border of an empty field. Stay below site styles. */
-  :where(form[data-shipsite-contact]:not([hidden]):has(textarea)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ss-related);
-    max-inline-size: 44rem;
-  }
-  :where(form[data-shipsite-contact]:has(textarea) > :is(div, label):not([hidden], [aria-hidden="true"]):has(> :is(textarea, input[type="email"], input[type="text"], input:not([type])))) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3xs);
-    min-inline-size: 0;
-  }
-  :where(form[data-shipsite-contact]:has(textarea) :is(textarea, select, input[type="email"], input[type="text"], input[type="tel"], input[type="url"], input:not([type])):not([hidden], [aria-hidden="true"])) {
-    box-sizing: border-box;
-    min-inline-size: 0;
-    inline-size: 100%;
-    min-block-size: 2.75rem;
-    padding: .625rem .75rem;
-    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-    border-radius: .375rem;
-  }
-  :where(form[data-shipsite-contact] textarea) { min-block-size: 8rem; resize: vertical; }
-  :where(form[data-shipsite-contact]:has(textarea) input:is([type="checkbox"], [type="radio"])) { justify-self: start; }
-  :where(form[data-shipsite-contact] :is(input, select, textarea, button):focus-visible) {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-  :where(form[data-shipsite-contact]:has(textarea) button[type="submit"]) {
-    justify-self: start;
-    min-block-size: 2.75rem;
-    max-inline-size: 100%;
-    padding: .625rem 1rem;
-    border: 1px solid currentColor;
-    border-radius: .375rem;
-    font-weight: 600;
-  }
   /* A newly revealed label should not move the existing controls. Take the shared label
      width from the available space, so separate settings groups use the same edge. */
   @container ss-form (min-width: 32rem) {
