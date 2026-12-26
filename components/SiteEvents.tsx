@@ -159,14 +159,6 @@ function failureHint(kind: "PAY"|"AUTH"|"APP", root: Element) {
   root.append(hint);
 }
 
-// A short UTC lookup window, deliberately no visitor id, URL or error payload.
-function failureHint(kind: "PAY"|"AUTH"|"APP", root: Element) {
-  if (!root?.append || root.querySelector?.("[data-ss-fault]")) return;
-  const hint = document.createElement("small");
-  hint.dataset.ssFault = kind;
-  hint.textContent = " " + kind + "-" + Math.floor(Date.now()/1000).toString(36).toUpperCase();
-  root.append(hint);
-}
 
 export function SiteEvents(): null {
   const path = usePathname();

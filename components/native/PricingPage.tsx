@@ -28,10 +28,11 @@ export default function PricingPage({ route, content, config }: { route: Route; 
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id={plansSection?.id ?? "plans"} title={content.h1} lead={content.heroText} level={1}>
-          {planItems.length ? null : <p className="vip-note">{strings["pricing.pausedNote"]}</p>}
-        </Section>
-        {planItems.length ? (
+        <div id={plansSection?.id ?? "plans"}>
+          <Section id="plans-header" title={content.h1} lead={content.heroText} level={1}>
+            {planItems.length ? null : <p className="vip-note">{strings["pricing.pausedNote"]}</p>}
+          </Section>
+          {planItems.length ? (
           <div className="vip-plan-grid">
             {planItems.map((item) => {
               const plan = planFor(item.title);
@@ -56,6 +57,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
             })}
           </div>
         ) : null}
+        </div>
         {copySections.map((section) => (
           <CopySection key={section.id} section={section as PageSection} />
         ))}
