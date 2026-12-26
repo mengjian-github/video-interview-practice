@@ -1,6 +1,6 @@
 {
   "title": "Pricing and Mock Interview Cost — Free Practice and Pro Saves",
-  "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6 a month, or $12 for a 30-day Prep Pass.",
+  "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6.99 a month, or $12 for a 30-day Season Pass.",
   "h1": "Pricing: free practice, Pro saves",
   "heroText": "Everything you need to rehearse is free, with no cap on sessions: try the [mock interview studio](/mock-video-interview/) without a sign-up and without a card. The plans below are for job seekers who want their own question sets and their progress kept between visits.",
   "ctas": [
@@ -19,11 +19,11 @@
       "product": "pro-yearly"
     },
     {
-      "label": "Buy the Prep Pass",
+      "label": "Buy the Season Pass",
       "href": "/pricing/",
       "primary": false,
       "action": "link",
-      "product": "prep-pass"
+      "product": "season-pass"
     }
   ],
   "sections": [
@@ -37,16 +37,16 @@
           "body": "No sign-up, no card. Recordings stay on your device until you clear them, and nothing is saved between visits."
         },
         {
-          "title": "Pro — $6 a month",
+          "title": "Pro — $6.99 a month",
           "body": "For steady preparation. Your custom question sets (up to 20) and 12 months of progress history are saved to your account, with no cap on practice sessions."
         },
         {
-          "title": "Pro yearly — $60 a year",
-          "body": "The same saves for a year at $5 a month equivalent — save about 17% against paying monthly."
+          "title": "Pro yearly — $69 a year",
+          "body": "The same saves for a year at about $5.75 a month equivalent — save about 18% against paying monthly."
         },
         {
-          "title": "Prep Pass (30 days) — $12",
-          "body": "A pass covering 30 access days for one interview deadline: the same 20 saved question sets and a month of progress history, expiring after 30 days."
+          "title": "Season Pass (30 days) — $12",
+          "body": "A pass covering 30 access days for one interview deadline: 60 saved question sets and 12 months of progress history, expiring after 30 access days."
         }
       ]
     },
@@ -83,7 +83,7 @@
           {
             "cells": [
               "Pro",
-              "$6",
+              "$6.99",
               "Monthly",
               "20",
               "12 months",
@@ -97,7 +97,7 @@
           {
             "cells": [
               "Pro yearly",
-              "$60 ($5/mo equiv.)",
+              "$69 (about $5.75/mo equiv.)",
               "Yearly",
               "20",
               "12 months",
@@ -110,16 +110,16 @@
           },
           {
             "cells": [
-              "Prep Pass (30 days)",
+              "Season Pass (30 days)",
               "$12",
               "Once",
-              "20",
-              "1 month",
+              "60",
+              "12 months",
               "No cap",
               "30 days"
             ],
             "status": "working",
-            "recordKey": "plan-prep-pass",
+            "recordKey": "plan-season-pass",
             "observedAt": "2026-12-23"
           }
         ],
@@ -141,7 +141,7 @@
         },
         {
           "title": "What happens to my saved sets when a plan ends?",
-          "body": "On the monthly or yearly Pro plan, question sets and history are kept on your account and come back if you resubscribe. On a Prep Pass they are kept for the 30 access days and the one month of history the pass covers."
+          "body": "On the monthly or yearly Pro plan, question sets and history are kept on your account and come back if you resubscribe. On a Season Pass they are kept for the 30 access days and the 12 months of history the pass covers."
         },
         {
           "title": "Are practice sessions capped on the free plan?",
@@ -179,18 +179,18 @@
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "6",
+            "price": "6.99",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "price": "60",
+            "price": "69",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Prep Pass",
+            "name": "Season Pass",
             "price": "12",
             "priceCurrency": "USD"
           }

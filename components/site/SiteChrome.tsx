@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 const SKIP_LABEL = "Skip to content";
 
@@ -54,9 +55,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
 
-        {/* Free-first launch: sign-in controls are deferred with the launch, so the
-            header ends with the primary action. */}
         <div className="vip-header-end">
+          <AccountArea />
           <button
             type="button"
             className="vip-menu-button"
@@ -76,6 +76,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               {item.label}
             </Link>
           ))}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>

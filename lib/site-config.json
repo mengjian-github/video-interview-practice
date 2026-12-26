@@ -76,7 +76,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing and Mock Interview Cost — Free Practice and Pro Saves",
-      "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6 a month, or $12 for a 30-day Prep Pass.",
+      "description": "Practice mock interviews free with no sign-up. Pro saves your custom question sets and progress history from $6.99 a month, or $12 for a 30-day Season Pass.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -189,7 +189,7 @@
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Use — Video Interview Practice",
-      "description": "The terms that apply when you practice mock video interviews on Video Interview Practice and subscribe to Pro or Prep Pass.",
+      "description": "The terms that apply when you practice mock video interviews on Video Interview Practice and subscribe to Pro or the Season Pass.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -419,7 +419,7 @@
           "children": [
             {
               "type": "hero",
-              "variant": "左缘一行紧凑 Source Serif 4 题名 'Video interview practice'；不配导语、眉标、",
+              "variant": "左缘一行紧凑 Newsreader 题名 'Video interview practice'；不配导语、眉标、",
               "emphasis": "lead"
             },
             {
@@ -1139,7 +1139,7 @@
             "children": [
               {
                 "type": "hero",
-                "variant": "左缘一行紧凑 Source Serif 4 题名 'Video interview practice'；不配导语、眉标、",
+                "variant": "左缘一行紧凑 Newsreader 题名 'Video interview practice'；不配导语、眉标、",
                 "emphasis": "lead"
               },
               {

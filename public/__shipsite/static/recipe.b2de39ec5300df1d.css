@@ -5,7 +5,7 @@
   --on-accent:#FFFFFF; --stone:#EDE7DA; --error:#B4231A;
   --ink-soft:#3F4B45; --ink-faint:#5C6862; --on-stage:#AFC4BC;
   --radius-lg:16px; --radius:10px; --radius-sm:6px;
-  --font-display:'Source Serif 4',Georgia,serif;
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
   --font-body:'Public Sans',system-ui,sans-serif;
   --tap:44px;
 }

@@ -139,10 +139,10 @@ const primary = {
   "event.done": "Done",
   "event.error": "Error",
 
-  // ---- Pricing page (sales paused: nothing is for sale) ----
-  "pricing.pausedNote": "Pro subscriptions and the Prep Pass are not on sale right now. Every practice tool stays free with no sign-up and no card — pick a set and start.",
+  // ---- Pricing page ----
+  "pricing.pausedNote": "Checkout is being connected. When it opens you will be able to start Pro from this page; every practice tool stays free meanwhile.",
   "pricing.closingTitle": "Keep practising",
-  "pricing.closingLine": "Nothing is for sale today. The full mock interview studio stays free with no sign-up.",
+  "pricing.closingLine": "The full mock interview studio stays free with no sign-up. Upgrade to Pro ($6.99/mo) or a 30-day Season Pass ($12) when you want cloud-synced sets and history.",
   "pricing.closingAction": "Start a mock interview",
 
   // ---- Contact form ----
