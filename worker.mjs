@@ -219,6 +219,13 @@ export default {
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
 
+    // When the unified sign-in broker is unbound, shipsite-auth returns null
+    // for its own routes; the site still answers the public config endpoint
+    // (same shape as handleConfig) so the page and the API never disagree.
+    if (new URL(request.url).pathname === "/api/auth/config" && request.method === "GET") {
+      return new Response(JSON.stringify({ sign_in_ready: false, unified_broker: true }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    }
+
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return handleApi(request, env, ctx);
     }

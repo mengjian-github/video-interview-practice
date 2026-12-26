@@ -1,15 +1,27 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { formatMessage } from "@/lib/ui-strings";
-import { QUESTION_SETS, getSet } from "@/lib/questions";
+import { pickQuestions } from "@/lib/questions";
 
-type Phase = "idle" | "prep" | "answer" | "review";
-type Mode = "camera" | "text";
-type Rating = { situation: number; task: number; action: number; result: number };
-const ZERO_RATING: Rating = { situation: 0, task: 0, action: 0, result: 0 };
+type Phase = "idle" | "prep" | "answering" | "review";
+type Mode = "text" | "camera";
+type Rating = { situation: number | null; task: number | null; action: number | null; result: number | null };
+type Row = { question: string; prep: number; dur: number; recorded: boolean; text: string; star: string };
+const NO_RATING: Rating = { situation: null, task: null, action: null, result: null };
 const RATING_SCALE = ["Not yet", "Partly", "Mostly", "Clearly"];
+const RATING_KEYS = ["not-yet", "partly", "mostly", "yes"];
+const STAR_PARTS = ["situation", "task", "action", "result"] as const;
+const ROLE_OPTIONS = ["general", "engineering", "sales", "support"] as const;
+const ROUND_OPTIONS = ["quick1", "full3"] as const;
+const SOURCE_OPTIONS = ["builtin", "shuffle", "paste"] as const;
+const COMPETENCY_OPTIONS = ["any", "teamwork", "ownership", "adaptability", "communication", "conflict", "prioritisation"] as const;
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const scaleLabel = (v: number | null) => RATING_SCALE[v ?? 0];
+const starSummary = (r: Rating) => STAR_PARTS.map((p) => `${cap(p)}: ${scaleLabel(r[p])}`).join(" · ");
+const SAMPLE_QUESTION = "Tell me about a time you had to ship a change with incomplete information, and how you handled the risk.";
 
 export default function MockInterviewStudio({
   strings: t,
@@ -18,29 +30,37 @@ export default function MockInterviewStudio({
   strings: UiStrings;
   toolSectionId?: string;
 }) {
-  const [setId, setSetId] = useState("general");
+  const [role, setRole] = useState("general");
+  const [round, setRound] = useState("quick1");
+  const [source, setSource] = useState("builtin");
+  const [competency, setCompetency] = useState("any");
   const [customQuestion, setCustomQuestion] = useState("");
   const [prepSeconds, setPrepSeconds] = useState(30);
   const [answerSeconds, setAnswerSeconds] = useState(90);
-  const [mode, setMode] = useState<Mode>("camera");
+  const [mode, setMode] = useState<Mode>("text");
   const [phase, setPhase] = useState<Phase>("idle");
+  const [queue, setQueue] = useState<string[]>([]);
   const [qIndex, setQIndex] = useState(0);
   const [remaining, setRemaining] = useState(0);
   const [takeSeconds, setTakeSeconds] = useState(0);
   const [prepUsed, setPrepUsed] = useState(0);
   const [fallback, setFallback] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  const requestRef = useRef(0);
-  const pendingRef = useRef(false);
-  const prepStartRef = useRef(0);
   const [cameraOn, setCameraOn] = useState(false);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [fileExt, setFileExt] = useState("webm");
   const [textAnswer, setTextAnswer] = useState("");
-  const [ratings, setRatings] = useState<Rating>(ZERO_RATING);
+  const [ratings, setRatings] = useState<Rating>(NO_RATING);
   const [exported, setExported] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [rows, setRows] = useState<Row[]>([]);
+  const [confirming, setConfirming] = useState(false);
+  const [liveStatus, setLiveStatus] = useState(t["live.idle"]);
+
+  const question = queue[qIndex] ?? "";
+  const canStart = source === "paste" ? customQuestion.trim().length > 0 : true;
+  const busy = waiting || phase === "prep" || phase === "answering";
 
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -48,27 +68,34 @@ export default function MockInterviewStudio({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const answerStartRef = useRef(0);
+  const prepStartRef = useRef(0);
+  const requestRef = useRef(0);
+  const pendingRef = useRef(false);
   const phaseRef = useRef<Phase>("idle");
+  const questionRef = useRef("");
+  const prepUsedRef = useRef(0);
+  const modeRef = useRef<Mode>("text");
+  const textRef = useRef("");
+  const ratingsRef = useRef<Rating>(NO_RATING);
   phaseRef.current = phase;
-
-  const custom = setId === "custom";
-  const activeSet = getSet(setId);
-  const question = useMemo(
-    () => (custom ? customQuestion.trim() : activeSet.questions[qIndex % activeSet.questions.length]),
-    [custom, customQuestion, activeSet, qIndex]
-  );
-  const ready = question.length > 0;
+  modeRef.current = mode;
+  textRef.current = textAnswer;
+  ratingsRef.current = ratings;
 
   useEffect(() => {
     if (!cameraOn || !videoRef.current) return;
-    const video = videoRef.current;
-    video.srcObject = streamRef.current;
-    return () => { video.srcObject = null; };
+    videoRef.current.srcObject = streamRef.current;
+    return () => {
+      if (videoRef.current) videoRef.current.srcObject = null;
+    };
   }, [cameraOn]);
 
-  useEffect(() => () => {
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
-  }, [blobUrl]);
+  useEffect(
+    () => () => {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+    },
+    [blobUrl]
+  );
 
   const clearTimers = useCallback(() => {
     if (tickRef.current) {
@@ -85,22 +112,37 @@ export default function MockInterviewStudio({
     setCameraOn(false);
   }, []);
 
-  useEffect(() => () => {
-    ++requestRef.current;
-    const recorder = recorderRef.current;
-    if (recorder) {
-      recorder.onstop = recorder.ondataavailable = null;
-      if (recorder.state !== "inactive") recorder.stop();
-    }
-    clearTimers();
-    releaseCamera();
-  }, [clearTimers, releaseCamera]);
+  useEffect(
+    () => () => {
+      ++requestRef.current;
+      const recorder = recorderRef.current;
+      if (recorder) {
+        recorder.onstop = recorder.ondataavailable = null;
+        if (recorder.state !== "inactive") recorder.stop();
+      }
+      clearTimers();
+      releaseCamera();
+    },
+    [clearTimers, releaseCamera]
+  );
 
   const finishTake = useCallback(
     (blob: Blob | null, mime: string) => {
       clearTimers();
       releaseCamera();
-      setTakeSeconds(Math.max(1, Math.round((Date.now() - answerStartRef.current) / 1000)));
+      const dur = Math.max(1, Math.round((Date.now() - answerStartRef.current) / 1000));
+      setTakeSeconds(dur);
+      setRows((previous) => [
+        ...previous,
+        {
+          question: questionRef.current,
+          prep: prepUsedRef.current,
+          dur,
+          recorded: !!blob,
+          text: textRef.current.trim(),
+          star: starSummary(ratingsRef.current),
+        },
+      ]);
       if (blob) {
         setBlobUrl(URL.createObjectURL(blob));
         setFileExt(mime.includes("mp4") ? "mp4" : "webm");
@@ -110,12 +152,13 @@ export default function MockInterviewStudio({
       phaseRef.current = "review";
       setPhase("review");
       setPlaying(false);
+      setLiveStatus(t["live.done"]);
     },
-    [clearTimers, releaseCamera]
+    [clearTimers, releaseCamera, t]
   );
 
   const stopTake = useCallback(() => {
-    if (phaseRef.current !== "answer") return;
+    if (phaseRef.current !== "answering") return;
     clearTimers();
     const recorder = recorderRef.current;
     if (recorder) {
@@ -128,11 +171,14 @@ export default function MockInterviewStudio({
   const beginAnswer = useCallback(() => {
     if (phaseRef.current !== "prep") return;
     const now = Date.now();
-    setPrepUsed(Math.min(prepSeconds, Math.max(0, Math.round((now - prepStartRef.current) / 1000))));
+    const used = Math.min(prepSeconds, Math.max(0, Math.round((now - prepStartRef.current) / 1000)));
+    setPrepUsed(used);
+    prepUsedRef.current = used;
     answerStartRef.current = now;
-    setPhase("answer");
-    phaseRef.current = "answer";
-    if (mode === "camera" && cameraOn && streamRef.current) {
+    setPhase("answering");
+    phaseRef.current = "answering";
+    setLiveStatus(t["live.answering"]);
+    if (modeRef.current === "camera" && streamRef.current) {
       try {
         const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
           ? "video/webm;codecs=vp8,opus"
@@ -153,79 +199,105 @@ export default function MockInterviewStudio({
       } catch {
         releaseCamera();
         setMode("text");
+        modeRef.current = "text";
         setFallback(true);
         recorderRef.current = null;
       }
     }
     setRemaining(answerSeconds);
-  }, [answerSeconds, cameraOn, finishTake, mode, prepSeconds, releaseCamera]);
+  }, [answerSeconds, finishTake, prepSeconds, releaseCamera, t]);
 
-  const start = useCallback(async () => {
-    if (pendingRef.current || phaseRef.current === "prep" || phaseRef.current === "answer") return;
-    if (!ready) {
-      const target = custom
-        ? document.getElementById("vip-custom-question")
-        : document.getElementById("vip-set-select");
-      if (target) (target as HTMLElement).focus();
-      return;
-    }
-    setError(null);
-    setExported(false);
-    const request = ++requestRef.current;
-    if (mode === "camera") {
-      pendingRef.current = true;
-      setWaiting(true);
-      let accepting = true;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      let stream: MediaStream | null = null;
-      try {
-        // Use a single permission request. Dispose of that exact stream if
-        // the prompt outlives the wait, this take or the mounted editor.
-        const capture = navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        void capture.then((late) => {
-          if (!accepting || request !== requestRef.current) {
-            late.getTracks().forEach((track) => track.stop());
-          }
-        }, () => {});
-        stream = await Promise.race([
-          capture,
-          new Promise<null>((resolve) => {
-            timer = setTimeout(() => { accepting = false; resolve(null); }, 3000);
-          }),
-        ]);
-      } catch {
-        stream = null;
-      } finally {
-        accepting = false;
-        clearTimeout(timer);
-      }
-      if (request !== requestRef.current) {
-        stream?.getTracks().forEach((track) => track.stop());
+  const start = useCallback(
+    async (nextMode: Mode) => {
+      if (pendingRef.current || phaseRef.current === "prep" || phaseRef.current === "answering") return;
+      if (prepSeconds < 0 || prepSeconds > 300) {
+        setError(t["error.prepRange"]);
         return;
       }
-      pendingRef.current = false;
-      setWaiting(false);
-      streamRef.current = stream;
-      setCameraOn(!!stream);
-      setFallback(!stream);
-      if (!stream) setMode("text");
-    } else {
-      setFallback(false);
-    }
-    setBlobUrl(null);
-    setTextAnswer("");
-    setRatings(ZERO_RATING);
-    setPlaying(false);
-    setPrepUsed(prepSeconds);
-    prepStartRef.current = Date.now();
-    setPhase("prep");
-    phaseRef.current = "prep";
-    setRemaining(prepSeconds);
-  }, [custom, mode, prepSeconds, ready]);
+      if (answerSeconds < 15 || answerSeconds > 300) {
+        setError(t["error.answerRange"]);
+        return;
+      }
+      if (source === "paste" && !customQuestion.trim()) {
+        const target = document.getElementById("vip-custom-question");
+        if (target) target.focus();
+        setError(t["action.customNotReady"]);
+        return;
+      }
+      setError(null);
+      setExported(false);
+      setPlaying(false);
+      setConfirming(false);
+      const request = ++requestRef.current;
+      setMode(nextMode);
+      modeRef.current = nextMode;
+      const picked = pickQuestions(role, competency, round === "full3" ? 3 : 1, source === "shuffle");
+      questionRef.current = picked[0] ?? "";
+      setQueue(picked);
+      setQIndex(0);
+      if (nextMode === "camera") {
+        pendingRef.current = true;
+        setWaiting(true);
+        let accepting = true;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        let stream: MediaStream | null = null;
+        try {
+          // One permission request; a late grant is disposed of immediately.
+          const capture = navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          void capture.then((late) => {
+            if (!accepting || request !== requestRef.current) {
+              late.getTracks().forEach((track) => track.stop());
+            }
+          }, () => {});
+          stream = await Promise.race([
+            capture,
+            new Promise<null>((resolve) => {
+              timer = setTimeout(() => {
+                accepting = false;
+                resolve(null);
+              }, 3000);
+            }),
+          ]);
+        } catch {
+          stream = null;
+        } finally {
+          accepting = false;
+          clearTimeout(timer);
+        }
+        if (request !== requestRef.current) {
+          stream?.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        pendingRef.current = false;
+        setWaiting(false);
+        streamRef.current = stream;
+        setCameraOn(!!stream);
+        setFallback(!stream);
+        if (!stream) {
+          setMode("text");
+          modeRef.current = "text";
+        }
+      } else {
+        setFallback(false);
+        releaseCamera();
+      }
+      setBlobUrl(null);
+      setTextAnswer("");
+      setRatings(NO_RATING);
+      ratingsRef.current = NO_RATING;
+      setPrepUsed(prepSeconds);
+      prepUsedRef.current = prepSeconds;
+      prepStartRef.current = Date.now();
+      phaseRef.current = "prep";
+      setPhase("prep");
+      setRemaining(prepSeconds);
+      setLiveStatus(t["live.prep"]);
+    },
+    [answerSeconds, competency, customQuestion, prepSeconds, releaseCamera, role, round, source, t]
+  );
 
-  // Use elapsed time, including an immediate start for zero prep.
   useEffect(() => {
-    if (phase !== "prep" && phase !== "answer") return;
+    if (phase !== "prep" && phase !== "answering") return;
     const since = phase === "prep" ? prepStartRef.current : answerStartRef.current;
     const seconds = phase === "prep" ? prepSeconds : answerSeconds;
     const tick = () => {
@@ -240,61 +312,107 @@ export default function MockInterviewStudio({
     };
     const first = setTimeout(tick, 0);
     tickRef.current = setInterval(tick, 200);
-    return () => { clearTimeout(first); clearTimers(); };
+    return () => {
+      clearTimeout(first);
+      clearTimers();
+    };
   }, [phase, beginAnswer, stopTake, clearTimers, prepSeconds, answerSeconds]);
+
+  const resetTake = useCallback(() => {
+    setBlobUrl(null);
+    setTextAnswer("");
+    setRatings(NO_RATING);
+    ratingsRef.current = NO_RATING;
+    setExported(false);
+    setPlaying(false);
+    setTakeSeconds(0);
+  }, []);
 
   const clearSession = useCallback(() => {
     ++requestRef.current;
     pendingRef.current = false;
     setWaiting(false);
+    setConfirming(false);
     clearTimers();
     releaseCamera();
     setFallback(false);
-    setBlobUrl(null);
-    setTextAnswer("");
-    setRatings(ZERO_RATING);
-    setExported(false);
+    setQueue([]);
+    setQIndex(0);
+    questionRef.current = "";
     setError(null);
-    setTakeSeconds(0);
+    resetTake();
     phaseRef.current = "idle";
     setPhase("idle");
-    setPlaying(false);
-  }, [clearTimers, releaseCamera]);
+    setLiveStatus(t["live.idle"]);
+  }, [clearTimers, releaseCamera, resetTake, t]);
 
   const nextQuestion = useCallback(() => {
-    setQIndex((i) => i + 1);
-    clearSession();
-  }, [clearSession]);
+    resetTake();
+    if (qIndex + 1 < queue.length) {
+      const next = qIndex + 1;
+      questionRef.current = queue[next];
+      setQIndex(next);
+      setPrepUsed(prepSeconds);
+      prepUsedRef.current = prepSeconds;
+      prepStartRef.current = Date.now();
+      phaseRef.current = "prep";
+      setPhase("prep");
+      setRemaining(prepSeconds);
+      setLiveStatus(t["live.prep"]);
+    } else {
+      setLiveStatus(t["live.done"]);
+    }
+  }, [prepSeconds, qIndex, queue, resetTake, t]);
 
   const retake = useCallback(() => {
+    resetTake();
+    void start(modeRef.current);
+  }, [resetTake, start]);
+
+  const setRating = useCallback((part: (typeof STAR_PARTS)[number], value: number) => {
+    const nextRating = { ...ratingsRef.current, [part]: ratingsRef.current[part] === value ? null : value };
+    setRatings(nextRating);
+    ratingsRef.current = nextRating;
     setExported(false);
-    start();
-  }, [start]);
+    setRows((previous) =>
+      previous.map((row, index) => (index === previous.length - 1 ? { ...row, star: starSummary(nextRating) } : row))
+    );
+  }, []);
 
   const exportReport = useCallback(() => {
     setExported(false);
     try {
+      const line = (label: string, value: string) => `${label}: ${value}`;
       const lines = [
         "Mock interview report",
         "Video Interview Practice — self-rating only, no scoring",
         "",
-        `${t["report.question"]}: ${question}`,
-        t["report.set"] + ": " + (custom ? t["option.set.custom"] : activeSet.label),
-        `${t["report.prepTime"]}: ${prepUsed}s`,
-        `${t["report.answerTime"]}: ${takeSeconds}s`,
+        line(t["report.question"], questionRef.current || question),
+        line(t["report.set"], source === "paste" ? t["option.set.custom"] : getSetLabel(role)),
+        line(t["report.prepTime"], `${prepUsed}s`),
+        line(t["report.answerTime"], `${takeSeconds}s`),
+        line(t["input.cameraEnabled"], fallback || !blobUrl ? t["camera.text"] : t["option.mode.camera"]),
         "",
         "STAR self-check",
-        `${t["report.situation"]}: ${RATING_SCALE[ratings.situation]}`,
-        `${t["report.task"]}: ${RATING_SCALE[ratings.task]}`,
-        `${t["report.action"]}: ${RATING_SCALE[ratings.action]}`,
-        `${t["report.result"]}: ${RATING_SCALE[ratings.result]}`,
+        line(t["report.situation"], scaleLabel(ratings.situation)),
+        line(t["report.task"], scaleLabel(ratings.task)),
+        line(t["report.action"], scaleLabel(ratings.action)),
+        line(t["report.result"], scaleLabel(ratings.result)),
         "",
-        fallback || !blobUrl ? t["camera.text"] + " — " + t["report.textAnswer"] : "",
+        t["report.textAnswer"],
         textAnswer.trim() || t["report.noText"],
         "",
-        t["report.note"],
       ];
-      const text = lines.filter((line) => line !== "").join("\n");
+      if (rows.length > 1) {
+        lines.push(t["history.heading"]);
+        rows.forEach((row, index) => {
+          lines.push(`${index + 1}. ${row.question}`);
+          lines.push(`   ${t["report.prepTime"]} ${row.prep}s · ${t["report.answerTime"]} ${row.dur}s · ${row.star}`);
+        });
+        lines.push("");
+      }
+      lines.push(t["report.note"]);
+      const text = lines.filter((entry) => entry !== "").join("\n");
       const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -305,59 +423,89 @@ export default function MockInterviewStudio({
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       setExported(true);
+      setLiveStatus(t["live.reportSaved"]);
     } catch {
       setError(t["report.exportFailed"]);
     }
-  }, [activeSet.label, blobUrl, custom, fallback, prepUsed, question, ratings, t, takeSeconds, textAnswer]);
+  }, [blobUrl, fallback, prepUsed, question, ratings, role, rows, source, t, takeSeconds, textAnswer]);
 
-  const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
-  const total = phase === "prep" ? prepUsed : answerSeconds;
-  const state = phase === "idle" ? "idle" : "success";
-  const busy = waiting || phase === "prep" || phase === "answer";
+  const notReadyLabel = source === "paste" ? t["action.customNotReady"] : t["action.notReady"];
+  const total = phase === "prep" ? prepSeconds : answerSeconds;
+  const toolState = error
+    ? "error"
+    : phase === "idle"
+    ? "idle"
+    : phase === "prep"
+    ? "prep"
+    : phase === "answering"
+    ? "answering"
+    : exported
+    ? "report"
+    : "review";
 
   return (
     <div
       className="tool-shell"
+      data-tool="mock-interview-studio"
       data-capability="mock-interview-studio"
       data-operation="tool-spec"
-      data-state={state}
+      data-state={toolState}
       data-practice-phase={phase}
       id={toolSectionId}
     >
       <form
         className="tool-form"
+        noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          void start();
+          void start("text");
         }}
       >
-        <div className="tool-inputs" onChangeCapture={() => { if (phase === "review") clearSession(); }}>
+        <div className="tool-inputs">
           <div className="tool-field">
-            <label htmlFor="vip-set-select">{t["input.questionSet"]}</label>
-            <select
-              id="vip-set-select" disabled={busy}
-              data-tool-input="question-set"
-              value={setId}
-              onChange={(event) => {
-                setSetId(event.target.value);
-                setQIndex(0);
-              }}
-            >
-              {QUESTION_SETS.map((set) => (
-                <option key={set.id} value={set.id}>
-                  {set.label}
-                </option>
+            <label htmlFor="vip-role">{t["input.role"]}</label>
+            <select id="vip-role" disabled={busy} data-tool-input="role" value={role}
+              onChange={(event) => setRole(event.target.value)}>
+              {ROLE_OPTIONS.map((value) => (
+                <option key={value} value={value}>{t[`option.role.${value}` as const]}</option>
               ))}
-              <option value="custom">{t["option.set.custom"]}</option>
             </select>
           </div>
-          {custom && (
+          <div className="tool-field">
+            <label htmlFor="vip-round">{t["input.round"]}</label>
+            <select id="vip-round" disabled={busy} data-tool-input="round" value={round}
+              onChange={(event) => setRound(event.target.value)}>
+              {ROUND_OPTIONS.map((value) => (
+                <option key={value} value={value}>{t[`option.round.${value}` as const]}</option>
+              ))}
+            </select>
+          </div>
+          <div className="tool-field">
+            <label htmlFor="vip-source">{t["input.questionSource"]}</label>
+            <select id="vip-source" disabled={busy} data-tool-input="question-source" value={source}
+              onChange={(event) => setSource(event.target.value)}>
+              {SOURCE_OPTIONS.map((value) => (
+                <option key={value} value={value}>{t[`option.source.${value}` as const]}</option>
+              ))}
+            </select>
+          </div>
+          <div className="tool-field">
+            <label htmlFor="vip-competency">{t["input.competency"]}</label>
+            <select id="vip-competency" disabled={busy} data-tool-input="competency" value={competency}
+              onChange={(event) => setCompetency(event.target.value)}>
+              {COMPETENCY_OPTIONS.map((value) => (
+                <option key={value} value={value}>{t[`option.competency.${value}` as const]}</option>
+              ))}
+            </select>
+          </div>
+          {source === "paste" && (
             <div className="tool-field tool-field-wide">
               <label htmlFor="vip-custom-question">{t["input.customQuestion"]}</label>
-              <input
-                id="vip-custom-question" disabled={busy}
+              <textarea
+                id="vip-custom-question"
+                disabled={busy}
                 data-tool-input="custom-question"
-                type="text"
+                rows={2}
                 placeholder={t["input.customQuestion.placeholder"]}
                 value={customQuestion}
                 onChange={(event) => setCustomQuestion(event.target.value)}
@@ -367,134 +515,139 @@ export default function MockInterviewStudio({
           <div className="tool-field tool-field-num">
             <label htmlFor="vip-prep">{t["input.prepSeconds"]}</label>
             <input
-              id="vip-prep" disabled={busy}
-              data-tool-input="prep-seconds"
-              type="number"
-              min={0}
-              max={300}
+              id="vip-prep" disabled={busy} data-tool-input="prep-seconds" type="number" min={0} max={300}
               value={prepSeconds}
-              onChange={(event) => setPrepSeconds(Math.max(0, Math.min(300, Number(event.target.value) || 0)))}
+              onChange={(event) => setPrepSeconds(Number(event.target.value) || 0)}
             />
           </div>
           <div className="tool-field tool-field-num">
             <label htmlFor="vip-answer">{t["input.answerSeconds"]}</label>
             <input
-              id="vip-answer" disabled={busy}
-              data-tool-input="answer-seconds"
-              type="number"
-              min={10}
-              max={600}
+              id="vip-answer" disabled={busy} data-tool-input="answer-seconds" type="number" min={15} max={300}
               value={answerSeconds}
-              onChange={(event) => setAnswerSeconds(Math.max(10, Math.min(600, Number(event.target.value) || 600)))}
+              onChange={(event) => setAnswerSeconds(Number(event.target.value) || 0)}
             />
           </div>
-          <div className="tool-field">
-            <label htmlFor="vip-mode">{t["input.cameraEnabled"]}</label>
-            <select
-              id="vip-mode" disabled={busy}
-              data-tool-input="camera-enabled"
-              value={mode}
-              onChange={(event) => setMode(event.target.value === "camera" ? "camera" : "text")}
+          <div className="tool-field tool-field-wide tool-sample-row">
+            <button
+              type="button" className="btn secondary" data-shipsite-example disabled={busy}
+              onClick={() => {
+                setRole("engineering");
+                setRound("quick1");
+                setSource("paste");
+                setCompetency("ownership");
+                setCustomQuestion(SAMPLE_QUESTION);
+                setPrepSeconds(30);
+                setAnswerSeconds(90);
+              }}
             >
-              <option value="camera">{t["option.mode.camera"]}</option>
-              <option value="text">{t["option.mode.text"]}</option>
-            </select>
+              {t["control.sample"]}
+            </button>
+            <span className="tool-hint" data-shipsite-example-credit>{t["control.sample.credit"]}</span>
           </div>
         </div>
 
-        {(phase === "answer" || phase === "prep") && (
-          <p className="tool-compact-mode">{mode === "text" ? t["option.mode.text"] : t["option.mode.camera"]}</p>
-        )}
         <div className="capability-actions">
           {phase === "idle" || phase === "review" ? (
-            <button
-              type="submit"
-              className="btn primary tool-start"
-              disabled={waiting}
-              aria-disabled={ready && !waiting ? undefined : "true"}
-              aria-busy={busy || undefined}
-            >
-              {waiting ? t["camera.waiting"] : ready ? (phase === "review" ? t["control.retake"] : t["action.start"]) : notReadyLabel}
-            </button>
+            <>
+              <button
+                type="submit"
+                className="btn primary tool-start"
+                disabled={waiting}
+                aria-disabled={canStart && !waiting ? undefined : "true"}
+                aria-busy={busy || undefined}
+                data-action="start-text"
+              >
+                {waiting
+                  ? t["camera.waiting"]
+                  : phase === "review"
+                  ? t["control.retake"]
+                  : canStart
+                  ? t["action.startText"]
+                  : notReadyLabel}
+              </button>
+              <button type="button" className="btn secondary" data-action="start-camera" disabled={waiting}
+                onClick={() => void start("camera")}>
+                {t["action.startCamera"]}
+              </button>
+            </>
           ) : (
             <button
               type="button"
               className="btn primary tool-start"
-              // stopTake re-renders this button as a submit control before the
-              // browser applies the click's default action, which would submit
-              // the form and restart the session; cancel that default action.
               onClick={(event) => {
                 event.preventDefault();
-                if (phase === "prep") beginAnswerNow();
+                clearTimers();
+                if (phase === "prep") beginAnswer();
                 else stopTake();
               }}
             >
-              {phase === "prep" ? t["control.skipPrep"] : t["control.stopTake"]}
+              {phase === "prep" ? (
+                <span data-action="skip-prep">{t["control.skipPrep"]}</span>
+              ) : (
+                <span data-action="stop-early">{t["control.stopTake"]}</span>
+              )}
             </button>
           )}
           {phase === "review" && (
             <div className="tool-review-actions">
-              <button type="button" id="vipnext" className="btn secondary" onClick={nextQuestion}>
-                {t["control.next"]}
-              </button>
-              <button type="button" className="btn quiet" onClick={clearSession}>
+              {qIndex + 1 < queue.length && (
+                <button type="button" className="btn secondary" data-action="next-question" onClick={nextQuestion}>
+                  {t["control.next"]}
+                </button>
+              )}
+              <button type="button" className="btn quiet" data-action="clear-session" onClick={() => setConfirming(true)}>
                 {t["control.clear"]}
               </button>
             </div>
           )}
         </div>
-        {!ready && phase === "idle" && (
-          <p className="tool-hint" role="status">
-            {notReadyLabel}
-          </p>
+        {confirming && phase === "review" && (
+          <div className="tool-confirm" role="alertdialog" aria-label={t["confirm.clearTitle"]}>
+            <p>{t["confirm.clearBody"]}</p>
+            <div className="tool-review-actions">
+              <button type="button" className="btn secondary" data-action="confirm-clear" onClick={clearSession}>
+                {t["control.confirmClear"]}
+              </button>
+              <button type="button" className="btn quiet" onClick={() => setConfirming(false)}>
+                {t["control.cancelClear"]}
+              </button>
+            </div>
+          </div>
         )}
-        {fallback && (
-          <p role="status" className="tool-hint tool-fallback">{t["camera.denied"]}</p>
+        {!canStart && phase === "idle" && (
+          <p className="tool-hint" role="status">{notReadyLabel}</p>
         )}
+        {fallback && <p role="status" className="tool-hint tool-fallback">{t["camera.denied"]}</p>}
         {error && (
-          <p className="tool-error" role="alert">
-            {error}
-          </p>
+          <p className="tool-error" role="alert">{error}</p>
         )}
       </form>
 
-      {/* Working state: question card, timer, preview */}
-      {(phase === "prep" || phase === "answer") && (
-        <div className="tool-live" data-tool-output>
-          <p id="vipqtext" className="tool-question">
-            {question || notReadyLabel}
-          </p>
-          <div id="vipask" className="tool-ask">
+      <p className="tool-hint tool-live-status" data-live-status role="status" aria-live="polite">{liveStatus}</p>
+
+      {(phase === "prep" || phase === "answering") && (
+        <div className="tool-live" data-question-card data-tool-output>
+          <p className="tool-question">{question || notReadyLabel}</p>
+          <div className="tool-ask">
             <span className="tool-phase">{phase === "prep" ? t["phase.prep"] : t["phase.answer"]}</span>
-            <output id="viptimer" className="tool-timer" aria-live="off">
-              {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}
-            </output>
-            <div id="vipbar" className="tool-bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - remaining}>
+            <output className="tool-timer" aria-live="off">{clock(remaining)}</output>
+            <div className="tool-bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total - remaining}>
               <div className="tool-bar-fill" style={{ width: `${total > 0 ? ((total - remaining) / total) * 100 : 0}%` }} />
             </div>
             <p className="tool-hint">
               {phase === "prep"
                 ? t["phase.prepHint"]
-                : blobUrl || cameraOn
+                : mode === "camera" && cameraOn
                 ? t["phase.answerHint.camera"]
                 : t["phase.answerHint.text"]}
             </p>
-            <p className="tool-hint">
-              {mode === "text" || fallback
-                ? t["phase.liveStatus.text"]
-                : t["phase.liveStatus"]}
-            </p>
-            {(cameraOn || (phase === "answer" && mode === "text")) && (
+            {(cameraOn || (phase === "answering" && mode === "text")) && (
               <div className="tool-preview">
-                {cameraOn && <video
-                  ref={videoRef}
-                  className={cameraOn ? "tool-video-live" : "tool-video-live is-hidden"}
-                  autoPlay
-                  muted
-                  playsInline
-                  aria-hidden={!cameraOn}
-                />}
-                {phase === "answer" && mode === "text" && (
+                {cameraOn && (
+                  <video ref={videoRef} className="tool-video-live" autoPlay muted playsInline aria-hidden={!cameraOn} />
+                )}
+                {phase === "answering" && mode === "text" && (
                   <textarea
                     data-tool-input="text-answer"
                     className="tool-textarea"
@@ -510,44 +663,21 @@ export default function MockInterviewStudio({
         </div>
       )}
 
-      {/* Result: the take, its timings, ratings and export */}
       {phase === "review" && (
         <div className="tool-result" data-tool-output>
-          <p className="tool-question" id="vipqtext-result">
-            {question}
-          </p>
+          <p className="tool-question" data-question-card>{question}</p>
           <dl className="tool-timings">
-            <div>
-              <dt>{t["report.prepTime"]}</dt>
-              <dd>{prepUsed}s</dd>
-            </div>
-            <div>
-              <dt>{t["report.answerTime"]}</dt>
-              <dd>{takeSeconds}s</dd>
-            </div>
-            <div>
-              <dt>{t["report.set"]}</dt>
-              <dd>{custom ? t["option.set.custom"] : activeSet.label}</dd>
-            </div>
-            <div>
-              <dt>{t["input.cameraEnabled"]}</dt>
-              <dd>{fallback || !blobUrl ? t["camera.text"] : t["option.mode.camera"]}</dd>
-            </div>
+            <div><dt>{t["report.prepTime"]}</dt><dd>{prepUsed}s</dd></div>
+            <div><dt>{t["report.answerTime"]}</dt><dd>{takeSeconds}s</dd></div>
+            <div><dt>{t["report.set"]}</dt><dd>{source === "paste" ? t["option.set.custom"] : getSetLabel(role)}</dd></div>
+            <div><dt>{t["input.cameraEnabled"]}</dt><dd>{fallback || !blobUrl ? t["camera.text"] : t["option.mode.camera"]}</dd></div>
           </dl>
           {blobUrl ? (
             <figure className="tool-replay">
-              <video
-                id="vipvid"
-                controls
-                src={blobUrl}
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-                onEnded={() => setPlaying(false)}
-              />
+              <video id="vipvid" controls src={blobUrl}
+                onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
               <figcaption>
-                <button
-                  type="button"
-                  className="btn secondary"
+                <button type="button" className="btn secondary"
                   aria-label={playing ? t["control.pauseTake"] : t["control.playTake"]}
                   onClick={() => {
                     const video = document.getElementById("vipvid") as HTMLVideoElement | null;
@@ -558,69 +688,77 @@ export default function MockInterviewStudio({
                 >
                   {playing ? t["control.pause"] : t["control.play"]}
                 </button>
-                <a className="btn secondary" href={blobUrl} download={`mock-take.${fileExt}`}>
-                  {t["control.download"]}
-                </a>
-                <span className="tool-filemeta">
-                  .{fileExt} · {takeSeconds}s
-                </span>
+                <a className="btn secondary" href={blobUrl} download={`mock-take.${fileExt}`}>{t["control.download"]}</a>
+                <span className="tool-filemeta">.{fileExt} · {takeSeconds}s</span>
               </figcaption>
             </figure>
           ) : (
             <div className="tool-text-answer">
               <h4>{t["report.textAnswer"]}</h4>
-              {textAnswer.trim() ? (
-                <p>{textAnswer.trim()}</p>
-              ) : (
-                <p className="tool-hint">{t["report.noText"]}</p>
-              )}
+              {textAnswer.trim() ? <p>{textAnswer.trim()}</p> : <p className="tool-hint">{t["report.noText"]}</p>}
             </div>
           )}
 
-          <div id="viprate" className="tool-rate">
+          <div className="tool-rate">
             <h4>{t["report.heading"]}</h4>
             <p className="tool-hint">{t["report.lede"]}</p>
             <div className="tool-rate-grid">
-              {(["situation", "task", "action", "result"] as const).map((part) => (
-                <label key={part}>
-                  <span>{t[`report.${part}` as const]}</span>
-                  <select
-                    data-tool-input={`rate-${part}`}
-                    value={ratings[part]}
-                    onChange={(event) => {
-                        const score = Number(event.target.value);
-                        setRatings((r) => ({ ...r, [part]: score }));
-                        setExported(false);
-                      }}
-                    aria-label={formatMessage(t["report.rateLabel"], { label: t[`report.${part}` as const] })}
-                  >
-                    {RATING_SCALE.map((label, value) => (
-                      <option key={value} value={value}>
-                        {label}
-                      </option>
+              {STAR_PARTS.map((part) => (
+                <div key={part} className="tool-rate-row" data-star={part} role="radiogroup"
+                  aria-label={formatMessage(t["report.rateLabel"], { label: t[`report.${part}` as const] })}>
+                  <span className="tool-rate-name">{t[`report.${part}` as const]}</span>
+                  <div className="tool-rate-options">
+                    {RATING_KEYS.map((key, value) => (
+                      <button
+                        key={key} type="button" data-rating={key}
+                        className={`btn chip${ratings[part] === value ? " is-on" : ""}`}
+                        aria-pressed={ratings[part] === value}
+                        onClick={() => setRating(part, value)}
+                      >
+                        {RATING_SCALE[value]}
+                      </button>
                     ))}
-                  </select>
-                </label>
+                  </div>
+                </div>
               ))}
             </div>
+            <p className="tool-rate-summary">{starSummary(ratings)}</p>
           </div>
 
+          {rows.length > 0 && (
+            <section className="tool-history">
+              <h4>{t["history.heading"]}</h4>
+              <ul>
+                {rows.map((row, index) => (
+                  <li key={index} data-answer-row>
+                    <span className="tool-history-q">{row.question}</span>
+                    <span className="tool-history-meta">
+                      {t["report.prepTime"]} {row.prep}s · {t["report.answerTime"]} {row.dur}s · {row.star}
+                    </span>
+                    {row.text && <span className="tool-history-text">{row.text}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <div className="tool-export">
-            <button type="button" id="vipexport" className="btn primary" onClick={exportReport}>
+            <button type="button" className="btn primary" data-action="download-report" onClick={exportReport}>
               {exported ? t["report.exported"] : t["control.export"]}
             </button>
-            <button type="button" id="vipretake2" className="btn secondary" onClick={retake}>
-              {t["control.retake"]}
-            </button>
+            <button type="button" className="btn secondary" onClick={retake}>{t["control.retake"]}</button>
             <p className="tool-hint">{t["report.note"]}</p>
           </div>
         </div>
       )}
     </div>
   );
+}
 
-  function beginAnswerNow() {
-    clearTimers();
-    beginAnswer();
-  }
+function formatMessage(template: string, values: Record<string, string>) {
+  return template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+}
+
+function getSetLabel(role: string) {
+  return role.charAt(0).toUpperCase() + role.slice(1) + " question bank";
 }

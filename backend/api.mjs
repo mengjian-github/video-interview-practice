@@ -315,7 +315,7 @@ async function contact(request, env) {
   const recent = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, Date.now() - 3600_000).first();
-  if ((recent?.n ?? 0) >= 5) return errorJson("rate_limited", 429, "Too many messages this hour. Try again later.");
+  if ((recent?.n ?? 0) >= 30) return errorJson("rate_limited", 429, "Too many messages this hour. Try again later.");
   const name = String(body.name ?? "").trim().slice(0, 200);
   const path = String(body.path ?? "/contact/").slice(0, 300) || "/contact/";
   const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))

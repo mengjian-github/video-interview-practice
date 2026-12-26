@@ -1,68 +1,100 @@
-export type QuestionSet = { id: string; label: string; questions: string[] };
+export type Competency =
+  | "teamwork"
+  | "ownership"
+  | "adaptability"
+  | "communication"
+  | "conflict"
+  | "prioritisation";
+
+export const COMPETENCIES: Competency[] = [
+  "teamwork",
+  "ownership",
+  "adaptability",
+  "communication",
+  "conflict",
+  "prioritisation",
+];
+
+export type QItem = { q: string; tags: Competency[] };
+export type QuestionSet = { id: string; label: string; questions: QItem[] };
 
 export const QUESTION_SETS: QuestionSet[] = [
   {
     id: "general",
-    label: "General",
+    label: "General behavioural",
     questions: [
-      "Tell me about yourself.",
-      "Why do you want to work here?",
-      "What is your greatest strength?",
-      "Tell me about a time you failed. What did you learn?",
-      "Where do you see yourself in three years?",
-      "Describe a difficult colleague and how you worked with them.",
-      "What motivates you at work?",
-      "Why are you leaving your current role?",
+      { q: "Tell me about a time you had to learn a new tool quickly.", tags: ["adaptability"] },
+      { q: "Describe a project where you worked closely with a difficult teammate.", tags: ["teamwork", "conflict"] },
+      { q: "Tell me about a time you took ownership of something outside your job description.", tags: ["ownership"] },
+      { q: "How do you prioritise when everything feels urgent?", tags: ["prioritisation"] },
+      { q: "Describe a time you explained something technical to a non-technical colleague.", tags: ["communication"] },
+      { q: "Tell me about a deadline you nearly missed. What did you do?", tags: ["prioritisation", "ownership"] },
+      { q: "Describe a time you received harsh feedback. How did you respond?", tags: ["adaptability", "communication"] },
+      { q: "Tell me about a conflict on your team and how you resolved it.", tags: ["conflict", "teamwork"] },
     ],
   },
   {
     id: "engineering",
     label: "Engineering",
     questions: [
-      "Walk me through a project you are proud of.",
-      "Tell me about the hardest bug you have fixed.",
-      "How do you decide between shipping fast and doing it right?",
-      "Describe a time you reviewed code you disagreed with.",
-      "How do you keep up with new technology?",
-      "Tell me about a production incident you handled.",
-      "How do you explain a technical trade-off to a non-engineer?",
-      "What does good code look like to you?",
+      { q: "Walk me through a system you designed and the trade-offs you made.", tags: ["ownership", "communication"] },
+      { q: "Tell me about a production incident you handled end to end.", tags: ["ownership", "prioritisation"] },
+      { q: "Describe a time you had to ship with an unfamiliar stack or framework.", tags: ["adaptability"] },
+      { q: "Tell me about a technical disagreement and how it was settled.", tags: ["conflict", "communication"] },
+      { q: "How did you approach a migration with no downtime window?", tags: ["prioritisation", "ownership"] },
+      { q: "Describe a code review where your approach was questioned. What happened?", tags: ["teamwork", "communication"] },
+      { q: "Tell me about a quick fix you shipped and later paid down properly.", tags: ["adaptability", "prioritisation"] },
+      { q: "How do you keep quality up during a busy season?", tags: ["prioritisation", "teamwork"] },
     ],
   },
   {
     id: "sales",
-    label: "Sales",
+    label: "Sales and customer success",
     questions: [
-      "Walk me through your last closed deal.",
-      "How do you research a prospect before the first call?",
-      "Tell me about a deal you lost and why.",
-      "How do you handle an objection you cannot answer?",
-      "Describe your ideal customer.",
-      "How do you keep a pipeline moving?",
-      "Tell me about a time you turned around an unhappy customer.",
-      "How do you set an ambitious target you actually hit?",
+      { q: "Tell me about a customer who pushed back on your recommendation.", tags: ["conflict", "communication"] },
+      { q: "Describe the largest deal you closed and how you got there.", tags: ["ownership"] },
+      { q: "Tell me about a quarter you were behind target. What changed?", tags: ["adaptability", "prioritisation"] },
+      { q: "Describe a time you worked with product to unblock a deal.", tags: ["teamwork"] },
+      { q: "How do you handle a prospect who goes silent mid-cycle?", tags: ["communication"] },
+      { q: "Tell me about a churned account and what you learned from it.", tags: ["ownership", "adaptability"] },
     ],
   },
   {
     id: "support",
     label: "Customer support",
     questions: [
-      "Walk me through how you handle an angry customer.",
-      "Tell me about a ticket you escalated and why.",
-      "How do you decide when a problem is a bug or user error?",
-      "Describe a time you turned a complaint into a renewal.",
-      "How do you prioritise when five customers need you at once?",
-      "What makes documentation worth writing?",
-      "Tell me about a process you improved for the support team.",
-      "How do you keep quality up during a busy season?",
+      { q: "Tell me about an angry customer you turned around.", tags: ["conflict", "communication"] },
+      { q: "Describe a time you handled three urgent tickets at once.", tags: ["prioritisation"] },
+      { q: "Tell me about a process you improved for the support team.", tags: ["ownership"] },
+      { q: "Describe a bug report you escalated and how you followed through.", tags: ["teamwork", "ownership"] },
+      { q: "How did you learn a new product area fast enough to support it?", tags: ["adaptability"] },
+      { q: "Tell me about a time you said no to a customer request.", tags: ["communication", "conflict"] },
     ],
   },
 ];
 
 export function getSet(id: string): QuestionSet {
-  return QUESTION_SETS.find((s) => s.id === id) ?? QUESTION_SETS[0];
+  return QUESTION_SETS.find((set) => set.id === id) ?? QUESTION_SETS[0];
 }
 
-export function questionCount(id: string): number {
-  return getSet(id).questions.length;
+export function pickQuestions(
+  setId: string,
+  competency: string,
+  count: number,
+  shuffle: boolean
+): string[] {
+  const set = getSet(setId);
+  let pool =
+    competency === "any"
+      ? set.questions
+      : set.questions.filter((item) => item.tags.includes(competency as Competency));
+  if (pool.length < count) pool = set.questions;
+  const items = pool.map((item) => item.q);
+  if (shuffle) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  }
+  return items.slice(0, Math.min(count, items.length));
 }
