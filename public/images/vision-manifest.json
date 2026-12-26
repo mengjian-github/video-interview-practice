@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T17:25:11.321Z",
+  "assets": {
+    "/images/practice-desk.jpg": {
+      "path": "/images/practice-desk.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman with short red hair and glasses reclines on a light sofa with a laptop on her lap, speaking toward the screen; a window and a wheelchair are partially visible.",
+      "subjectTags": [
+        "person",
+        "laptop",
+        "sofa",
+        "video-call",
+        "home",
+        "wheelchair"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-26T17:25:11.321Z",
+      "sourceEtag": "94bb44d9353aa87d53fd698c385e6d88"
+    },
+    "/images/prep-notes.jpg": {
+      "path": "/images/prep-notes.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A close-up of a notebook page with handwritten questions beside a laptop keyboard, pencils, and a black binder clip on a white desk.",
+      "subjectTags": [
+        "notebook",
+        "handwriting",
+        "laptop",
+        "desk",
+        "pencil",
+        "notes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-26T17:25:11.321Z",
+      "sourceEtag": "64c8fb4825086ca00facf7a6c09615d8"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-26T17:25:11.321Z"
+  }
+}

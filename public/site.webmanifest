@@ -1,7 +1,7 @@
 {
   "name": "Video Interview Practice",
   "short_name": "Video Interview Practice",
-  "description": "Practice video interviews in your browser: timed questions, camera recording, replay, STAR self-rating and a downloadable report. No sign-up; recordings stay on your device.",
+  "description": "Practice a timed one-way video interview in your browser. Free and anonymous, no cap on practice — recordings never leave your device. Replay, retake, download.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f6f2e9",

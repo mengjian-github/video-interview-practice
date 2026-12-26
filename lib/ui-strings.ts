@@ -10,9 +10,9 @@ const primary = {
   "input.questionSet": "Question set",
   "input.customQuestion": "Paste a question to answer instead",
   "input.customQuestion.placeholder": "Paste a question to answer instead",
-  "input.prepSeconds": "Prep time",
-  "input.answerSeconds": "Answer time",
-  "input.cameraEnabled": "Record with camera",
+  "input.prepSeconds": "Prep time (seconds)",
+  "input.answerSeconds": "Answer time (seconds)",
+  "input.cameraEnabled": "Practice mode",
   "input.seconds.unit": "seconds",
   "option.set.general": "General behavioural",
   "option.set.product": "Product management",
@@ -36,15 +36,15 @@ const primary = {
   "phase.prepHint": "Read the question — your answer starts when the prep timer ends, or skip prep now.",
   "phase.answer": "Your answer",
   "phase.answerHint.camera": "Answer out loud — this take is being recorded.",
-  "phase.answerHint.text": "Type your answer here — it stays on this device.",
+  "phase.answerHint.text": "Type your answer here.",
   "phase.stopped": "You stopped the take early",
   "phase.review": "Review your take",
   "phase.done": "Take recorded",
   "phase.text": "Answer out loud — this take is not recorded",
   "phase.liveStatus":
-    "This take stays on your device. Start when you are ready; after you stop, the report can be exported.",
+    "The recording stays on this device. Stop to review it and download your report.",
   "phase.liveStatus.text":
-    "Text practice: this take stays on your device. Start when you are ready; after you stop, the report can be exported.",
+    "Stop to review your answer and download it. Your text stays on this device.",
   "state.error": "This run could not start",
   "state.empty": "No take yet",
 
@@ -92,7 +92,8 @@ const primary = {
   "report.note": "Private practice note — not a prediction of any employer's decision",
 
   // ---- Camera and fallback ----
-  "camera.denied": "Camera not available — you can keep practising out loud",
+  "camera.waiting": "Waiting for camera access…",
+  "camera.denied": "Recording is unavailable. You can type your answer instead.",
   "camera.unsupported": "This browser has no camera access — keep practising out loud",
   "camera.granted": "Camera on",
   "camera.text": "Text practice",

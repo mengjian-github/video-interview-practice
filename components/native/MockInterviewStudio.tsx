@@ -29,6 +29,10 @@ export default function MockInterviewStudio({
   const [takeSeconds, setTakeSeconds] = useState(0);
   const [prepUsed, setPrepUsed] = useState(0);
   const [fallback, setFallback] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const requestRef = useRef(0);
+  const pendingRef = useRef(false);
+  const prepStartRef = useRef(0);
   const [cameraOn, setCameraOn] = useState(false);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [fileExt, setFileExt] = useState("webm");
@@ -55,6 +59,17 @@ export default function MockInterviewStudio({
   );
   const ready = question.length > 0;
 
+  useEffect(() => {
+    if (!cameraOn || !videoRef.current) return;
+    const video = videoRef.current;
+    video.srcObject = streamRef.current;
+    return () => { video.srcObject = null; };
+  }, [cameraOn]);
+
+  useEffect(() => () => {
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+  }, [blobUrl]);
+
   const clearTimers = useCallback(() => {
     if (tickRef.current) {
       clearInterval(tickRef.current);
@@ -71,6 +86,12 @@ export default function MockInterviewStudio({
   }, []);
 
   useEffect(() => () => {
+    ++requestRef.current;
+    const recorder = recorderRef.current;
+    if (recorder) {
+      recorder.onstop = recorder.ondataavailable = null;
+      if (recorder.state !== "inactive") recorder.stop();
+    }
     clearTimers();
     releaseCamera();
   }, [clearTimers, releaseCamera]);
@@ -81,27 +102,34 @@ export default function MockInterviewStudio({
       releaseCamera();
       setTakeSeconds(Math.max(1, Math.round((Date.now() - answerStartRef.current) / 1000)));
       if (blob) {
-        if (blobUrl) URL.revokeObjectURL(blobUrl);
         setBlobUrl(URL.createObjectURL(blob));
         setFileExt(mime.includes("mp4") ? "mp4" : "webm");
       }
+      recorderRef.current = null;
+      chunksRef.current = [];
+      phaseRef.current = "review";
       setPhase("review");
       setPlaying(false);
     },
-    [blobUrl, clearTimers, releaseCamera]
+    [clearTimers, releaseCamera]
   );
 
   const stopTake = useCallback(() => {
+    if (phaseRef.current !== "answer") return;
+    clearTimers();
     const recorder = recorderRef.current;
-    if (recorder && recorder.state !== "inactive") {
-      recorder.stop();
+    if (recorder) {
+      if (recorder.state !== "inactive") recorder.stop();
     } else {
       finishTake(null, "");
     }
-  }, [finishTake]);
+  }, [clearTimers, finishTake]);
 
   const beginAnswer = useCallback(() => {
-    answerStartRef.current = Date.now();
+    if (phaseRef.current !== "prep") return;
+    const now = Date.now();
+    setPrepUsed(Math.min(prepSeconds, Math.max(0, Math.round((now - prepStartRef.current) / 1000))));
+    answerStartRef.current = now;
     setPhase("answer");
     phaseRef.current = "answer";
     if (mode === "camera" && cameraOn && streamRef.current) {
@@ -123,14 +151,17 @@ export default function MockInterviewStudio({
         recorderRef.current = recorder;
         recorder.start(1000);
       } catch {
+        releaseCamera();
+        setMode("text");
         setFallback(true);
         recorderRef.current = null;
       }
     }
     setRemaining(answerSeconds);
-  }, [answerSeconds, cameraOn, finishTake, mode]);
+  }, [answerSeconds, cameraOn, finishTake, mode, prepSeconds, releaseCamera]);
 
   const start = useCallback(async () => {
+    if (pendingRef.current || phaseRef.current === "prep" || phaseRef.current === "answer") return;
     if (!ready) {
       const target = custom
         ? document.getElementById("vip-custom-question")
@@ -140,94 +171,95 @@ export default function MockInterviewStudio({
     }
     setError(null);
     setExported(false);
-    let useCamera = mode === "camera";
-    if (useCamera) {
+    const request = ++requestRef.current;
+    if (mode === "camera") {
+      pendingRef.current = true;
+      setWaiting(true);
+      let accepting = true;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let stream: MediaStream | null = null;
       try {
-        // Bound the permission wait: if the browser does not answer within 3s,
-        // continue in text mode instead of hanging the run.
-        const granted = await Promise.race([
-          navigator.mediaDevices.getUserMedia({ video: true, audio: true }),
-          new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
+        // Use a single permission request. Dispose of that exact stream if
+        // the prompt outlives the wait, this take or the mounted editor.
+        const capture = navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        void capture.then((late) => {
+          if (!accepting || request !== requestRef.current) {
+            late.getTracks().forEach((track) => track.stop());
+          }
+        }, () => {});
+        stream = await Promise.race([
+          capture,
+          new Promise<null>((resolve) => {
+            timer = setTimeout(() => { accepting = false; resolve(null); }, 3000);
+          }),
         ]);
-        if (granted) {
-          streamRef.current = granted;
-          setCameraOn(true);
-          setFallback(false);
-        } else {
-          setFallback(true);
-          useCamera = false;
-          navigator.mediaDevices
-            .getUserMedia({ video: true, audio: true })
-            .then((late) => late.getTracks().forEach((track) => track.stop()))
-            .catch(() => {});
-        }
       } catch {
-        streamRef.current = null;
-        setCameraOn(false);
-        setFallback(true);
-        useCamera = false;
+        stream = null;
+      } finally {
+        accepting = false;
+        clearTimeout(timer);
       }
+      if (request !== requestRef.current) {
+        stream?.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      pendingRef.current = false;
+      setWaiting(false);
+      streamRef.current = stream;
+      setCameraOn(!!stream);
+      setFallback(!stream);
+      if (!stream) setMode("text");
     } else {
       setFallback(false);
     }
+    setBlobUrl(null);
+    setTextAnswer("");
+    setRatings(ZERO_RATING);
+    setPlaying(false);
     setPrepUsed(prepSeconds);
+    prepStartRef.current = Date.now();
     setPhase("prep");
     phaseRef.current = "prep";
     setRemaining(prepSeconds);
-    if (useCamera && videoRef.current) {
-      videoRef.current.srcObject = streamRef.current;
-    }
   }, [custom, mode, prepSeconds, ready]);
 
-  // Phase countdown: prep tick then answer tick.
+  // Use elapsed time, including an immediate start for zero prep.
   useEffect(() => {
-    if (phase !== "prep" && phase !== "answer") {
-      clearTimers();
-      return;
-    }
-    tickRef.current = setInterval(() => {
-      setRemaining((value) => {
-        if (value <= 1) {
-          clearTimers();
-          if (phaseRef.current === "prep") {
-            setTimeout(beginAnswer, 0);
-          } else {
-            setTimeout(stopTake, 0);
-          }
-          return 0;
-        }
-        return value - 1;
-      });
-    }, 1000);
-    return clearTimers;
-  }, [phase, beginAnswer, stopTake, clearTimers]);
+    if (phase !== "prep" && phase !== "answer") return;
+    const since = phase === "prep" ? prepStartRef.current : answerStartRef.current;
+    const seconds = phase === "prep" ? prepSeconds : answerSeconds;
+    const tick = () => {
+      if (phaseRef.current !== phase) return;
+      const value = Math.max(0, seconds - Math.floor((Date.now() - since) / 1000));
+      setRemaining(value);
+      if (!value) {
+        clearTimers();
+        if (phase === "prep") beginAnswer();
+        else stopTake();
+      }
+    };
+    const first = setTimeout(tick, 0);
+    tickRef.current = setInterval(tick, 200);
+    return () => { clearTimeout(first); clearTimers(); };
+  }, [phase, beginAnswer, stopTake, clearTimers, prepSeconds, answerSeconds]);
 
   const clearSession = useCallback(() => {
-    stopTakeRef.current?.();
+    ++requestRef.current;
+    pendingRef.current = false;
+    setWaiting(false);
     clearTimers();
     releaseCamera();
-    if (recorderRef.current && recorderRef.current.state !== "inactive") {
-      try {
-        recorderRef.current.stop();
-      } catch {
-        /* already stopped */
-      }
-    }
-    recorderRef.current = null;
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    setFallback(false);
     setBlobUrl(null);
     setTextAnswer("");
     setRatings(ZERO_RATING);
     setExported(false);
     setError(null);
     setTakeSeconds(0);
+    phaseRef.current = "idle";
     setPhase("idle");
     setPlaying(false);
-  }, [blobUrl, clearTimers, releaseCamera]);
-
-  // stopTake/clearSession are defined in sequence; keep a stable ref for clearSession.
-  const stopTakeRef = useRef<() => void>(stopTake);
-  stopTakeRef.current = stopTake;
+  }, [clearTimers, releaseCamera]);
 
   const nextQuestion = useCallback(() => {
     setQIndex((i) => i + 1);
@@ -281,7 +313,7 @@ export default function MockInterviewStudio({
   const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
   const total = phase === "prep" ? prepUsed : answerSeconds;
   const state = phase === "idle" ? "idle" : "success";
-  const busy = phase === "prep" || phase === "answer";
+  const busy = waiting || phase === "prep" || phase === "answer";
 
   return (
     <div
@@ -289,6 +321,7 @@ export default function MockInterviewStudio({
       data-capability="mock-interview-studio"
       data-operation="tool-spec"
       data-state={state}
+      data-practice-phase={phase}
       id={toolSectionId}
     >
       <form
@@ -298,11 +331,11 @@ export default function MockInterviewStudio({
           void start();
         }}
       >
-        <div className="tool-inputs">
+        <div className="tool-inputs" onChangeCapture={() => { if (phase === "review") clearSession(); }}>
           <div className="tool-field">
             <label htmlFor="vip-set-select">{t["input.questionSet"]}</label>
             <select
-              id="vip-set-select"
+              id="vip-set-select" disabled={busy}
               data-tool-input="question-set"
               value={setId}
               onChange={(event) => {
@@ -322,7 +355,7 @@ export default function MockInterviewStudio({
             <div className="tool-field tool-field-wide">
               <label htmlFor="vip-custom-question">{t["input.customQuestion"]}</label>
               <input
-                id="vip-custom-question"
+                id="vip-custom-question" disabled={busy}
                 data-tool-input="custom-question"
                 type="text"
                 placeholder={t["input.customQuestion.placeholder"]}
@@ -334,7 +367,7 @@ export default function MockInterviewStudio({
           <div className="tool-field tool-field-num">
             <label htmlFor="vip-prep">{t["input.prepSeconds"]}</label>
             <input
-              id="vip-prep"
+              id="vip-prep" disabled={busy}
               data-tool-input="prep-seconds"
               type="number"
               min={0}
@@ -346,7 +379,7 @@ export default function MockInterviewStudio({
           <div className="tool-field tool-field-num">
             <label htmlFor="vip-answer">{t["input.answerSeconds"]}</label>
             <input
-              id="vip-answer"
+              id="vip-answer" disabled={busy}
               data-tool-input="answer-seconds"
               type="number"
               min={10}
@@ -358,7 +391,7 @@ export default function MockInterviewStudio({
           <div className="tool-field">
             <label htmlFor="vip-mode">{t["input.cameraEnabled"]}</label>
             <select
-              id="vip-mode"
+              id="vip-mode" disabled={busy}
               data-tool-input="camera-enabled"
               value={mode}
               onChange={(event) => setMode(event.target.value === "camera" ? "camera" : "text")}
@@ -369,15 +402,19 @@ export default function MockInterviewStudio({
           </div>
         </div>
 
+        {(phase === "answer" || phase === "prep") && (
+          <p className="tool-compact-mode">{mode === "text" ? t["option.mode.text"] : t["option.mode.camera"]}</p>
+        )}
         <div className="capability-actions">
           {phase === "idle" || phase === "review" ? (
             <button
               type="submit"
               className="btn primary tool-start"
-              aria-disabled={ready ? undefined : "true"}
+              disabled={waiting}
+              aria-disabled={ready && !waiting ? undefined : "true"}
               aria-busy={busy || undefined}
             >
-              {ready ? (phase === "review" ? t["control.retake"] : t["action.start"]) : notReadyLabel}
+              {waiting ? t["camera.waiting"] : ready ? (phase === "review" ? t["control.retake"] : t["action.start"]) : notReadyLabel}
             </button>
           ) : (
             <button
@@ -410,6 +447,9 @@ export default function MockInterviewStudio({
           <p className="tool-hint" role="status">
             {notReadyLabel}
           </p>
+        )}
+        {fallback && (
+          <p role="status" className="tool-hint tool-fallback">{t["camera.denied"]}</p>
         )}
         {error && (
           <p className="tool-error" role="alert">
@@ -444,16 +484,16 @@ export default function MockInterviewStudio({
                 ? t["phase.liveStatus.text"]
                 : t["phase.liveStatus"]}
             </p>
-            {(mode === "camera" || phase === "prep" || (phase === "answer" && mode === "text")) && (
+            {(cameraOn || (phase === "answer" && mode === "text")) && (
               <div className="tool-preview">
-                <video
+                {cameraOn && <video
                   ref={videoRef}
                   className={cameraOn ? "tool-video-live" : "tool-video-live is-hidden"}
                   autoPlay
                   muted
                   playsInline
                   aria-hidden={!cameraOn}
-                />
+                />}
                 {phase === "answer" && mode === "text" && (
                   <textarea
                     data-tool-input="text-answer"
@@ -487,6 +527,10 @@ export default function MockInterviewStudio({
             </div>
             <div>
               <dt>{t["report.set"]}</dt>
+              <dd>{custom ? t["option.set.custom"] : activeSet.label}</dd>
+            </div>
+            <div>
+              <dt>{t["input.cameraEnabled"]}</dt>
               <dd>{fallback || !blobUrl ? t["camera.text"] : t["option.mode.camera"]}</dd>
             </div>
           </dl>
@@ -543,7 +587,11 @@ export default function MockInterviewStudio({
                   <select
                     data-tool-input={`rate-${part}`}
                     value={ratings[part]}
-                    onChange={(event) => setRatings((r) => ({ ...r, [part]: Number(event.target.value) }))}
+                    onChange={(event) => {
+                        const score = Number(event.target.value);
+                        setRatings((r) => ({ ...r, [part]: score }));
+                        setExported(false);
+                      }}
                     aria-label={formatMessage(t["report.rateLabel"], { label: t[`report.${part}` as const] })}
                   >
                     {RATING_SCALE.map((label, value) => (

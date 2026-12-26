@@ -9,7 +9,7 @@
 //   - paywall_shown and cta_click from the selling funnel's marks (lib/shipsite-funnel.js), unless the site installed it.
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { mayReport, pageView, track, trackSeen } from "../lib/shipsite-events";
+import { mayReport, pageView, track, trackFunnel, trackSeen } from "../lib/shipsite-events";
 import { installShipsiteFunnel } from "../lib/shipsite-funnel";
 import { TOOL_FRAME, toolState, toolStep, type ToolRun } from "../lib/shipsite-steps";
 
@@ -147,7 +147,16 @@ function watch(): void {
     const format = control.getAttribute("data-shipsite-export") || control.getAttribute("data-tool-download") || "";
     trackSeen("export", /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(format) ? { format } : {});
   }, true);
-  try { installShipsiteFunnel((name, props) => track(name, props, { kit: true }), mayReport); } catch { /* the page keeps working */ }
+  try { installShipsiteFunnel(trackFunnel, mayReport); } catch { /* the page keeps working */ }
+}
+
+// A short UTC lookup window, deliberately no visitor id, URL or error payload.
+function failureHint(kind: "PAY"|"AUTH"|"APP", root: Element) {
+  if (!root?.append || root.querySelector?.("[data-ss-fault]")) return;
+  const hint = document.createElement("small");
+  hint.dataset.ssFault = kind;
+  hint.textContent = " " + kind + "-" + Math.floor(Date.now()/1000).toString(36).toUpperCase();
+  root.append(hint);
 }
 
 // A short UTC lookup window, deliberately no visitor id, URL or error payload.

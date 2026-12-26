@@ -1,6 +1,6 @@
 {
-  "title": "Video Interview Practice",
-  "description": "Practice video interviews in your browser: timed questions, camera recording, replay, STAR self-rating and a downloadable report. No sign-up; recordings stay on your device.",
+  "title": "Video Interview Practice — Free Mock Interview Studio",
+  "description": "Practice a timed one-way video interview in your browser. Free and anonymous, no cap on practice — recordings never leave your device. Replay, retake, download.",
   "brandName": "Video Interview Practice",
   "domain": "videointerviewpractice.com",
   "language": "en",
@@ -326,89 +326,82 @@
   "navMore": [],
   "design": {
     "background": "#f6f2e9",
-    "surface": "#ffffff",
-    "text": "#17211f",
+    "surface": "#fffdf8",
+    "text": "#14231f",
     "accent": "#0f766e",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A stage band under the header carrying the tool, then a sing",
-    "navigationModel": "Mark and wordmark at the left, four page links grouped with",
-    "heroComposition": "One compact tool title line on the ink-green stage, the full",
-    "radiusFamily": "Workbench and plan cards 16px, controls and buttons 10px, sm",
-    "buttonGeometry": "Primary 52px filled coral with white label at 10px radius; s",
-    "surfaceTreatment": "Flat tonal steps only: ink-green stage field, white workbenc",
-    "backgroundTexture": "None; the only repeated graphic is the code-drawn countdown",
-    "dataDisplay": "Durations and countdowns as tabular figures beside their rin",
-    "iconLanguage": "20px grid, 2px rounded strokes, functional only: record, pla",
-    "sectionSequence": [
-      "stage-title-and-workbench",
-      "short-answer",
-      "how-to-practise-three-beats",
-      "what-stays-local",
-      "no-camera-fallback",
-      "question-sets-table",
-      "one-line-of-pro",
-      "questions",
-      "closing-verb"
-    ],
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "countdown ring sweeping once per second",
-      "timecode ticking while recording",
-      "result rows arriving with a 200ms lift"
+      "",
+      "",
+      ""
     ],
     "typeScale": 1.35,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 68,
+    "contentMeasure": 74,
     "maxWidth": 1200,
     "colors": {
       "background": "#f6f2e9",
-      "surface": "#ffffff",
-      "text": "#17211f",
+      "surface": "#fffdf8",
+      "text": "#14231f",
       "accent": "#0f766e",
-      "secondary": "#14231f",
+      "secondary": "#5fb3a8",
       "gradient": {
         "angle": 180,
         "from": "#dae3da",
         "to": "#b1cdc4"
       },
-      "font": "'Public Sans', system-ui, sans-serif",
-      "headingFont": "'Source Serif 4', Georgia, serif"
+      "font": "'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
     },
     "variantDefaults": {
-      "hero": "Tool pages carry one compact single-line title at the left c",
-      "tool": "One bounded white workbench across the content width: camera",
-      "primary": "52px filled deep teal #0F766E, white label, 10px radius; not",
-      "secondary": "44px white with 2px ink border; hover tints the stone well a",
-      "table": "One ink rule under the header, even rows tinted with the sto",
-      "cards": "Frameless definition rows: heading above one sentence, equal",
-      "faq": "Single column, question above answer, no boxes, no rules.",
-      "actions": "One underlined tool-verb link back to this page's #tool, 44p",
-      "toast": "One live role=status line at the workbench's bottom edge nam"
+      "hero": "",
+      "tool": "",
+      "statusStrip": "",
+      "cards": "",
+      "steps": "",
+      "faq": "",
+      "table": "",
+      "actions": "",
+      "media": "",
+      "prose": "",
+      "form": "",
+      "primary": "Primary button: 52px tall, solid #0F766E fill with a #FFFFFF"
     },
-    "aestheticDirection": "ink & ivory interview stage",
+    "aestheticDirection": "",
     "customDialect": {
       "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
+        "related": 0.95,
+        "group": 1,
+        "section": 1.15
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.06,
       "motion": {
-        "duration": 0.4,
+        "duration": 1,
         "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "The clock starts when you do.",
-      "lede": "Pick a question, answer on camera, replay the take and take the report with you — nothing leaves your device."
+      "headline": "The camera will not nod back.",
+      "lede": "Run a timed question, watch your own take, rate it honestly — free and anonymous, nothing uploaded."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -421,57 +414,100 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "one-line-tool-title",
-          "emphasis": "lead"
+          "type": "stack",
+          "variant": "深墨绿候场舞台：自页眉连续铺下，包住单行题名、横贯内容宽的象牙工作室台面与贴台底的活状态行",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "左缘一行紧凑 Source Serif 4 题名 'Video interview practice'；不配导语、眉标、",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一块有边界的象牙台面横跨内容宽：左题卡（四角取景角标＋双段倒计时环＋题干），右取景井（未开启时只有空角标与一句说明，不摆",
+              "capability": "mock-interview-studio",
+              "motion": "倒计时弧随整秒推进；作答结束与报告导出时，回放行与 STAR 行以 180ms 淡入上移进入；prefers-reduc"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底边的一行 role=status，报空闲、权限、录制、提前停止与错误；错误转琥珀色调，不做弹窗与胶囊",
+              "label": "Studio status"
+            }
+          ]
         },
         {
-          "type": "tool",
-          "variant": "stage-workbench",
-          "capability": "mock-interview-studio"
-        },
-        {
-          "type": "toast",
-          "label": "studio status line"
-        },
-        {
-          "type": "prose",
-          "variant": "short-answer",
-          "source": "opening"
-        },
-        {
-          "type": "steps",
-          "variant": "three-beats",
-          "source": "how-to-practice"
+          "type": "row",
+          "variant": "一轮怎么走：阅读列七成、栏宽实拍图五成并排",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "五拍编号步骤；数字与正文同字号、深青；标题在上，一句说明在下",
+              "source": "how-it-works",
+              "span": 7
+            },
+            {
+              "type": "aside",
+              "variant": "栏宽编辑图与图注，不套框不描边",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "栏宽实拍图：家里桌前的练习场景，12px 圆角，图注小字置其下",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "cards",
-          "variant": "frameless-rows",
-          "source": "privacy-and-local-recording"
+          "variant": "四种格式两列无框题文行；无镜头示例一行以浅垫底色略作强调",
+          "source": "practice-formats"
         },
         {
           "type": "cards",
-          "variant": "frameless-rows",
-          "source": "fallbacks-and-limits"
+          "variant": "角色题库行：角色名在上，考什么能力与一句例句在下",
+          "source": "role-questions"
         },
         {
-          "type": "table",
-          "variant": "ink-rule-table",
-          "source": "questions-by-role",
-          "mobilePresentation": "cards"
+          "type": "row",
+          "variant": "计时与自查左右对照",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "四条计时规则，数字等宽",
+              "source": "timers-and-pacing",
+              "span": 6
+            },
+            {
+              "type": "steps",
+              "variant": "四拍回放与报告，标题在上、一句在下",
+              "source": "review-and-report",
+              "span": 6
+            }
+          ]
         },
         {
-          "type": "prose",
-          "variant": "one-line-offer",
-          "source": "pro-saves"
-        },
-        {
-          "type": "faq",
-          "variant": "plain-dl"
+          "type": "row",
+          "variant": "隐私与诚实边界",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "无框定义行，浅垫底色区域，无描边",
+              "source": "privacy",
+              "span": 6
+            },
+            {
+              "type": "cards",
+              "variant": "无框定义行，其中独立站点一条附联系与隐私链接",
+              "source": "honest-boundaries",
+              "span": 6
+            }
+          ]
         },
         {
           "type": "actions",
-          "variant": "closing-verb",
+          "variant": "深墨绿收尾带，唯一一条带下划线的象牙动词，链到本页练习室 #studio，可点区 ≥44px",
           "label": "Start a mock interview"
         },
         {
@@ -489,54 +525,159 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one-line-tool-title",
-            "emphasis": "lead"
+            "type": "stack",
+            "variant": "深墨绿导读题带：页标题、正解段与一条能力深链条共用一条舞台带，带尽头收平进入米色正文",
+            "children": [
+              {
+                "type": "row",
+                "variant": "左七右五的编者栏",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "hero",
+                        "variant": "内页单行衬线页标题，左对齐，无眉标；随冻结导语一行",
+                        "emphasis": "lead"
+                      },
+                      {
+                        "type": "prose",
+                        "variant": "正文列，行宽约 64 字符，深浅两级字色分出结论与解释",
+                        "source": "answer-first"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "actions",
+                        "variant": "四条深青描边的能力深链，各 ≥44px 高，链到首页练习室并按能力预选；只给链，不放第二套工具",
+                        "label": "Practise this competency"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
-            "type": "tool",
-            "variant": "stage-workbench",
-            "capability": "mock-interview-studio"
+            "type": "steps",
+            "variant": "四拍编号步骤：数字与正文同字号、深青；标题在上，一句说明在下",
+            "source": "how-to-practice"
           },
           {
-            "type": "toast",
-            "label": "studio status line"
+            "type": "cards",
+            "variant": "示例题行：题面在上，STAR 形状一句在下，末尾一条带下划线的深青深链 'Practise this question'",
+            "source": "question-examples"
+          },
+          {
+            "type": "row",
+            "variant": "左右等宽对照栏：交付与紧张感 / 设备与文件",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "无框题文行",
+                "source": "delivery-and-nerves",
+                "span": 6
+              },
+              {
+                "type": "cards",
+                "variant": "无框题文行：现象在上，一句处理在下",
+                "source": "camera-and-files",
+                "span": 6
+              }
+            ]
           },
           {
             "type": "prose",
-            "variant": "short-answer",
-            "source": "opening"
+            "variant": "收尾短栏，末尾一条带下划线的深青动词链入练习室",
+            "source": "closing-practice"
           },
           {
-            "type": "table",
-            "variant": "ink-rule-table",
-            "source": "mock-formats",
-            "mobilePresentation": "cards"
+            "type": "faq",
+            "variant": "单列问上答下折叠，无框无底色，行距一致，点击区 ≥44px",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/one-way-video-interview/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿题带：页标题与正解段同处一条舞台带",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "内页单行衬线页标题 'One-way video interview'",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "variant": "题带上的正解段，浅象牙字，行宽约 62 字符",
+                "source": "answer-first"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "正文与栏宽实拍图并排",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "受控行长正文列",
+                "source": "what-it-is",
+                "span": 7
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "栏宽编辑图：预备倒计时里写在纸上的几个关键词，图注小字置其下，不套框",
+                    "source": "what-it-is"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "四拍步骤，数字与正文同字号",
+            "source": "how-to-pass"
           },
           {
             "type": "cards",
-            "variant": "frameless-rows",
-            "source": "role-question-sets"
+            "variant": "样例题行，每条一条带下划线的深青深链进练习室并按该题预选",
+            "source": "sample-questions"
           },
           {
             "type": "cards",
-            "variant": "frameless-rows",
-            "source": "review-and-star-checklist"
-          },
-          {
-            "type": "media",
-            "variant": "unframed-figure",
-            "source": "review-and-star-checklist"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-rows",
-            "source": "browser-fallbacks"
+            "variant": "排障行：现象在上，一句处理在下",
+            "source": "camera-troubleshooting"
           },
           {
             "type": "actions",
-            "variant": "closing-verb",
+            "variant": "收尾舞台带，唯一一条带下划线的象牙动词，指向首页练习室 #studio",
+            "source": "start-practice",
             "label": "Start a mock interview"
+          },
+          {
+            "type": "faq",
+            "variant": "单列折叠问答",
+            "source": "faq"
           },
           {
             "type": "footer"
@@ -552,53 +693,56 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one-line-tool-title",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "stage-workbench",
-            "capability": "mock-interview-studio"
-          },
-          {
-            "type": "toast",
-            "label": "studio status line"
+            "type": "stack",
+            "variant": "深墨绿首屏舞台：页标题＋横贯内容宽的练习台面（与首页同一块台面，预设为单向邀请格式）＋贴台底活状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑衬线页标题 'HireVue-style interview practice'",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "与首页同一块象牙工作台，预设 role=general、round=quick1 与 30/90 秒双倒计时，无镜头示例",
+                "capability": "mock-interview-studio",
+                "motion": "与首页一致：倒计时弧整秒推进，结果行 180ms 淡入上移，减少动态时直接落位"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴台底一行 role=status，与首页同一条",
+                "label": "Studio status"
+              }
+            ]
           },
           {
             "type": "prose",
-            "variant": "short-answer",
-            "source": "opening"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-rows",
-            "source": "official-vs-independent"
-          },
-          {
-            "type": "table",
-            "variant": "ink-rule-table",
-            "source": "typical-questions",
-            "mobilePresentation": "cards"
+            "variant": "受控行长正文，紧跟台面下方",
+            "source": "what-one-way-means"
           },
           {
             "type": "steps",
-            "variant": "three-beats",
-            "source": "timed-studio-walkthrough"
+            "variant": "四拍步骤",
+            "source": "how-to-practice"
           },
           {
-            "type": "media",
-            "variant": "unframed-figure",
-            "source": "timed-studio-walkthrough"
-          },
-          {
-            "type": "cards",
-            "variant": "frameless-rows",
-            "source": "what-this-tool-does-not-cover"
+            "type": "row",
+            "variant": "边界与格式差异左右并排",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-this-differs",
+                "span": 7
+              },
+              {
+                "type": "prose",
+                "source": "honest-end",
+                "span": 5
+              }
+            ]
           },
           {
             "type": "actions",
-            "variant": "closing-verb",
+            "variant": "深墨绿收尾带，唯一一条带下划线的象牙动词，链到本页练习室 #studio",
             "label": "Start a mock interview"
           },
           {
@@ -615,26 +759,88 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "pricing-head",
-            "emphasis": "lead"
+            "type": "stack",
+            "variant": "深墨绿定价题带：一行衬线题名，紧随月度/年度切换（默认月度，切换只影响 Pro 两档）",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑衬线 H1 'Simple pricing: free practice, paid memory'，无长导语",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "四档并排方案卡：Free / Pro 月付 / Pro 年付 / Season Pass；每卡先写可感知的好处，再是价格",
+                "source": "plans"
+              }
+            ]
           },
           {
             "type": "table",
-            "variant": "plan-cards",
-            "source": "plans",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "table",
-            "variant": "ink-rule-table",
+            "variant": "一张对比表：表头下 2px 墨线，推荐列浅青底，数字等宽对齐；手机重排为带标签行卡，绝不横滚",
             "source": "comparison",
             "mobilePresentation": "cards"
           },
           {
             "type": "faq",
-            "variant": "plain-dl",
+            "variant": "单列折叠问答，含取消与退款链接，一次说清一遍",
             "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "收尾浅带：一条带下划线的深青动词链回首页练习室",
+            "label": "Start with the free studio"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'About Video Interview Practice'",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "variant": "题带上的方法段，浅象牙字，行宽约 64 字符",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "边界与运行者左右并排",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "无框定义行，标题在上，一句在下",
+                "source": "what-it-does-not-do",
+                "span": 6
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行，含联系与隐私链接",
+                "source": "who-runs-it",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "收尾浅带：一条带下划线的深青动词链到联系页",
+            "label": "Write to the owner"
           },
           {
             "type": "footer"
@@ -650,14 +856,269 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one-line-page-title",
-            "emphasis": "lead"
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'Contact'",
+                "emphasis": "lead"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "variant": "quiet",
-            "source": "what-we-cannot-help"
+            "type": "row",
+            "variant": "表单在左七成，写什么与回复口径在右五成",
+            "children": [
+              {
+                "type": "form",
+                "variant": "一块象牙卡：四个字段同族 2px 墨边 9px 圆角，标签在上；唯一深青实心按钮 'Send message'，下方一行",
+                "span": 7,
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "Your name",
+                    "name": "name",
+                    "required": true,
+                    "inputType": "text"
+                  },
+                  {
+                    "type": "input",
+                    "label": "Email",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "select",
+                    "label": "Topic",
+                    "name": "topic",
+                    "required": true,
+                    "options": [
+                      "Question about practice",
+                      "Billing or a plan",
+                      "Privacy or data",
+                      "Something else"
+                    ]
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "Message",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行：写什么、附上哪些信息",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "无框定义行：回复口径与不能做的事",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题，无导语",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'Privacy Policy'",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "单列阅读栏，行宽约 68 字符，各节之间只靠段间距分层",
+            "children": [
+              {
+                "type": "prose",
+                "source": "recordings"
+              },
+              {
+                "type": "prose",
+                "source": "account-data"
+              },
+              {
+                "type": "prose",
+                "source": "payments"
+              },
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "more"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题，无导语",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'Terms of Service'",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "单列阅读栏，行宽约 68 字符",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "your-content"
+              },
+              {
+                "type": "prose",
+                "source": "payment"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题，无导语",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'Cookie Policy'",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "单列阅读栏，行宽约 68 字符",
+            "children": [
+              {
+                "type": "prose",
+                "source": "essential"
+              },
+              {
+                "type": "prose",
+                "source": "checkout"
+              },
+              {
+                "type": "prose",
+                "source": "managing"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "深墨绿短题带：单行衬线页标题，无导语",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行衬线页标题 'Refunds and Cancellation'",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "单列阅读栏，行宽约 68 字符；与定价页同一套方案名与期限",
+            "children": [
+              {
+                "type": "prose",
+                "source": "plans-and-billing"
+              },
+              {
+                "type": "prose",
+                "source": "cancelling-a-plan"
+              },
+              {
+                "type": "prose",
+                "source": "refund-review"
+              },
+              {
+                "type": "prose",
+                "source": "before-you-write"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -673,57 +1134,100 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one-line-tool-title",
-            "emphasis": "lead"
+            "type": "stack",
+            "variant": "深墨绿候场舞台：自页眉连续铺下，包住单行题名、横贯内容宽的象牙工作室台面与贴台底的活状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "左缘一行紧凑 Source Serif 4 题名 'Video interview practice'；不配导语、眉标、",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "一块有边界的象牙台面横跨内容宽：左题卡（四角取景角标＋双段倒计时环＋题干），右取景井（未开启时只有空角标与一句说明，不摆",
+                "capability": "mock-interview-studio",
+                "motion": "倒计时弧随整秒推进；作答结束与报告导出时，回放行与 STAR 行以 180ms 淡入上移进入；prefers-reduc"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴台底边的一行 role=status，报空闲、权限、录制、提前停止与错误；错误转琥珀色调，不做弹窗与胶囊",
+                "label": "Studio status"
+              }
+            ]
           },
           {
-            "type": "tool",
-            "variant": "stage-workbench",
-            "capability": "mock-interview-studio"
-          },
-          {
-            "type": "toast",
-            "label": "studio status line"
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer",
-            "source": "opening"
-          },
-          {
-            "type": "steps",
-            "variant": "three-beats",
-            "source": "how-to-practice"
+            "type": "row",
+            "variant": "一轮怎么走：阅读列七成、栏宽实拍图五成并排",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "五拍编号步骤；数字与正文同字号、深青；标题在上，一句说明在下",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "aside",
+                "variant": "栏宽编辑图与图注，不套框不描边",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "栏宽实拍图：家里桌前的练习场景，12px 圆角，图注小字置其下",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "cards",
-            "variant": "frameless-rows",
-            "source": "privacy-and-local-recording"
+            "variant": "四种格式两列无框题文行；无镜头示例一行以浅垫底色略作强调",
+            "source": "practice-formats"
           },
           {
             "type": "cards",
-            "variant": "frameless-rows",
-            "source": "fallbacks-and-limits"
+            "variant": "角色题库行：角色名在上，考什么能力与一句例句在下",
+            "source": "role-questions"
           },
           {
-            "type": "table",
-            "variant": "ink-rule-table",
-            "source": "questions-by-role",
-            "mobilePresentation": "cards"
+            "type": "row",
+            "variant": "计时与自查左右对照",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "四条计时规则，数字等宽",
+                "source": "timers-and-pacing",
+                "span": 6
+              },
+              {
+                "type": "steps",
+                "variant": "四拍回放与报告，标题在上、一句在下",
+                "source": "review-and-report",
+                "span": 6
+              }
+            ]
           },
           {
-            "type": "prose",
-            "variant": "one-line-offer",
-            "source": "pro-saves"
-          },
-          {
-            "type": "faq",
-            "variant": "plain-dl"
+            "type": "row",
+            "variant": "隐私与诚实边界",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "无框定义行，浅垫底色区域，无描边",
+                "source": "privacy",
+                "span": 6
+              },
+              {
+                "type": "cards",
+                "variant": "无框定义行，其中独立站点一条附联系与隐私链接",
+                "source": "honest-boundaries",
+                "span": 6
+              }
+            ]
           },
           {
             "type": "actions",
-            "variant": "closing-verb",
+            "variant": "深墨绿收尾带，唯一一条带下划线的象牙动词，链到本页练习室 #studio，可点区 ≥44px",
             "label": "Start a mock interview"
           },
           {
@@ -733,17 +1237,87 @@
       }
     }
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact message",
+      "summary": "Trims and normalises the visitor's message text in the browser (collapse whitespace, count characters) before the site's own contact form sends it to the owner's inbox.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace",
+          "count"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message is normalised in the browser and then sent through the site's own contact form to the owner's inbox; no third-party processing, no audio or video.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Normalised message and character count, shown as the form's status line"
+        }
+      ],
+      "states": {
+        "idle": "The form waits empty with all four fields visible and the Send message button no",
+        "working": "The button reads Sending… and the status line says the message is on its way.",
+        "success": "The status line says the message was sent and names the reply window.",
+        "error": "The status line names what did not send and keeps every typed value in place.",
+        "empty": "The send control is drawn not ready and its label says what is missing."
+      },
+      "validation": [
+        {
+          "id": "message-length",
+          "rule": "10 to 1000 characters after trimming",
+          "message": "Write at least 10 characters so the owner has enough to answer."
+        },
+        {
+          "id": "email-format",
+          "rule": "Must contain an @ and a dot in the domain",
+          "message": "That email address looks incomplete."
+        }
+      ],
+      "limits": {
+        "notes": "No uploads; the message text is the only input. Nothing is stored in the browser beyond the unsubmitted draft."
+      },
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
   "toolSpecs": [
     {
       "id": "mock-interview-studio",
-      "title": "Timed mock interview studio",
+      "title": "Mock interview studio",
       "jtbd": "Runs a timed mock interview in the browser: a question card with prep and answer countdowns records, replays and lets you retake the take, download it as a playable file, then rate it with a STAR checklist and export the report.",
       "inputs": [
         {
-          "id": "question-set",
+          "id": "role",
           "kind": "select",
-          "label": "Question set",
+          "label": "Role",
+          "help": "Chooses the built-in question bank; pick General when your invite names no role.",
           "required": true,
           "options": [
             {
@@ -761,10 +1335,80 @@
             {
               "value": "support",
               "label": "Customer support"
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "kind": "select",
+          "label": "Round length",
+          "help": "Quick 1 is a warm-up; Full 3 runs three questions back to back.",
+          "required": true,
+          "options": [
+            {
+              "value": "quick1",
+              "label": "Quick 1 — one question"
             },
             {
-              "value": "custom",
-              "label": "Custom"
+              "value": "full3",
+              "label": "Full 3 — three questions"
+            }
+          ]
+        },
+        {
+          "id": "question-source",
+          "kind": "select",
+          "label": "Question source",
+          "help": "Pick from the bank, draw a random card, or paste the wording from your invitation.",
+          "required": true,
+          "options": [
+            {
+              "value": "builtin",
+              "label": "Built-in bank"
+            },
+            {
+              "value": "shuffle",
+              "label": "Shuffle a fresh card"
+            },
+            {
+              "value": "paste",
+              "label": "Paste my own question"
+            }
+          ]
+        },
+        {
+          "id": "competency",
+          "kind": "select",
+          "label": "Competency",
+          "help": "Narrows built-in questions to one competency.",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any competency"
+            },
+            {
+              "value": "teamwork",
+              "label": "Teamwork"
+            },
+            {
+              "value": "ownership",
+              "label": "Ownership"
+            },
+            {
+              "value": "adaptability",
+              "label": "Adaptability"
+            },
+            {
+              "value": "communication",
+              "label": "Communication"
+            },
+            {
+              "value": "conflict",
+              "label": "Conflict"
+            },
+            {
+              "value": "prioritisation",
+              "label": "Prioritisation"
             }
           ]
         },
@@ -772,134 +1416,290 @@
           "id": "custom-question",
           "kind": "text",
           "label": "Your own question",
-          "placeholder": "Paste a question to answer instead"
+          "help": "Shown on the question card when Question source is Paste my own question.",
+          "placeholder": "Paste the prompt exactly as your invitation wrote it",
+          "multiline": true
         },
         {
           "id": "prep-seconds",
           "kind": "number",
           "label": "Prep seconds",
+          "help": "Seconds on the preparation countdown, 0–300, default 30. Prep can be skipped.",
           "required": true
         },
         {
           "id": "answer-seconds",
           "kind": "number",
           "label": "Answer seconds",
+          "help": "Seconds on the answer countdown, 15–300, default 90. Recording stops by itself at zero.",
           "required": true
-        },
-        {
-          "id": "camera-enabled",
-          "kind": "select",
-          "label": "Practice mode",
-          "required": true,
-          "options": [
-            {
-              "value": "camera",
-              "label": "Camera"
-            },
-            {
-              "value": "text",
-              "label": "Text practice"
-            }
-          ]
         }
       ],
       "output": {
-        "label": "Replayable take, timings, STAR self-rating and a downloadable report",
-        "description": "Each answer's duration, the recorded file with a matching extension, the STAR self-rating, and a report the visitor downloads."
+        "label": "Replay, playable take and self-review report",
+        "description": "Studio root is [data-tool][data-tool='mock-interview-studio'] carrying data-state: idle, prep, answering, take-ready, review, report, error. [data-question-card] holds the prompt and the two-arc count"
       },
       "acceptance": [
         {
-          "id": "grant-record-replay",
+          "id": "paste-question-skip-prep",
           "given": {
-            "question-set": "general",
-            "prep-seconds": "30",
-            "answer-seconds": "90",
-            "camera-enabled": "camera"
+            "role": "general",
+            "round": "quick1",
+            "question-source": "paste",
+            "custom-question": "Tell me about a time you had to learn a new tool quickly.",
+            "prep-seconds": "10",
+            "answer-seconds": "30"
           },
-          "expect": [
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "prep"
+              "do": "click",
+              "target": "[data-action='start-text']"
             },
             {
-              "kind": "non-empty"
+              "do": "assert-text",
+              "target": "[data-question-card]",
+              "contains": "Tell me about a time you had to learn a new tool quickly."
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "prep"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "answering"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "review"
             }
+          ],
+          "steps": [
+            "s1",
+            "s2",
+            "s3"
           ]
         },
         {
-          "id": "deny-falls-back",
+          "id": "full-three-lists-three-answers",
           "given": {
-            "question-set": "general",
-            "prep-seconds": "30",
-            "answer-seconds": "90",
-            "camera-enabled": "text"
+            "role": "support",
+            "round": "full3",
+            "question-source": "builtin",
+            "competency": "any",
+            "prep-seconds": "10",
+            "answer-seconds": "15"
           },
-          "expect": [
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "text practice"
+              "do": "click",
+              "target": "[data-action='start-text']"
             },
             {
-              "kind": "non-empty"
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='next-question']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='next-question']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-answer-row]",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "review"
             }
+          ],
+          "steps": [
+            "s1",
+            "s3",
+            "s4"
           ]
         },
         {
-          "id": "stop-early",
+          "id": "star-checklist-and-report",
           "given": {
-            "question-set": "general",
-            "prep-seconds": "30",
-            "answer-seconds": "90",
-            "camera-enabled": "camera"
+            "role": "sales",
+            "round": "quick1",
+            "question-source": "paste",
+            "custom-question": "Tell me about a customer who pushed back on your recommendation.",
+            "prep-seconds": "10",
+            "answer-seconds": "20"
           },
-          "expect": [
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "take"
+              "do": "click",
+              "target": "[data-action='start-text']"
             },
             {
-              "kind": "non-empty"
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "click",
+              "target": "[data-star='situation'] [data-rating='yes']"
+            },
+            {
+              "do": "click",
+              "target": "[data-star='task'] [data-rating='yes']"
+            },
+            {
+              "do": "click",
+              "target": "[data-star='action'] [data-rating='yes']"
+            },
+            {
+              "do": "click",
+              "target": "[data-star='result'] [data-rating='partly']"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Partly"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='download-report']"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-live-status]",
+              "contains": "report"
             }
+          ],
+          "steps": [
+            "s5",
+            "s6"
           ]
         },
         {
-          "id": "clear-session",
+          "id": "answer-seconds-out-of-range",
           "given": {
-            "question-set": "custom",
-            "custom-question": "Tell me about a time you disagreed with a teammate.",
-            "prep-seconds": "30",
-            "answer-seconds": "90",
-            "camera-enabled": "text"
+            "role": "general",
+            "round": "quick1",
+            "question-source": "builtin",
+            "prep-seconds": "10",
+            "answer-seconds": "5"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "start"
+              "value": "between 15 and 300 seconds"
             }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-action='start-text']"
+            }
+          ],
+          "expectedState": "error",
+          "steps": [
+            "s1"
           ]
         },
         {
-          "id": "export-report",
+          "id": "clear-session-warns-then-empties",
           "given": {
-            "question-set": "general",
-            "prep-seconds": "30",
-            "answer-seconds": "90",
-            "camera-enabled": "text"
+            "role": "engineering",
+            "round": "quick1",
+            "question-source": "builtin",
+            "competency": "any",
+            "prep-seconds": "10",
+            "answer-seconds": "15"
           },
-          "expect": [
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "report"
+              "do": "click",
+              "target": "[data-action='start-text']"
             },
             {
-              "kind": "non-empty"
+              "do": "click",
+              "target": "[data-action='skip-prep']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='stop-early']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='clear-session']"
+            },
+            {
+              "do": "click",
+              "target": "[data-action='confirm-clear']"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-answer-row]",
+              "min": 0,
+              "max": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "idle"
             }
+          ],
+          "steps": [
+            "s6"
           ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Runs entirely in this browser. getUserMedia and MediaRecorder keep every take on the device; nothing is uploaded."
+      "privacyNote": "getUserMedia and MediaRecorder run inside the tab. Takes stay in local memory on the visitor's device and are never uploaded, transcoded or processed by any third party; no network request carries aud"
     }
   ],
   "runtimeRequirements": {
@@ -909,20 +1709,62 @@
       "Runs a timed mock interview in the browser: a question card with prep and answer countdowns records, replays and lets you retake the take, download it as a playable file, then rate it with a STAR checklist and export the report."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "8a89aeaad65ad49ab9dc2bf53c5ae006a3eaf1aaca9d3aa8b76407d4c0db18bc",
+  "demandSelectionHash": "0bdd4082e355fb970fc7c336e335f543700f19d5cade6b569422605a716469ef",
   "assetPlan": [
     {
-      "path": "/images/entities/general.svg",
-      "subject": "General",
+      "path": "/images/practice-desk.jpg",
+      "subject": "A job seeker alone at a home table practising a spoken answer toward an open laptop",
       "purpose": "",
-      "alt": "General",
+      "alt": "A person seated at a home table speaking toward an open laptop, a notebook and pen beside the keyboard.",
+      "source": "https://images.pexels.com/photos/7446783/pexels-photo-7446783.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-mature-woman-sitting-on-sofa-using-a-laptop-7446783/",
+      "license": "pexels-license",
+      "attribution": "Gustavo Fring via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "A table, a laptop and a notebook: the whole rehearsal set-up."
+    },
+    {
+      "path": "/images/prep-notes.jpg",
+      "subject": "A notebook page with a few handwritten keywords and a pen beside the edge of a laptop",
+      "purpose": "",
+      "alt": "A notebook page with a few handwritten keywords and a pen next to the edge of a laptop on a desk.",
+      "source": "https://images.pexels.com/photos/7818107/pexels-photo-7818107.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/an-open-notebook-with-notes-7818107/",
+      "license": "pexels-license",
+      "attribution": "Leeloo The First via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/one-way-video-interview/",
+      "sectionId": "what-it-is",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "A notebook page with a few keywords and a pen next to the laptop."
+    },
+    {
+      "path": "/images/entities/oneway-prep-window.svg",
+      "subject": "Preparation window",
+      "purpose": "",
+      "alt": "Preparation window",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -931,16 +1773,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "General",
+      "recordKey": "oneway-prep-window",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/engineering.svg",
-      "subject": "Engineering",
+      "path": "/images/entities/oneway-answer-limit.svg",
+      "subject": "Answer limit",
       "purpose": "",
-      "alt": "Engineering",
+      "alt": "Answer limit",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -949,16 +1791,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Engineering",
+      "recordKey": "oneway-answer-limit",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/sales.svg",
-      "subject": "Sales",
+      "path": "/images/entities/oneway-retake-policy.svg",
+      "subject": "Retake policy",
       "purpose": "",
-      "alt": "Sales",
+      "alt": "Retake policy",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -967,16 +1809,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Sales",
+      "recordKey": "oneway-retake-policy",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/customer-support.svg",
-      "subject": "Customer support",
+      "path": "/images/entities/plan-price.svg",
+      "subject": "Price",
       "purpose": "",
-      "alt": "Customer support",
+      "alt": "Price",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -985,16 +1827,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Customer support",
+      "recordKey": "plan-price",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/format-quick.svg",
-      "subject": "Quick run",
+      "path": "/images/entities/plan-billing.svg",
+      "subject": "Billing",
       "purpose": "",
-      "alt": "Quick run",
+      "alt": "Billing",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1003,16 +1845,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "format-quick",
+      "recordKey": "plan-billing",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/format-full.svg",
-      "subject": "Full run",
+      "path": "/images/entities/plan-sets.svg",
+      "subject": "Saved question sets",
       "purpose": "",
-      "alt": "Full run",
+      "alt": "Saved question sets",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1021,16 +1863,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "format-full",
+      "recordKey": "plan-sets",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/role-general.svg",
-      "subject": "General",
+      "path": "/images/entities/plan-history.svg",
+      "subject": "Progress history",
       "purpose": "",
-      "alt": "General",
+      "alt": "Progress history",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1039,16 +1881,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "role-general",
+      "recordKey": "plan-history",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/role-engineering.svg",
-      "subject": "Engineering",
+      "path": "/images/entities/plan-cap.svg",
+      "subject": "Practice time cap",
       "purpose": "",
-      "alt": "Engineering",
+      "alt": "Practice time cap",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1057,16 +1899,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "role-engineering",
+      "recordKey": "plan-cap",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/role-sales.svg",
-      "subject": "Sales",
+      "path": "/images/entities/pro-monthly.svg",
+      "subject": "Pro monthly",
       "purpose": "",
-      "alt": "Sales",
+      "alt": "Pro monthly",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1075,67 +1917,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "role-sales",
+      "recordKey": "pro-monthly",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/role-support.svg",
-      "subject": "Customer support",
-      "purpose": "",
-      "alt": "Customer support",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "role-support",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-free.svg",
-      "subject": "Free",
-      "purpose": "",
-      "alt": "Free",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-pro.svg",
-      "subject": "Pro",
-      "purpose": "",
-      "alt": "Pro",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-pro",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-pro-yearly.svg",
+      "path": "/images/entities/pro-yearly.svg",
       "subject": "Pro yearly",
       "purpose": "",
       "alt": "Pro yearly",
@@ -1147,16 +1935,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-pro-yearly",
+      "recordKey": "pro-yearly",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-prep-pass.svg",
-      "subject": "Prep Pass (30 days)",
+      "path": "/images/entities/season-pass.svg",
+      "subject": "Season Pass",
       "purpose": "",
-      "alt": "Prep Pass (30 days)",
+      "alt": "Season Pass",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1165,117 +1953,28 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-prep-pass",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/what-it-is.svg",
-      "subject": "What it is",
-      "purpose": "",
-      "alt": "What it is",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "What it is",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/who-sets-the-questions-and-timers.svg",
-      "subject": "Who sets the questions and timers",
-      "purpose": "",
-      "alt": "Who sets the questions and timers",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Who sets the questions and timers",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/how-long-a-recorded-answer-runs.svg",
-      "subject": "How long a recorded answer runs",
-      "purpose": "",
-      "alt": "How long a recorded answer runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "How long a recorded answer runs",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/where-your-recording-goes.svg",
-      "subject": "Where your recording goes",
-      "purpose": "",
-      "alt": "Where your recording goes",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Where your recording goes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/whether-you-are-affiliated.svg",
-      "subject": "Whether you are affiliated",
-      "purpose": "",
-      "alt": "Whether you are affiliated",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Whether you are affiliated",
+      "recordKey": "season-pass",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#F6F2E9;--surface:#FFFFFF;--text:#17211F;--accent:#0F766E;--stage:#14231F;--line:#D9D2C2;--on-accent:#FFFFFF;--stone:#EDE7DA;--error:#B4231A;--radius-lg:16px;--radius:10px;--radius-sm:4px;--font-display:'Source Serif 4',Georgia,serif;--font-body:'Public Sans',system-ui,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nbody{margin:0}\nh1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);height:52px;padding:0 26px;font-size:17px;font-weight:600;cursor:pointer}\n.ss-primary:hover{background:#0B5B55}\n.ss-primary:active{background:#084741;transform:translateY(1px)}\n.ss-primary[aria-disabled=true]{background:#A9D3CE;color:#123F3B;cursor:not-allowed}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--stage);border-radius:var(--radius);height:44px;padding:0 20px;font-size:16px;cursor:pointer}\n.ss-secondary:hover{background:var(--stone);border-color:var(--accent)}\n.ss-tool{background:var(--surface);border-radius:var(--radius-lg);border:2px solid var(--line)}\n.ss-tool input,.ss-tool select,.ss-tool textarea{font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--stage);border-radius:var(--radius);height:48px;padding:0 14px}\n.ss-tool textarea{height:auto;padding:12px 14px;line-height:1.5}\n.ss-tool input:hover,.ss-tool select:hover,.ss-tool textarea:hover{border-color:var(--accent)}\n.timer-ring{position:relative;width:96px;height:96px}\n.timer-ring svg{transform:rotate(-90deg)}\n.timer-ring .track{fill:none;stroke:var(--stone);stroke-width:10}\n.timer-ring .prog{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round}\n.timer-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.stage{background:var(--stage);color:#FFFFFF}\n.figure-band{display:block;width:100%;height:auto}\nfigcaption{font-size:14px;color:#3F4B45;margin-top:10px}",
+  "recipeCss": ":root{--background:#F6F2E9;--surface:#FFFDF8;--surface-alt:#EFE9DB;--text:#14231F;--text-quiet:#4A5A54;--line:rgba(20,35,31,.16);--accent:#0F766E;--accent-hover:#0B5F59;--accent-press:#0A524D;--on-accent:#FFFFFF;--jade:#5FB3A8;--stage:#14231F;--on-stage:#F6F2E9;--on-stage-quiet:#D3DCD6;--radius:16px;--radius-sm:9px;--heading:'Newsreader',Georgia,'Times New Roman',serif;--body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.2,0,0,1);--dur:200ms}\nhtml{background:var(--background)}\nbody{background:var(--background);color:var(--text);font-family:var(--body);line-height:1.6;text-rendering:optimizeLegibility}\nh1,h2,h3{font-family:var(--heading);font-weight:600;letter-spacing:-.01em;line-height:1.14;text-wrap:balance}\np{text-wrap:pretty}\n.ss-header{background:var(--stage);color:var(--on-stage)}\n.ss-header a{color:var(--on-stage)}\n.ss-hero{background:var(--stage);color:var(--on-stage)}\n.ss-hero .ss-hero-intro p{color:var(--on-stage-quiet)}\n.ss-tool{background:var(--surface);color:var(--text);border:0;border-radius:var(--radius);box-shadow:none}\n.ss-tool-more summary{color:var(--accent);font-weight:600;cursor:pointer}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-sm);font-family:var(--body);font-weight:600;cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform 120ms var(--ease)}\n.ss-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}\n.ss-primary:active{background:var(--accent-press);border-color:var(--accent-press);transform:translateY(1px)}\n.ss-primary:focus-visible{outline:3px solid var(--jade);outline-offset:2px}\n.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}\n.ss-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-sm);font-family:var(--body);font-weight:600;cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}\n.ss-secondary:hover{background:var(--accent);color:var(--on-accent)}\n.ss-secondary:active{background:var(--accent-press);border-color:var(--accent-press);color:var(--on-accent)}\n.ss-secondary:focus-visible{outline:3px solid var(--jade);outline-offset:2px}\n.ss-field-control{background:var(--surface);color:var(--text);border:2px solid rgba(20,35,31,.5);border-radius:var(--radius-sm);font-family:var(--body)}\n.ss-field-control:hover{border-color:var(--text)}\n.ss-field-control:focus-visible{outline:3px solid var(--jade);outline-offset:2px;border-color:var(--accent)}\n.ss-field-label{color:var(--text);font-weight:600}\ntable{border-collapse:collapse;font-variant-numeric:tabular-nums}\nth{font-family:var(--heading);font-weight:600;text-align:left}\ntbody tr:nth-child(even){background:var(--surface-alt)}\n.ss-section{background:var(--background);color:var(--text)}\n@keyframes ssRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
+      "contact-message",
       "mock-interview-studio"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
     "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/images/practice-desk.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1334,16 +2033,10 @@
       ]
     }
   ],
-  "footerNote": "Video Interview Practice is an independent site. It is not affiliated with, endorsed by, or sponsored by any employer or interview platform, including HireVue. Practice runs in your browser; recordings never leave your device. Self-ratings are your own, not professional advice.",
+  "footerNote": "An independent site run by its owner, built for job seekers rather than employers, and not affiliated with or endorsed by any employer or screening platform. Practice stays free and anonymous and recordings never leave your device; paid plans save question sets and history only, never audio or video",
   "contactEmail": "hello@videointerviewpractice.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "freeFirstLaunch": null,
   "analyticsTags": {
     "ga4": "G-1LTH7MHRRZ",
     "clarity": "zxkk67ycg6",

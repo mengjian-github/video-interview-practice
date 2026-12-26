@@ -1,60 +1,51 @@
 {
-  "title": "Contact Video Interview Practice",
-  "description": "Write to Video Interview Practice about a wrong result, a missing feature, a billing question or a privacy request. Every message from the form is read.",
+  "title": "Contact — Video Interview Practice",
+  "description": "Reach the owner of Video Interview Practice through the message form. Wrong result, missing feature, billing or privacy — write and get an answer.",
   "h1": "Contact",
-  "heroText": "The best way to reach this site is the message form on this page. Messages are read by the site's owner, and most get a reply within a few days.",
+  "heroText": "Use the form below — every message reaches the site's owner directly. Say what you were doing and what you expected, and you will get a real answer.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Every kind of message is welcome through the form. Include the details listed with each so your message can be acted on.",
+      "title": "What to include",
+      "body": "The faster a message can be acted on, the faster it is answered.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us which question or timer misbehaved, what you entered, and what you expected instead. A screenshot of the question card helps."
+          "body": "The question text, the timer settings you used, and the result you expected instead. Recordings never reach the site, so your description is the only view of the take."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you tried to do and where you got stuck. Requests for new role question sets are especially useful."
+          "body": "What you tried to do and where you got stuck. Requests shape what gets built next."
         },
         {
           "title": "A billing question",
-          "body": "Include the email address on the account and roughly when the charge happened. Check the [pricing page](/pricing/) first — many answers are already there."
+          "body": "The plan, the date of the charge, and the email on the payment. Cancellation and refund terms are also on [Refunds and Cancellation](/refund/)."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Ask for a data or deletion request and include the email on the account. See what the site stores on the [privacy page](/privacy/)."
+          "title": "A privacy or deletion request",
+          "body": "What you want removed. Account data — question sets and progress history — can be deleted on request; recordings were never stored."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
+      "id": "limits",
       "title": "What this site cannot help with",
-      "body": "This is an independent practice site, and some things sit outside it.",
-      "items": [
-        {
-          "title": "Your real applications",
-          "body": "We cannot intervene in an application, contact an employer or hiring platform for you, or review an interview you already did."
-        },
-        {
-          "title": "Coaching",
-          "body": "We build and run the practice studio; we do not coach individuals. For practice, the [mock interview studio](/mock-video-interview/) and the [home page](/) are the place to start."
-        },
-        {
-          "title": "Site rules",
-          "body": "How the site may be used is set out in the [terms of use](/terms/)."
-        }
-      ]
+      "body": "Once, plainly: it cannot contact an employer or hiring platform on your behalf, recover a recording you deleted on your own device, or coach you personally — the studio is the coach."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Video Interview Practice",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Video Interview Practice"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Video Interview Practice"
-    }
+    },
+    "url": "https://videointerviewpractice.com/contact/"
   }
 }

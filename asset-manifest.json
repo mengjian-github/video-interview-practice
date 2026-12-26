@@ -1,24 +1,19 @@
 {
   "available": [
-    "/images/entities/general.svg",
-    "/images/entities/engineering.svg",
-    "/images/entities/sales.svg",
-    "/images/entities/customer-support.svg",
-    "/images/entities/format-quick.svg",
-    "/images/entities/format-full.svg",
-    "/images/entities/role-general.svg",
-    "/images/entities/role-engineering.svg",
-    "/images/entities/role-sales.svg",
-    "/images/entities/role-support.svg",
-    "/images/entities/plan-free.svg",
-    "/images/entities/plan-pro.svg",
-    "/images/entities/plan-pro-yearly.svg",
-    "/images/entities/plan-prep-pass.svg",
-    "/images/entities/what-it-is.svg",
-    "/images/entities/who-sets-the-questions-and-timers.svg",
-    "/images/entities/how-long-a-recorded-answer-runs.svg",
-    "/images/entities/where-your-recording-goes.svg",
-    "/images/entities/whether-you-are-affiliated.svg"
+    "/images/practice-desk.jpg",
+    "/images/prep-notes.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/oneway-prep-window.svg",
+    "/images/entities/oneway-answer-limit.svg",
+    "/images/entities/oneway-retake-policy.svg",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-billing.svg",
+    "/images/entities/plan-sets.svg",
+    "/images/entities/plan-history.svg",
+    "/images/entities/plan-cap.svg",
+    "/images/entities/pro-monthly.svg",
+    "/images/entities/pro-yearly.svg",
+    "/images/entities/season-pass.svg"
   ],
   "missing": []
 }

@@ -1,54 +1,156 @@
 {
-  "title": "Refunds — Video Interview Practice",
-  "description": "Billing and refunds for Video Interview Practice plans: what you pay, how to cancel, and how to request a refund.",
-  "h1": "Refunds and billing",
-  "heroText": "Prices are low and cancellation is immediate. If a plan isn't right for you, tell us and we'll make it right.",
+  "title": "Refunds and Cancellation — Video Interview Practice",
+  "description": "How cancelling, renewals and refund requests work for Video Interview Practice plans, including monthly Pro, annual Pro and the one-time Season Pass.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Paid plans on Video Interview Practice can be cancelled so they do not renew, and you can ask us to review a charge you believe is wrong. Free practice stays free: no card, no subscription and nothing to refund. Use the contact form when you want a cancellation or refund looked at by a person.",
   "ctas": [
     {
-      "label": "See plans",
-      "href": "/pricing/",
+      "label": "Request a refund review",
+      "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Check plan prices",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-pay",
-      "title": "What you pay",
-      "body": "Two subscription plans and one short pass: Pro at $6 per month or $60 per year, and the Prep Pass at $12 once for 30 days of access. Each paid plan includes up to 20 saved question sets, and subscriptions keep 12 months of progress history while the Prep Pass keeps 1 month. Subscriptions renew at the price shown at checkout; the Prep Pass is a one-time charge that does not renew."
+      "id": "plans-and-billing",
+      "title": "What can be refunded or cancelled",
+      "body": "Only paid purchases appear on your bank or card statement. Each paid option renews—or does not renew—on the terms below.",
+      "table": {
+        "caption": "Paid plans and their renewal basis",
+        "columns": [
+          "Plan",
+          "Price and period",
+          "Renews?"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro monthly",
+              "$6.99 a month",
+              "Yes, until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "pro-monthly",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$69 a year",
+              "Yes, until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Season Pass",
+              "$12 once, lasts 30 days",
+              "No; it ends after 30 days"
+            ],
+            "status": "working",
+            "recordKey": "season-pass",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
     },
     {
-      "id": "cancel",
-      "title": "How to cancel",
-      "body": "Cancel from your account settings at any time. You keep access until the end of the period you already paid for, and no further charge is made. Canceling does not delete saved question sets you have not yet exceeded."
+      "id": "cancelling-a-plan",
+      "title": "How cancellation works",
+      "body": "Cancelling stops the next renewal; it does not cut off the paid time you have already bought. Your plan access continues until the current paid period ends.",
+      "items": [
+        {
+          "title": "Monthly and yearly Pro",
+          "body": "Send a cancellation request through the contact form using the email you bought with. Include the word cancel and your plan name so the request can be matched without delay."
+        },
+        {
+          "title": "Season Pass",
+          "body": "There is no renewal to switch off. Saved question sets and 12 months of progress history remain part of the pass until its 30 days run out."
+        },
+        {
+          "title": "Your local takes",
+          "body": "Cancelling does not upload or delete interview recordings. Takes stay in your browser on your device, under your own session controls."
+        }
+      ]
     },
     {
-      "id": "request-a-refund",
-      "title": "How to request a refund",
-      "body": "Write to us through the [contact page](/contact/) with the email you paid with, what you bought, and what went wrong. Plans and what each one includes are listed on [pricing](/pricing/). We process refunds through Stripe back to your original payment method. If a charge was mistaken or a feature you paid for did not work, say so and we will refund it. The free tool needs no plan at all: anonymous practice sessions without signing in, with no camera required. If that already covered your need, we'd rather refund than keep the $6 or $12."
+      "id": "refund-review",
+      "title": "When to ask for a refund review",
+      "body": "We review refund requests against the payment record and the access delivered. Approval is not automatic for unused time or a simple change of mind.",
+      "items": [
+        {
+          "title": "Duplicate or mistaken charge",
+          "body": "Tell us if you were billed twice or charged for the wrong plan. We check the payment entries and refund any confirmed duplicate or billing error."
+        },
+        {
+          "title": "Paid features not working",
+          "body": "If saved question sets or progress history fail to work, tell us what happened first. If we cannot put access right, we review the charge for a refund."
+        },
+        {
+          "title": "Refund method and timing",
+          "body": "An approved refund goes back to the original payment method. The time it takes to show on your statement depends on your bank or card provider."
+        }
+      ]
+    },
+    {
+      "id": "before-you-write",
+      "title": "What to include in your message",
+      "body": "One complete message saves a back-and-forth. Send it through the form on our contact page rather than including card numbers or camera files.",
+      "steps": [
+        {
+          "title": "Identify the payment",
+          "body": "Give the purchase email, plan name, approximate charge date and the amount shown on your statement. Never send full card numbers."
+        },
+        {
+          "title": "Say what you want",
+          "body": "State whether you want to cancel future renewals, request a refund or both, plus a short note on the charge or feature problem."
+        },
+        {
+          "title": "Add relevant detail",
+          "body": "For a feature problem, describe the browser you used and what you expected to happen. Do not attach private interview recordings."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Do subscriptions auto-renew?",
-      "answer": "Yes. Pro renews monthly at $6 or yearly at $60 until you cancel. The Prep Pass is different: one $12 payment, 30 days of access, then it simply ends with nothing to cancel."
+      "question": "Does cancelling a subscription cost a cancellation fee?",
+      "answer": "No. Stopping a Pro renewal does not add a fee, and you keep paid access until the end of the current billing period. Future charges stop once cancellation is applied to that subscription."
     },
     {
-      "question": "What happens to my saved questions after a refund?",
-      "answer": "Access to saved question sets and progress history ends when the refund is processed, because the plan is no longer active. Free anonymous practice is unaffected and always available."
+      "question": "Can I get a refund on the Season Pass?",
+      "answer": "You can ask us to review a Season Pass charge on the same grounds as any other payment, such as a duplicate charge or paid features we cannot make work. Because the pass lasts 30 days and never renews, there is nothing to cancel after purchase."
     },
     {
-      "question": "I was charged twice. What do I do?",
-      "answer": "Contact us through the [contact page](/contact/) with both charge dates and the email you paid with. Duplicated charges are refunded in full, through Stripe, once confirmed."
+      "question": "Does Video Interview Practice charge for practice time?",
+      "answer": "No. Anonymous practice is free without sign-in, including editable prep time and answer timers, replay, retakes and downloads. Paid plans cover extras such as saved question sets and progress history, so cancelling never creates a charge for using the studio."
+    },
+    {
+      "question": "Do statutory consumer rights still apply?",
+      "answer": "Yes. Nothing on this page limits mandatory refund or withdrawal rights that apply where you live. Our [Terms of Service](/terms/) set out the purchase terms, and mentioning your country of residence helps us check a statutory claim."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refunds — Video Interview Practice",
-    "publisher": {
-      "@type": "Organization",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation — Video Interview Practice",
+    "url": "https://videointerviewpractice.com/refund/",
+    "isPartOf": {
+      "@type": "WebSite",
       "name": "Video Interview Practice",
       "url": "https://videointerviewpractice.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video Interview Practice"
     }
   }
 }

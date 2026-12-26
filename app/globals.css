@@ -21,7 +21,7 @@
   --color-danger: #9b2c2c;
   --color-warn: #8a5a06;
 
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-body: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -1265,4 +1265,49 @@ a:hover {
   .capability-actions .btn.primary.tool-start { width: 100%; }
   .tool-review-actions { width: 100%; }
   .tool-review-actions .btn { flex: 1 1 auto; }
+}
+
+/* Camera and answer states */
+[data-capability="mock-interview-studio"] {
+  container-type: inline-size;
+  min-width: 0;
+}
+#vipask, [data-capability="mock-interview-studio"] .tool-result { min-width: 0; gap: 16px; }
+[data-capability="mock-interview-studio"] :is(.tool-question, .tool-text-answer, .tool-timings dd) { overflow-wrap: anywhere; }
+[data-capability="mock-interview-studio"] .tool-hint { margin: 0; line-height: 1.5; }
+[data-capability="mock-interview-studio"] .tool-fallback { padding-inline-start: 12px; border-inline-start: 3px solid var(--color-accent); }
+#vipask .tool-preview { min-width: 0; }
+#vipask .tool-preview video, #vipvid { display: block; width: 100%; height: auto; max-width: 100%; margin: auto; border-radius: var(--radius-s); background: #111; }
+#vipask .tool-textarea { display: block; min-height: 200px; box-sizing: border-box; }
+[data-capability="mock-interview-studio"] .tool-compact-mode { display: none; }
+[data-capability="mock-interview-studio"] :is(input, select, .btn) { box-sizing: border-box; }
+@container (max-width: 650px) {
+  [data-practice-phase="answer"] .tool-inputs, [data-practice-phase="prep"] .tool-inputs { display: none; }
+  [data-capability="mock-interview-studio"] .tool-compact-mode { display: block; margin: 0; font-weight: 600; font-size: 14px; }
+  #vipask .tool-hint { font-size: 14px; }
+  #vipask .tool-phase { align-self: center; }
+  #vipask { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  #vipask > :is(.tool-bar, .tool-preview, .tool-hint) { grid-column: 1 / -1; }
+  #vipask .tool-timer { line-height: 1.15; }
+}
+[data-capability="mock-interview-studio"] .tool-replay { min-width: 0; }
+[data-capability="mock-interview-studio"] :is(.tool-replay figcaption, .tool-review-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+[data-capability="mock-interview-studio"] .tool-replay figcaption { margin-top: 12px; }
+[data-capability="mock-interview-studio"] :is(.tool-rate-grid select, .tool-replay .btn) { min-width: 0; max-width: 100%; min-height: 44px; }
+[data-capability="mock-interview-studio"] .tool-rate-grid select { width: 100%; font: inherit; color: inherit; background: var(--color-ground); border: 1px solid var(--color-line); border-radius: var(--radius-s); padding: 6px; }
+@container (min-width: 800px) {
+  [data-capability="mock-interview-studio"] .tool-inputs { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; }
+  [data-capability="mock-interview-studio"] .tool-inputs .tool-field-wide { order: 1; }
+  #vipask:has(.tool-preview) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-rows: auto auto auto auto 1fr; align-items: start; gap: 12px 32px; }
+  #vipask:has(.tool-preview) > :not(.tool-preview) { grid-column: 1; }
+  #vipask .tool-preview { grid-column: 2; grid-row: 1 / 6; width: 100%; }
+  [data-capability="mock-interview-studio"] .tool-result:has(.tool-replay) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: start; gap: 20px 32px; }
+  #vipqtext-result { grid-column: 1 / -1; }
+  [data-capability="mock-interview-studio"] .tool-replay { grid-column: 1; grid-row: 2 / 5; }
+  [data-capability="mock-interview-studio"] .tool-result:has(.tool-replay) > :is(.tool-timings, .tool-rate, .tool-export) { grid-column: 2; }
+  [data-capability="mock-interview-studio"] .tool-result:has(.tool-replay) .tool-rate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 440px) {
+  [data-capability="mock-interview-studio"] :is(.capability-actions .tool-start, .tool-replay .btn, .tool-export .btn, .tool-review-actions .btn) { width: 100%; flex-basis: 100%; white-space: normal; }
+  [data-capability="mock-interview-studio"] .tool-timings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
