@@ -979,9 +979,12 @@ a:hover {
 .vip-skip:focus-visible { transform: none; }
 .ss-updated { margin-top: var(--space-4, 2rem); font-size: 0.875rem; color: var(--muted, #5a6b66); }
 
-/* Widen the label (first) column of data tables so labels never wrap to two lines on narrow screens */
-.ss-scroll table th:first-child,
-.ss-scroll table td:first-child { min-inline-size: 9em; }
+/* On narrow screens a multi-column table needs a readable column width, not a squeeze:
+   give it a floor and let .ss-scroll scroll it, so labels like "Report line" stay on one line
+   and no cell is crushed to a few characters. */
+@media (max-width: 47.99rem) {
+  .ss-scroll table { min-inline-size: 44rem; }
+}
 .vip-header {
   background: var(--color-stage); color: var(--color-ground);
   border-bottom: 1px solid rgba(246, 242, 233, 0.14);
