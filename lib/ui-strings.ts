@@ -33,7 +33,10 @@ const primary = {
 
   // ---- Phases ----
   "phase.prep": "Prep",
+  "phase.prepHint": "Read the question — your answer starts when the prep timer ends, or skip prep now.",
   "phase.answer": "Your answer",
+  "phase.answerHint.camera": "Answer out loud — this take is being recorded.",
+  "phase.answerHint.text": "Type your answer here — it stays on this device.",
   "phase.stopped": "You stopped the take early",
   "phase.review": "Review your take",
   "phase.done": "Take recorded",
@@ -46,6 +49,7 @@ const primary = {
   "state.empty": "No take yet",
 
   // ---- Controls ----
+  "control.skipPrep": "Skip prep",
   "control.stop": "Stop",
   "control.stopAria": "Stop and keep the take",
   "control.stopTake": "Stop the take",
@@ -81,6 +85,8 @@ const primary = {
   "report.textAnswer": "Your written answer",
   "report.noText": "No answer text was saved for this take.",
   "report.duration": "Take length",
+  "report.prepTime": "Prep time",
+  "report.answerTime": "Answer length",
   "report.question": "Question",
   "report.set": "Question set",
   "report.note": "Private practice note — not a prediction of any employer's decision",

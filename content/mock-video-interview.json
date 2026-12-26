@@ -30,7 +30,7 @@
       },
       {
         "label": "Question",
-        "value": "Describe a technical decision you disagreed with and what you did."
+        "value": "Describe a time you reviewed code you disagreed with."
       },
       {
         "label": "Prep timer",
@@ -42,16 +42,15 @@
       },
       {
         "label": "STAR self-rating",
-        "value": "Situation 4, Task 4, Action 5, Result 3"
+        "value": "Situation Mostly, Task Mostly, Action Clearly, Result Partly"
       }
     ],
     "output": [
-      "Question: Describe a technical decision you disagreed with and what you did.",
+      "Question: Describe a time you reviewed code you disagreed with.",
       "Prep: 30 seconds, read once, no notes.",
       "Answer: 1 take, 88 seconds of the 90 allowed, recorded in this browser.",
-      "STAR self-rating: Situation 4, Task 4, Action 5, Result 3.",
-      "Report: the question, the answer length, the four ratings, and the next step you wrote yourself.",
-      "Next step I wrote: cut the opening scene-setting to ten seconds so the action starts before 00:30."
+      "STAR self-rating: Situation Mostly, Task Mostly, Action Clearly, Result Partly.",
+      "Report: the question, the question set, the prep time, the answer length and the four STAR ratings."
     ],
     "limitations": [
       "The report records durations and your own ratings. Nothing scores, grades or ranks the take, and no audio or video leaves the device.",
@@ -436,7 +435,7 @@
     {
       "id": "review-and-star-checklist",
       "title": "Review your take",
-      "body": "After each answer the studio shows its duration and plays the recording back. At the end you get a practice report: the questions you faced, how long each answer ran, your ratings and suggested next steps. New to the studio? The [About](/about/) page explains who it serves, how a run works and why your recordings never leave your device.",
+      "body": "After each answer the studio shows its duration and plays the recording back. At the end you get a practice report: the questions you faced, how long each answer ran, your ratings and the private practice note. New to the studio? The [About](/about/) page explains who it serves, how a run works and why your recordings never leave your device.",
       "items": [
         {
           "title": "STAR checklist, self-rated",

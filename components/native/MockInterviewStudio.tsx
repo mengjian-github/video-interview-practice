@@ -383,7 +383,14 @@ export default function MockInterviewStudio({
             <button
               type="button"
               className="btn primary tool-start"
-              onClick={() => (phase === "prep" ? beginAnswerNow() : stopTake())}
+              // stopTake re-renders this button as a submit control before the
+              // browser applies the click's default action, which would submit
+              // the form and restart the session; cancel that default action.
+              onClick={(event) => {
+                event.preventDefault();
+                if (phase === "prep") beginAnswerNow();
+                else stopTake();
+              }}
             >
               {phase === "prep" ? t["control.skipPrep"] : t["control.stopTake"]}
             </button>
@@ -437,7 +444,7 @@ export default function MockInterviewStudio({
                 ? t["phase.liveStatus.text"]
                 : t["phase.liveStatus"]}
             </p>
-            {(phase === "prep" || mode === "camera") && (
+            {(mode === "camera" || phase === "prep" || (phase === "answer" && mode === "text")) && (
               <div className="tool-preview">
                 <video
                   ref={videoRef}

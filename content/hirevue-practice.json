@@ -148,7 +148,7 @@
         },
         {
           "title": "4 — Rate it yourself",
-          "body": "At the end, check your answer against the STAR method and write the next steps you want before the next question. The report exports with those answers — no score is invented for you."
+          "body": "At the end, check your answer against the STAR method and rate each part before the next question. The report exports the question, the timings and your four ratings — no score is invented for you."
         }
       ]
     },
@@ -159,7 +159,7 @@
       "items": [
         {
           "title": "No AI feedback or scoring",
-          "body": "There is no score, no grade and no model reading your take. You rate yourself against the STAR checklist and write your own next steps."
+          "body": "There is no score, no grade and no model reading your take. You rate yourself against the STAR checklist."
         },
         {
           "title": "No employer link or invitation",
