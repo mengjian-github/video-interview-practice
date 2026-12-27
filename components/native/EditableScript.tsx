@@ -61,7 +61,7 @@ export default function EditableScript({ id, label, initial, hint }: Props) {
       <div className="editable-actions">
         <button type="button" className="editable-btn editable-primary" onClick={check}>Check word count and time</button>
         <button type="button" className="editable-btn" onClick={copy}>{copied ? "Copied" : "Copy script"}</button>
-        <button type="button" className="editable-btn" onClick={() => { setText(initial); setResult(null); }}>Reset to example</button>
+        <button type="button" className="editable-btn" onClick={() => { setText(initial); setResult(measure(initial)); }}>Reset to example</button>
       </div>
       <p className="editable-result" role="status" aria-live="polite">{result}</p>
       <style jsx>{`
