@@ -458,6 +458,18 @@ export default function MockInterviewStudio({
         )}
       </form>
 
+      {/* On arrival the tool already answers with the session it would run:
+          the visible question, set, timings and mode, before any click. */}
+      {phase === "idle" && ready && (
+        <div className="tool-live" data-tool-output>
+          <p className="tool-question">{question}</p>
+          <p className="tool-hint">
+            {activeSet.label} · {t["input.prepSeconds"]} {prepSeconds}s · {t["input.answerSeconds"]} {answerSeconds}s ·{" "}
+            {mode === "camera" ? t["option.mode.camera"] : t["option.mode.text"]}
+          </p>
+        </div>
+      )}
+
       {/* Working state: question card, timer, preview */}
       {(phase === "prep" || phase === "answer") && (
         <div className="tool-live" data-tool-output>

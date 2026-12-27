@@ -120,8 +120,12 @@ function wantsBrowser(request) {
 }
 
 function siteOrigin(request, env) {
-  const fromEnv = env.NEXT_PUBLIC_SITE_URL;
-  if (fromEnv) try { return new URL(fromEnv).origin; } catch { /* fall through */ }
+  // In production the canonical origin is the site's own domain; the preview
+  // (any host) returns to the address the buyer actually clicked, never to a
+  // placeholder host recorded in a var.
+  if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+    try { return new URL(env.NEXT_PUBLIC_SITE_URL).origin; } catch { /* fall through */ }
+  }
   return new URL(request.url).origin;
 }
 
@@ -231,7 +235,7 @@ async function payCheckout(request, env) {
   const { ok, data } = await stripeRequest(stripeKey(env), "checkout/sessions", params);
   if (!ok || !data?.url) {
     if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");
-    return errorJson("checkout_failed", 502, "Checkout could not be created.");
+    return errorJson("checkout_failed", 502, `Checkout could not be created. ${data?.error?.message ?? "unknown Stripe error"}`);
   }
   // The page's price is the only amount checkout may charge.
   if ((data.amount_total ?? -1) !== catalog.price_usd * 100) {
