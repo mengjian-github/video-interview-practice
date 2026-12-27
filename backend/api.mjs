@@ -230,8 +230,10 @@ async function payCheckout(request, env) {
     google_sub: session?.google_sub ?? "",
     price_id: price,
   };
-  if (catalog.mode === "payment") params.payment_intent_data = { metadata: objectMetadata };
-  else params.subscription_data = { metadata: objectMetadata };
+  // Stripe takes nested fields as bracket keys; a nested object would be
+  // stringified to "[object Object]" and rejected as "Invalid object".
+  const prefix = catalog.mode === "payment" ? "payment_intent_data" : "subscription_data";
+  for (const [k, v] of Object.entries(objectMetadata)) params[`${prefix}[metadata][${k}]`] = v;
   const { ok, data } = await stripeRequest(stripeKey(env), "checkout/sessions", params);
   if (!ok || !data?.url) {
     if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");

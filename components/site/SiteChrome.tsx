@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "../AccountArea";
@@ -19,6 +19,41 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname();
   const at = currentPath ?? pathname ?? "";
   const [open, setOpen] = useState(false);
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = head.current;
+    const trigger = bar?.querySelector<HTMLButtonElement>(".vip-menu-button");
+    if (!bar || !trigger) return;
+    const narrow = window.matchMedia("(max-width: 1000px)");
+    const reset = () => {
+      setOpen(false);
+      bar.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((d) => { d.open = false; });
+    };
+    const outside = (event: Event) => {
+      const node = event.target;
+      if (!(node instanceof Node)) return;
+      if (!trigger.contains(node) && !bar.querySelector("#vip-mobile-nav")?.contains(node)) setOpen(false);
+      bar.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((d) => { if (!d.contains(node)) d.open = false; });
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      const group = bar.querySelector<HTMLDetailsElement>("details[open]");
+      if (group) { group.open = false; group.querySelector("summary")?.focus(); return; }
+      if (trigger.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      trigger.focus({ preventScroll: true });
+    };
+    narrow.addEventListener("change", reset);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      narrow.removeEventListener("change", reset);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -26,7 +61,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const nav = (config.nav ?? []) as Array<{ label: string; href: string }>;
 
   return (
-    <header className="vip-header">
+    <header ref={head} className="vip-header">
       <a className="vip-skip" href="#main">{SKIP_LABEL}</a>
       <div className="vip-header-bar">
         <Link href="/" className="vip-brand" aria-label={config.brandName}>
@@ -58,7 +93,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         {/* Sign in with Google (account area) at the right end; free tools stay
             usable without signing in. */}
         <div className="vip-header-end">
-          <AccountArea />
+          <div className="vip-wide-profile"><AccountArea /></div>
           <button
             type="button"
             className="vip-menu-button"
@@ -74,10 +109,11 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       {open ? (
         <nav id="vip-mobile-nav" className="vip-mobile-nav" aria-label="Menu">
           {[...nav, ...groups.flatMap((group) => group.items)].map((item) => (
-            <Link key={item.href} href={item.href} aria-current={isActive(item.href, pathname) ? "page" : undefined}>
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={isActive(item.href, pathname) ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
