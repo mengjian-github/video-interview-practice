@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "../AccountArea";
 
 const SKIP_LABEL = "Skip to content";
 
@@ -54,9 +55,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
 
-        {/* Free-first launch: sign-in controls are deferred with the launch, so the
-            header ends with the primary action. */}
+        {/* Sign in with Google (account area) at the right end; free tools stay
+            usable without signing in. */}
         <div className="vip-header-end">
+          <AccountArea />
           <button
             type="button"
             className="vip-menu-button"

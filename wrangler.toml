@@ -40,6 +40,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+STRIPE_PRICE_PRO = "price_1Ur4h8GILeKe9UoamhT0rT6s"
+STRIPE_PRICE_PRO_YEARLY = "price_1Ur4h9GILeKe9UoaCx0vuLC7"
+STRIPE_PRICE_PREP_PASS = "price_1Ur2glGILeKe9UoafRtJiPMf"
 SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 NEXT_PUBLIC_SITE_URL = "https://prj-ab25c2bd-330-video-interview.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -61,6 +64,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+STRIPE_PRICE_PRO = "price_1Ur4hpGILeKe9UoaSsY4WOqn"
+STRIPE_PRICE_PRO_YEARLY = "price_1Ur4hqGILeKe9UoagMN2mBNd"
+STRIPE_PRICE_PREP_PASS = "price_1Ur4hrGILeKe9UoaSvvZ0QQq"
 SHIPSITE_PROJECT_ID = "prj_ab25c2bd-330"
 NEXT_PUBLIC_SITE_URL = "https://videointerviewpractice.com"
 SHIPSITE_ENVIRONMENT = "production"

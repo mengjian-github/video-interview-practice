@@ -924,9 +924,9 @@
       "Runs a timed mock interview in the browser: a question card with prep and answer countdowns records, replays and lets you retake the take, download it as a playable file, then rate it with a STAR checklist and export the report."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1356,13 +1356,6 @@
   "footerNote": "Video Interview Practice is an independent site. It is not affiliated with, endorsed by, or sponsored by any employer or interview platform, including HireVue. Practice runs in your browser; recordings never leave your device. Self-ratings are your own, not professional advice.",
   "contactEmail": "hello@videointerviewpractice.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-1LTH7MHRRZ",
     "clarity": "zxkk67ycg6",

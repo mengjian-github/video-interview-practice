@@ -142,7 +142,7 @@ const primary = {
   // ---- Pricing page (sales paused: nothing is for sale) ----
   "pricing.pausedNote": "Pro subscriptions and the Prep Pass are not on sale right now. Every practice tool stays free with no sign-up and no card — pick a set and start.",
   "pricing.closingTitle": "Keep practising",
-  "pricing.closingLine": "Nothing is for sale today. The full mock interview studio stays free with no sign-up.",
+  "pricing.closingLine": "Pro and the Prep Pass are on sale now. Every practice tool stays free with no sign-up — pick a set and start.",
   "pricing.closingAction": "Start a mock interview",
 
   // ---- Contact form ----

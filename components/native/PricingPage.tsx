@@ -1,4 +1,4 @@
-import { Section, Faq, Closing } from "../Layout";
+import { Section, Faq, Closing, Plans, PlanCard } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -6,18 +6,60 @@ import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import type { Route } from "@/lib/content";
 
+function checkoutAction(tier: string, label: string) {
+  return (
+    <a href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>
+      {label}
+    </a>
+  );
+}
+
 export default function PricingPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor("en");
   const faqItems = content.faq?.length
     ? content.faq
     : (content.sections.find((section) => section.id === "faq")?.items ?? []).map((item) => ({ question: item.title, answer: item.body }));
   const copySections = content.sections.filter((section) => section.id !== "faq");
+  const saves = ["Up to 20 saved question sets", "12 months of progress history", "No cap on practice sessions"];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <Section id="pricing-plans" title={content.h1} lead={content.heroText} level={1}>
-          <p className="vip-note">{strings["pricing.pausedNote"]}</p>
+          <Plans periods={{ month: "Monthly", year: "Yearly", label: "Monthly or yearly billing" }}>
+            <PlanCard
+              name="Free"
+              price="$0"
+              features={["No sign-up, no card", "No cap on practice sessions", "Recordings stay on your device"]}
+              action={<a href="/mock-video-interview/">Start free</a>}
+            />
+            <PlanCard
+              name="Pro"
+              price="$6"
+              period="/month"
+              billing="month"
+              featured
+              features={saves}
+              action={checkoutAction("pro", "Start Pro")}
+            />
+            <PlanCard
+              name="Pro yearly"
+              price="$60"
+              period="/year"
+              terms="$5 a month equivalent — save about 17% against paying monthly."
+              billing="year"
+              features={saves}
+              action={checkoutAction("pro-yearly", "Start Pro yearly")}
+            />
+            <PlanCard
+              name="Prep Pass (30 days)"
+              price="$12"
+              period="once"
+              terms="30 access days for one interview deadline."
+              features={["Up to 20 saved question sets", "1 month of progress history", "No cap on practice sessions"]}
+              action={checkoutAction("prep-pass", "Buy the Prep Pass")}
+            />
+          </Plans>
         </Section>
         {copySections.map((section) => (
           <CopySection key={section.id} section={section as PageSection} />

@@ -42,14 +42,18 @@ async function stripeApiCall(env, path, init = {}) {
   return JSON.parse(text);
 }
 
-/** The Stripe secret key this environment charges and verifies with:
- *  live PAYMENT_* keys in production, PAYMENT_TEST_* keys on preview. */
+/** The Stripe secret key this environment charges and verifies with, picked
+ *  by the environment the Worker runs in (never by which key it finds):
+ *  PAYMENT_TEST_* keys on the preview, live PAYMENT_* keys in production. */
 export function pickStripeSecret(env) {
-  const live = typeof env.PAYMENT_SECRET_KEY === "string" && env.PAYMENT_SECRET_KEY !== ""
-    ? env.PAYMENT_SECRET_KEY : null;
+  if (env.SHIPSITE_ENVIRONMENT === "production") {
+    const live = typeof env.PAYMENT_SECRET_KEY === "string" && env.PAYMENT_SECRET_KEY !== ""
+      ? env.PAYMENT_SECRET_KEY : null;
+    if (live) return live;
+  }
   const test = typeof env.PAYMENT_TEST_SECRET_KEY === "string" && env.PAYMENT_TEST_SECRET_KEY !== ""
     ? env.PAYMENT_TEST_SECRET_KEY : null;
-  return live ?? test;
+  return test;
 }
 
 /** Whether the key this Worker would charge with is a live key. */
@@ -167,7 +171,10 @@ async function grantPlan(env, {
       entitlementsId, buyerSub, plan, status,
       typeof stripeCustomerId === "string" ? stripeCustomerId : null,
       typeof stripeSubscriptionId === "string" ? stripeSubscriptionId : null,
-      orderId, startedAt, null, livemode ? 1 : 0, amountCents / 100, currency,
+      orderId, startedAt,
+      // A one-time pass expires 30 days after it starts; subscriptions renew instead.
+      plan === "prep-pass" ? new Date(new Date(startedAt).getTime() + 30 * 24 * 3600 * 1000).toISOString() : null,
+      livemode ? 1 : 0, amountCents / 100, currency,
       now, now,
     ),
     env.DB.prepare(

@@ -7,7 +7,7 @@
 // The Shipsite relay probe is implemented in ./relay.mjs and reached at
 // /api/pay/relay; it verifies its own raw body and never touches the DB.
 
-import { fulfillStripeEvent } from "./payments.mjs";
+import { fulfillStripeEvent, isLiveMode } from "./payments.mjs";
 //
 // Degraded mode, per backend-contract.md: without GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET the sign-in routes answer the contract's declared
@@ -79,17 +79,33 @@ async function requireSession(env, request) {
 
 async function activePlan(env, session) {
   if (!session) return { tier: "free" };
-  const order = await env.DB.prepare(
-    "SELECT plan, valid_until FROM orders WHERE google_sub = ? AND status = 'paid' AND valid_until > ? ORDER BY valid_until DESC LIMIT 1"
-  ).bind(session.google_sub, Date.now()).first();
-  return order ? { tier: order.plan, valid_until: order.valid_until } : { tier: "free" };
+  // Entitlements are granted by the shared fulfillment module
+  // (backend/payments.mjs): status 'active' for subscriptions, 'granted' for
+  // the one-time Prep Pass, which expires 30 days after it started.
+  const rows = await env.DB.prepare(
+    "SELECT plan, status, started_at, expires_at FROM entitlements WHERE user_sub = ? AND status IN ('active','granted') ORDER BY started_at DESC"
+  ).bind(session.google_sub).all();
+  const now = Date.now();
+  for (const row of rows.results ?? []) {
+    const expiresAt = row.expires_at ? Date.parse(row.expires_at) : NaN;
+    if (Number.isFinite(expiresAt) && expiresAt <= now) continue;
+    return { tier: row.plan, valid_until: Number.isFinite(expiresAt) ? row.expires_at : null, subscription: row.status === "active" };
+  }
+  return { tier: "free" };
 }
 
 const PLAN_LIMITS = {
   free: { saved_sets: 0, history_months: 0 },
-  pro_monthly: { saved_sets: 20, history_months: 12 },
-  pro_annual: { saved_sets: 20, history_months: 12 },
-  prep_pass: { saved_sets: 20, history_months: 3 },
+  "pro": { saved_sets: 20, history_months: 12 },
+  "pro-yearly": { saved_sets: 20, history_months: 12 },
+  "prep-pass": { saved_sets: 20, history_months: 3 },
+};
+
+// The plans the pricing page sells, at exactly the prices the page states.
+const PLANS = {
+  "pro": { name: "Pro", price_usd: 6, period: "month", mode: "subscription", entitlements: ["20 saved question sets", "12 months of history", "no cap on practice sessions"] },
+  "pro-yearly": { name: "Pro yearly", price_usd: 60, period: "year", mode: "subscription", entitlements: ["20 saved question sets", "12 months of history", "no cap on practice sessions"] },
+  "prep-pass": { name: "Prep Pass (30 days)", price_usd: 12, period: "one-time", mode: "payment", entitlements: ["20 saved question sets", "1 month of history", "30 access days"] },
 };
 
 function limitsFor(tier) {
@@ -152,7 +168,7 @@ function stripeKey(env) {
 }
 
 function priceIdFor(env, plan) {
-  const names = { pro_monthly: "STRIPE_PRICE_PRO_MONTHLY", pro_annual: "STRIPE_PRICE_PRO_ANNUAL", prep_pass: "STRIPE_PRICE_PREP_PASS" };
+  const names = { "pro": "STRIPE_PRICE_PRO", "pro-yearly": "STRIPE_PRICE_PRO_YEARLY", "prep-pass": "STRIPE_PRICE_PREP_PASS" };
   return env[names[plan]] ?? null;
 }
 
@@ -169,12 +185,13 @@ async function payCheckout(request, env) {
   if (!stripeKey(env)) return errorJson("stripe_not_connected", 503, "Checkout is not connected yet.");
   const plan = new URL(request.url).searchParams.get("plan") ?? "";
   const price = priceIdFor(env, plan);
-  if (!price) return errorJson("plan_not_priced", 400, "This plan has no active price.");
+  if (!PLANS[plan] || !price) return errorJson("plan_not_priced", 400, "This plan has no active price.");
+  const catalog = PLANS[plan];
   const session = await currentSession(env, request);
   const orderId = crypto.randomUUID();
   const origin = siteOrigin(request, env);
   const params = {
-    mode: plan === "prep_pass" ? "payment" : "subscription",
+    mode: catalog.mode,
     "line_items[0][price]": price,
     "line_items[0][quantity]": "1",
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -184,6 +201,8 @@ async function payCheckout(request, env) {
     "metadata[shipsite_tier_id]": plan,
     "metadata[order_id]": orderId,
     "metadata[google_sub]": session?.google_sub ?? "",
+    // Fulfillment checks the charged price against this catalog row.
+    "metadata[price_id]": price,
   };
   if (session) params.customer_email = session.email;
   // Fulfillment-side metadata on the subscription / payment_intent object.
@@ -192,15 +211,29 @@ async function payCheckout(request, env) {
     shipsite_tier_id: plan,
     order_id: orderId,
     google_sub: session?.google_sub ?? "",
+    price_id: price,
   };
-  if (plan === "prep_pass") params.payment_intent_data = { metadata: objectMetadata };
+  if (catalog.mode === "payment") params.payment_intent_data = { metadata: objectMetadata };
   else params.subscription_data = { metadata: objectMetadata };
   const { ok, data } = await stripeRequest(stripeKey(env), "checkout/sessions", params);
   if (!ok || !data?.url) return errorJson("checkout_failed", 502, "Checkout could not be created.");
-  await env.DB.prepare(
-    "INSERT INTO orders (id, stripe_checkout_session, google_sub, plan, amount_usd, currency, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)"
-  ).bind(orderId, data.id, session?.google_sub ?? null, plan,
-    ((data.amount_total ?? 0) / 100).toFixed(2), (data.currency ?? "usd").toUpperCase(), Date.now()).run();
+  // The page's price is the only amount checkout may charge.
+  if ((data.amount_total ?? -1) !== catalog.price_usd * 100) return errorJson("checkout_failed", 502, "Checkout amount does not match the plan price.");
+  const nowIso = new Date().toISOString();
+  const projectId = env.SHIPSITE_PROJECT_ID ?? "unset";
+  const livemode = isLiveMode(env) ? 1 : 0;
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO orders (order_id, stripe_session_id, project_id, livemode, status, buyer_sub, buyer_email, buyer_name, buyer_picture, plan, amount_cents, currency, created_at, updated_at) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(orderId, data.id, projectId, livemode, session?.google_sub ?? null, session?.email ?? null, session?.name ?? null, session?.picture ?? null, plan, catalog.price_usd * 100, data.currency ?? "usd", nowIso, nowIso),
+    env.DB.prepare(
+      "INSERT INTO checkouts (order_id, provider, mode, livemode, plan, price_id, project_id, amount_cents, currency, status, created_at, updated_at) VALUES (?, 'stripe', ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)"
+    ).bind(orderId, catalog.mode, livemode, plan, price, projectId, catalog.price_usd * 100, data.currency ?? "usd", nowIso, nowIso),
+    env.DB.prepare(
+      "INSERT INTO plans (plan_id, project_id, price_id, period, amount_cents, currency, livemode, active, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT(plan_id, project_id, livemode) DO UPDATE SET price_id = excluded.price_id, period = excluded.period, amount_cents = excluded.amount_cents, active = 1, updated_at = excluded.updated_at"
+    ).bind(plan, projectId, price, catalog.period, catalog.price_usd * 100, "usd", livemode, nowIso),
+  ]);
+  if (wantsBrowser(request)) return new Response(null, { status: 303, headers: { Location: data.url } });
   return json({ url: data.url });
 }
 
@@ -208,24 +241,40 @@ async function payReturn(request, env) {
   const sessionId = new URL(request.url).searchParams.get("session_id");
   if (!sessionId) return errorJson("missing_session", 400, "No checkout session was given.");
   const key = stripeKey(env);
+  if (!key) return errorJson("stripe_not_connected", 503, "Checkout is not connected yet.");
+  const browser = wantsBrowser(request);
   const row = await env.DB.prepare(
-    "SELECT id, plan, status FROM orders WHERE stripe_checkout_session = ?"
+    "SELECT order_id, plan, status FROM orders WHERE stripe_session_id = ?"
   ).bind(sessionId).first();
   if (!row) return errorJson("unknown_order", 404, "No saved order for this checkout session.");
-  if (key) {
-    const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-      headers: { Authorization: `Bearer ${key}` },
-    });
-    const data = await response.json().catch(() => null);
-    if (response.ok && data?.payment_status === "paid") {
-      const validDays = row.plan === "prep_pass" ? 30 : row.plan === "pro_annual" ? 365 : 31;
-      await env.DB.prepare(
-        "UPDATE orders SET status = 'paid', paid_at = ?, valid_until = ?, stripe_customer_id = ? WHERE id = ? AND status != 'paid'"
-      ).bind(Date.now(), Date.now() + validDays * 86400_000, data.customer ?? null, row.id).run();
+  // The buyer's browser is never the proof: retrieve the exact original
+  // checkout session server-side, then grant through the same atomic,
+  // idempotent fulfillment the signed webhook uses.
+  const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    headers: { Authorization: `Bearer ${key}` },
+  });
+  const data = await response.json().catch(() => null);
+  let paid = false;
+  if (response.ok && data?.id === sessionId && data?.payment_status === "paid") {
+    try {
+      const grant = await fulfillStripeEvent(
+        { id: `return:${sessionId}`, type: "checkout.session.completed", livemode: isLiveMode(env), data: { object: data } },
+        env,
+      );
+      if (grant === false) return errorJson("fulfillment_failed", 500, "Order could not be recorded.");
+      paid = true;
+    } catch {
+      return errorJson("fulfillment_failed", 500, "Order could not be recorded.");
     }
   }
-  const after = await env.DB.prepare("SELECT status, plan, valid_until FROM orders WHERE id = ?").bind(row.id).first();
-  return json({ ok: true, status: after?.status ?? row.status, plan: after?.plan ?? row.plan, valid_until: after?.valid_until ?? null });
+  const after = await env.DB.prepare("SELECT status, plan FROM orders WHERE order_id = ?").bind(row.order_id).first();
+  const status = after?.status ?? row.status;
+  if (paid || status === "paid") {
+    if (browser) return new Response(null, { status: 303, headers: { Location: `${siteOrigin(request, env)}/pricing/?checkout=done` } });
+    return json({ ok: true, status, plan: after?.plan ?? row.plan });
+  }
+  if (browser) return new Response(null, { status: 303, headers: { Location: `${siteOrigin(request, env)}/pricing/?checkout=cancelled` } });
+  return json({ ok: true, status, plan: after?.plan ?? row.plan });
 }
 
 async function verifyStripeSignature(request, env, payload) {
@@ -272,15 +321,27 @@ async function payPlan(request, env) {
   const active = await activePlan(env, session);
   return json({
     keysBound: Boolean(stripeKey(env)),
-    salesOpen: false,
+    salesOpen: true,
     tier: active.tier,
     limits: limitsFor(active.tier),
+    subscription: Boolean(active.subscription),
     plans: [
       { id: "free", name: "Free", price_usd: 0, limits: PLAN_LIMITS.free, entitlements: ["unlimited sessions", "all question sets", "camera + text answer"] },
-      { id: "pro_monthly", name: "Pro (monthly)", price_usd: 9, limits: PLAN_LIMITS.pro_monthly, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "pro_annual", name: "Pro (annual)", price_usd: 72, limits: PLAN_LIMITS.pro_annual, entitlements: ["20 saved question sets", "12 months of history", "starred questions"] },
-      { id: "prep_pass", name: "Prep Pass (one-time)", price_usd: 19, limits: PLAN_LIMITS.prep_pass, entitlements: ["20 saved question sets", "3 months of history"] },
+      ...Object.entries(PLANS).map(([id, plan]) => ({
+        id, name: plan.name, price_usd: plan.price_usd, period: plan.period,
+        limits: limitsFor(id), entitlements: plan.entitlements,
+      })),
     ],
+  });
+}
+
+async function payStatus(request, env) {
+  const key = stripeKey(env);
+  return json({
+    keysBound: Boolean(key),
+    mode: key && isLiveMode(env) ? "live" : "test",
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products: Object.keys(PLANS).map((plan) => priceIdFor(env, plan)).filter(Boolean),
   });
 }
 
@@ -290,7 +351,7 @@ async function payPortal(request, env) {
   const key = stripeKey(env);
   if (!key) return errorJson("stripe_not_connected", 503, "Billing portal is not connected yet.");
   const customer = await env.DB.prepare(
-    "SELECT stripe_customer_id FROM orders WHERE google_sub = ? AND stripe_customer_id IS NOT NULL LIMIT 1"
+    "SELECT provider_customer_id AS stripe_customer_id FROM entitlements WHERE user_sub = ? AND provider_customer_id IS NOT NULL ORDER BY started_at DESC LIMIT 1"
   ).bind(session.google_sub).first();
   if (!customer) return errorJson("no_billing", 404, "No billing record for this account yet.");
   const origin = siteOrigin(request, env);
@@ -457,6 +518,8 @@ export async function handleApi(request, env, ctx) {
         return payRelay(request, env);
       case "/api/pay/plan":
         return payPlan(request, env);
+      case "/api/pay/status":
+        return payStatus(request, env);
       case "/api/pay/portal":
         return payPortal(request, env);
       case "/api/_site/contact":
