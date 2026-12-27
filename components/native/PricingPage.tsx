@@ -42,6 +42,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
               billing="month"
               featured
               features={saves}
+              terms="$6/month renews monthly until cancelled. Cancel anytime via Manage subscription below — you keep access until the end of the period you have paid for."
               action={checkoutAction("pro", "Start Pro")}
             />
             <PlanCard
@@ -57,7 +58,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
               name="Prep Pass (30 days)"
               price="$12"
               period="once"
-              terms="30 access days for one interview deadline."
+              terms="30 access days for one interview deadline. Charged once — it expires after 30 days, with nothing to cancel."
               features={["Up to 20 saved question sets", "1 month of progress history", "No cap on practice sessions"]}
               action={checkoutAction("prep-pass", "Buy the Prep Pass")}
             />
