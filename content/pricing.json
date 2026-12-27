@@ -16,7 +16,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "link",
-      "product": "pro-yearly"
+      "product": "pro-annual"
     },
     {
       "label": "Buy the Prep Pass",
@@ -133,7 +133,7 @@
       "items": [
         {
           "title": "Can I cancel Pro anytime?",
-          "body": "Yes. Cancel from your account whenever you like; you keep access to your saved question sets and history until the end of the period you have already paid for, then the plan stops renewing."
+          "body": "Yes. Cancel from your account whenever you like — the “Manage subscription” link on this page opens your billing portal, where you can cancel or change your plan; you keep access to your saved question sets and history until the end of the period you have already paid for, then the plan stops renewing."
         },
         {
           "title": "Do you offer refunds?",
@@ -204,7 +204,7 @@
             "name": "Can I cancel Pro anytime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancel from your account whenever you like; you keep access until the end of the period you have already paid for."
+              "text": "Yes. Cancel anytime from the billing portal — the “Manage subscription” link on the pricing page; you keep access until the end of the period you have already paid for."
             }
           },
           {

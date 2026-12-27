@@ -97,14 +97,14 @@ async function activePlan(env, session) {
 const PLAN_LIMITS = {
   free: { saved_sets: 0, history_months: 0 },
   "pro": { saved_sets: 20, history_months: 12 },
-  "pro-yearly": { saved_sets: 20, history_months: 12 },
+  "pro-annual": { saved_sets: 20, history_months: 12 },
   "prep-pass": { saved_sets: 20, history_months: 3 },
 };
 
 // The plans the pricing page sells, at exactly the prices the page states.
 const PLANS = {
   "pro": { name: "Pro", price_usd: 6, period: "month", mode: "subscription", entitlements: ["20 saved question sets", "12 months of history", "no cap on practice sessions"] },
-  "pro-yearly": { name: "Pro yearly", price_usd: 60, period: "year", mode: "subscription", entitlements: ["20 saved question sets", "12 months of history", "no cap on practice sessions"] },
+  "pro-annual": { name: "Pro yearly", price_usd: 60, period: "year", mode: "subscription", entitlements: ["20 saved question sets", "12 months of history", "no cap on practice sessions"] },
   "prep-pass": { name: "Prep Pass (30 days)", price_usd: 12, period: "one-time", mode: "payment", entitlements: ["20 saved question sets", "1 month of history", "30 access days"] },
 };
 
@@ -168,7 +168,7 @@ function stripeKey(env) {
 }
 
 function priceIdFor(env, plan) {
-  const names = { "pro": "STRIPE_PRICE_PRO", "pro-yearly": "STRIPE_PRICE_PRO_YEARLY", "prep-pass": "STRIPE_PRICE_PREP_PASS" };
+  const names = { "pro": "STRIPE_PRICE_PRO", "pro-annual": "STRIPE_PRICE_PRO_YEARLY", "prep-pass": "STRIPE_PRICE_PREP_PASS" };
   return env[names[plan]] ?? null;
 }
 
@@ -181,11 +181,24 @@ async function stripeRequest(key, path, params) {
   return { ok: response.ok, data: await response.json().catch(() => null) };
 }
 
+// A browser that opens a checkout or portal address by clicking must land on
+// a page of the site, never on a raw JSON error. The JSON answers stay for
+// the page's own fetch calls.
+function browserNoticeRedirect(request, env, query) {
+  return new Response(null, { status: 303, headers: { Location: `${siteOrigin(request, env)}/pricing/?${query}` } });
+}
+
 async function payCheckout(request, env) {
-  if (!stripeKey(env)) return errorJson("stripe_not_connected", 503, "Checkout is not connected yet.");
+  if (!stripeKey(env)) {
+    if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");
+    return errorJson("stripe_not_connected", 503, "Checkout is not connected yet.");
+  }
   const plan = new URL(request.url).searchParams.get("plan") ?? "";
   const price = priceIdFor(env, plan);
-  if (!PLANS[plan] || !price) return errorJson("plan_not_priced", 400, "This plan has no active price.");
+  if (!PLANS[plan] || !price) {
+    if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");
+    return errorJson("plan_not_priced", 400, "This plan has no active price.");
+  }
   const catalog = PLANS[plan];
   const session = await currentSession(env, request);
   const orderId = crypto.randomUUID();
@@ -216,9 +229,15 @@ async function payCheckout(request, env) {
   if (catalog.mode === "payment") params.payment_intent_data = { metadata: objectMetadata };
   else params.subscription_data = { metadata: objectMetadata };
   const { ok, data } = await stripeRequest(stripeKey(env), "checkout/sessions", params);
-  if (!ok || !data?.url) return errorJson("checkout_failed", 502, "Checkout could not be created.");
+  if (!ok || !data?.url) {
+    if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");
+    return errorJson("checkout_failed", 502, "Checkout could not be created.");
+  }
   // The page's price is the only amount checkout may charge.
-  if ((data.amount_total ?? -1) !== catalog.price_usd * 100) return errorJson("checkout_failed", 502, "Checkout amount does not match the plan price.");
+  if ((data.amount_total ?? -1) !== catalog.price_usd * 100) {
+    if (wantsBrowser(request)) return browserNoticeRedirect(request, env, "checkout=unavailable");
+    return errorJson("checkout_failed", 502, "Checkout amount does not match the plan price.");
+  }
   const nowIso = new Date().toISOString();
   const projectId = env.SHIPSITE_PROJECT_ID ?? "unset";
   const livemode = isLiveMode(env) ? 1 : 0;
@@ -346,19 +365,25 @@ async function payStatus(request, env) {
 }
 
 async function payPortal(request, env) {
+  const browser = wantsBrowser(request);
+  const notice = () => browserNoticeRedirect(request, env, "portal=unavailable");
   const { session, response } = await requireSession(env, request);
-  if (response) return response;
+  if (response) {
+    const signin = browser ? browserNoticeRedirect(request, env, "portal=signin") : response;
+    return browser ? signin : response;
+  }
   const key = stripeKey(env);
-  if (!key) return errorJson("stripe_not_connected", 503, "Billing portal is not connected yet.");
+  if (!key) return browser ? notice() : errorJson("stripe_not_connected", 503, "Billing portal is not connected yet.");
   const customer = await env.DB.prepare(
     "SELECT provider_customer_id AS stripe_customer_id FROM entitlements WHERE user_sub = ? AND provider_customer_id IS NOT NULL ORDER BY started_at DESC LIMIT 1"
   ).bind(session.google_sub).first();
-  if (!customer) return errorJson("no_billing", 404, "No billing record for this account yet.");
+  if (!customer) return browser ? notice() : errorJson("no_billing", 404, "No billing record for this account yet.");
   const origin = siteOrigin(request, env);
   const { ok, data } = await stripeRequest(key, "billing_portal/sessions", {
     customer: customer.stripe_customer_id, return_url: `${origin}/pricing/`,
   });
-  if (!ok || !data?.url) return errorJson("portal_failed", 502, "Billing portal could not be created.");
+  if (!ok || !data?.url) return browser ? notice() : errorJson("portal_failed", 502, "Billing portal could not be created.");
+  if (browser) return new Response(null, { status: 303, headers: { Location: data.url } });
   return json({ url: data.url });
 }
 

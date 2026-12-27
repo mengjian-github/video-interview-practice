@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { Section, Faq, Closing, Plans, PlanCard } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
+import { PricingNotice } from "./PricingNotice";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -49,7 +51,7 @@ export default function PricingPage({ route, content, config }: { route: Route; 
               terms="$5 a month equivalent — save about 17% against paying monthly."
               billing="year"
               features={saves}
-              action={checkoutAction("pro-yearly", "Start Pro yearly")}
+              action={checkoutAction("pro-annual", "Start Pro yearly")}
             />
             <PlanCard
               name="Prep Pass (30 days)"
@@ -60,6 +62,13 @@ export default function PricingPage({ route, content, config }: { route: Route; 
               action={checkoutAction("prep-pass", "Buy the Prep Pass")}
             />
           </Plans>
+          <p style={{ marginTop: "var(--space-4, 1.5rem)" }}>
+            <a data-shipsite-billing-portal href="/api/pay/portal">Manage subscription</a>
+            <span aria-hidden="true"> · </span>Already subscribed? Manage or cancel your plan from your billing portal.
+          </p>
+          <Suspense fallback={null}>
+            <PricingNotice />
+          </Suspense>
         </Section>
         {copySections.map((section) => (
           <CopySection key={section.id} section={section as PageSection} />
