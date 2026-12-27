@@ -1,201 +1,766 @@
 {
-  "title": "Behavioral Interview Questions STAR: 8 to Practice Timed",
-  "description": "Learn the four-step STAR answer structure, see 8 common behavioral interview questions, study a timed 90-second sample, then record each one on camera.",
-  "h1": "Behavioral Interview Questions: Answer 8 with STAR in 90 Seconds",
-  "heroText": "Interviewers ask behavioral questions because your past is the cheapest evidence of your future: a hypothetical invites a polished theory, a real story shows what you actually did when it counted. The STAR structure turns any story into a tight answer — Situation, Task, Action, Result — and this page gives you the eight questions that come up most, one worked 90-second example with a per-beat time budget, the compression rules that make a story fit the clock, and a way to record and self-rate every question on camera today.",
+  "title": "Behavioral Interview Questions STAR: 10 Questions, 90-Second Answers",
+  "description": "STAR behavioral interview questions, broken down: what each STAR beat covers and the time it gets, 10 high-frequency questions, two worked 90-second examples, compression rules and timed practice.",
+  "h1": "Behavioral Interview Questions STAR: 10 Questions With 90-Second Answers",
+  "heroText": "STAR behavioral interview questions reward one thing: a real story, told in a shape the interviewer can follow before the clock runs out. This page gives you the exact time budget for each STAR beat, the ten star interview questions that come up most often with what each one really tests, two complete worked 90-second answers you can edit and check against the clock, the compression rules that make any story fit, and a timed studio to practice in — with camera recording, playback and STAR self-rating.",
   "ctas": [
     {
-      "label": "Record these 8 questions now",
+      "label": "Practice these questions timed",
       "href": "/mock-video-interview/",
       "primary": true
     },
     {
-      "label": "See the one-way format",
-      "href": "/one-way-video-interview/"
+      "label": "See the timing for each STAR beat",
+      "href": "#star-beats-time"
     }
   ],
   "sections": [
     {
-      "id": "star-in-30-seconds",
-      "title": "STAR in 30 seconds",
-      "body": "STAR is a four-beat shape for answering any question that starts with \"tell me about a time.\" It works because it forces you to pick one real story and spend most of the answer on what you did, rather than on the setting or the moral. Here is each beat and the one thing it must prove.",
+      "id": "star-beats-time",
+      "title": "What Each STAR Beat Covers and How Much Time It Gets",
+      "body": "Each beat of a STAR answer covers one job — scene, stake, action, outcome — and each gets a fixed slice of a 90-second answer: 15 seconds for the Situation, 10 for the Task, 40 for the Action and 25 for the Result. That split is not a suggestion; it is the whole discipline of star behavioral interview questions. The Action beat is what the interviewer is actually assessing, so it takes just under half the answer, and the Result beat is the one candidates most often run out of time for, so it is budgeted on purpose. Learn the table, then hold every practice answer against it.",
+      "table": {
+        "headers": [
+          "STAR beat",
+          "What it covers",
+          "Time window",
+          "Seconds"
+        ],
+        "rows": [
+          [
+            "Situation",
+            "Where you were, when it happened and the one constraint that mattered.",
+            "0–15 s",
+            "15"
+          ],
+          [
+            "Task",
+            "What you personally were responsible for delivering or deciding.",
+            "15–25 s",
+            "10"
+          ],
+          [
+            "Action",
+            "The specific steps you took, options you weighed and trade-offs you chose.",
+            "25–65 s",
+            "40"
+          ],
+          [
+            "Result",
+            "The measurable outcome, what you learned and what you would repeat.",
+            "65–90 s",
+            "25"
+          ],
+          [
+            "Total",
+            "All four beats together, with a natural breath between beats rather than rushed filler.",
+            "0–90 s",
+            "90"
+          ]
+        ]
+      },
       "items": [
         {
-          "title": "Situation",
-          "body": "Set the scene in one or two sentences: where you were, what was happening, why it mattered. What it must prove: this is a real, specific moment — not a general habit. If the listener cannot picture the scene, nothing that follows has weight."
+          "title": "Why the budget works at any answer length",
+          "body": "The proportions scale. If your real interview gives you two minutes, double every window and the shape holds: one-sixth scene, one-ninth stake, just under half action, the remainder outcome. If it gives you sixty seconds, halve them. What never scales away is the order — an answer that spends fifty seconds on the setting has already spent the seconds the Action beat needed, and no amount of fast talking at the end recovers them."
         },
         {
-          "title": "Task",
-          "body": "State what you were responsible for in that moment. What it must prove: the stakes were yours. A task owned by \"the team\" or left vague makes the action that follows impossible to credit to you."
+          "title": "Signposting the seams between beats",
+          "body": "Interviewers hear your beat boundaries because you mark them aloud. Short hinges — “So”, “The part I owned”, “Which meant” — tell a listener the scene has turned without spending a second of the clock on it. Say the hinge, pause for half a breath, then start the next beat. A pivot spoken cleanly also protects you if you run short on time: you can drop the last beat's epilogue at any hinge and still finish on a verdict instead of trailing off mid-sentence. Rehearse the hinges, not the sentences, so the structure survives the nerves."
         },
         {
-          "title": "Action",
-          "body": "Walk through what you personally did, step by step, with the decisions you made visible. This is the longest beat on purpose — it is the part the interviewer is actually assessing, and it is where the answer is won or lost."
+          "title": "Do you say the beat names out loud?",
+          "body": "Usually no. Naming Situation, Task, Action and Result inside the answer can sound mechanical, like reading a form. What the interviewer needs is the seams, not the labels: one clause of scene-setting, one clause of the stakes, the bulk on what you personally did, and a closing clause with a number or a verdict. The only exception is a phone screen with a rigid rubric, where a quiet \"for context\" or \"the outcome was\" helps a note-taking interviewer file your points. In a live video conversation, signposting beats with \"so\", \"which meant\" and \"in the end\" does the same work invisibly. Practice both registers: labelled once so you understand the skeleton, unlabelled ever after so the answer sounds like a person telling a story rather than a template being recited."
         },
         {
-          "title": "Result",
-          "body": "Say what changed because of your action, and stop talking. What it must prove: the story had an outcome. An answer that ends on the action, or trails into a second story, reads as unfinished no matter how good the middle was."
-        }
+          "title": "Practising the budget one beat at a time",
+          "body": "Do not rehearse a ninety-second answer end to end on day one; it collapses into a memorised paragraph and dies at the first follow-up. Instead, drill single beats against a stopwatch. Ten runs of only the Action beat, each starting cold from a one-line prompt, teach your mouth how much material forty seconds actually holds — usually two decisions and one conversation, not five. Then ten runs of the Result beat alone, each ending on a number or a verdict rather than trailing into feelings. Only when every beat can stand alone do you stitch the four together, and even then keep two spare endings ready: a full one for a generous clock and a compressed one for an interviewer who interrupts. The rehearsal aim is not recall of sentences; it is calibration of seconds."
+        },
+        "Silent time is part of the budget: pausing for a full second after the result lands signals confidence, whereas rushing to fill every gap often pushes candidates past 95 seconds and into the interviewer's next question.",
+        "Articulation beats speed: if your natural speaking cadence runs closer to 120 words per minute, aim for roughly 175 spoken words instead of 210 so you never sacrifice consonant clarity or breath control just to squeeze in an extra adjective."
       ]
     },
     {
-      "id": "why-behavioral",
-      "title": "Why interviewers ask behavioral questions instead of hypotheticals",
-      "body": "A hypothetical — \"what would you do if a teammate missed a deadline?\" — tests how well you construct an answer on the spot. A behavioral question — \"tell me about a time a teammate missed a deadline\" — tests what you have already done, which cannot be invented in the room. That is the whole reason behavioral questions dominate screening rounds, including recorded ones: they are harder to rehearse generically and easier to verify. The trade-off for you is that the format rewards preparation more than improvisation. Interviewers generally expect a story with a beginning, a middle and an end, delivered inside whatever the clock allows — and that is a shape you can practice until it is automatic."
-    },
-    {
-      "id": "the-8-questions",
-      "title": "The 8 behavioral questions to practice",
-      "body": "These eight cover the competencies that come up in nearly every behavioral round. Practice one story per question — one story, not a menu of stories — because under a countdown the story you have already chosen is the one you will tell.",
+      "id": "ten-questions",
+      "title": "10 High-Frequency Behavioral Interview Questions: What Each Tests and Where Answers Go Wrong",
+      "body": "These ten star interview questions cover nearly every behavioral round, from screening calls to final panels. For each one you get the competency it is really measuring and the wrong direction most answers take — because knowing where an answer usually goes wrong is faster preparation than hearing another model answer. Build one story per question, one story, not a menu: under a countdown, the story you have already chosen is the story you will tell.",
       "items": [
         {
           "title": "1. Tell me about a time you worked on a team project.",
-          "body": "Tests collaboration: whether you can describe a shared outcome while keeping your own contribution visible."
+          "body": "Tests collaboration: a shared outcome with your own contribution still visible. Wrong direction: describing what the team did in the first person plural throughout — every \"we\" spends credit you never claim back with an \"I did.\" Stronger direction: one scene where the group disagreed and your arbitration changed the plan — coordination, mediation and compromise named as choices you personally made, not qualities you claim."
         },
         {
           "title": "2. Describe a conflict with a coworker and how you resolved it.",
-          "body": "Tests emotional control: whether you can disagree without villainizing anyone, and land on a resolution you drove."
+          "body": "Tests emotional control and influence without authority. Wrong direction: casting the other person as the villain. An answer that needs someone to be wrong to work reads, to an interviewer, as someone who will be hard to work with. Stronger direction: neutral scene-setting, genuine curiosity about the other person's constraint, and a shared fix both people signed — arbitration without blame, persuasion without escalation."
         },
         {
           "title": "3. Tell me about a time you failed.",
-          "body": "Tests honesty and learning: whether you own a real failure, name what you did about it, and can point to what changed afterward."
+          "body": "Tests honesty and learning: whether you own a real failure with consequences. Wrong direction: a humblebrag failure — \"I cared too much\" — or a failure so old it carries no risk to admit. Pick one where something was actually lost. Stronger direction: a recent miss with a visible price, the repair told in first-person verbs, and one guardrail that still exists today — candor, remediation, prevention."
         },
         {
           "title": "4. Give an example of when you led a team.",
-          "body": "Tests leadership: whether you can show direction, delegation and accountability rather than just doing the most work."
+          "body": "Tests leadership: direction, delegation and accountability rather than doing the most work. Wrong direction: equating leadership with effort — a story where you simply outworked everyone proves you were the best individual contributor, not the leader. Stronger direction: the moment you delegated the thing you are best at, coached someone through doing it their own way, and absorbed the blame when it wobbled — direction, trust, accountability."
         },
         {
           "title": "5. Describe a time you worked under pressure.",
-          "body": "Tests composure and prioritization: what you cut, what you protected, and how you kept the deliverable intact."
+          "body": "Tests prioritization and composure: what you cut, what you protected. Wrong direction: a story where nothing was sacrificed. Pressure with no trade-off is not pressure; the interviewer is listening for what you chose to drop. Stronger direction: name what was triaged out, who was told, and how you protected the critical path — sequencing, composure and an honest word for what got dropped."
         },
         {
           "title": "6. Tell me about a time you took initiative.",
-          "body": "Tests ownership: whether you act on problems nobody assigned to you, and follow through past the first step."
+          "body": "Tests ownership of problems nobody assigned. Wrong direction: initiative that stops at the idea. Noticing a problem is the first ten seconds; the answer lives in what you built, proposed or shipped without being asked twice. Stronger direction: carry the idea past the pitch to a shipped artifact, an adopted habit or a metric that moved — ownership, follow-through, adoption by people who did not report to you."
         },
         {
           "title": "7. Describe a time you had to adapt to significant change.",
-          "body": "Tests flexibility: how you re-planned when the ground moved, without pretending the change was painless."
+          "body": "Tests flexibility and re-planning when the ground moved. Wrong direction: pretending the change was welcome and painless. Adaptability shows in how you handled the cost of the change, not in cheerleading for it. Stronger direction: name the sunk cost you accepted, the re-plan you wrote, and what you told the team about the loss — resilience, re-planning, transparency about the downgrade."
         },
         {
           "title": "8. Tell me about a time you persuaded someone.",
-          "body": "Tests influence: whether you can change a decision with evidence and listening rather than volume or rank."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A 90-second model answer, beat by beat",
-      "body": "Below is a complete model answer to question 2 — the team-conflict question — timed for a 90-second answer cap. It is an example, written to show the shape; rewrite it with your own story before you record. The time budget beneath it is the working split: roughly 15 seconds of situation, 10 of task, 40 of action, 25 of result. Read the answer once, then read only the budgets and say your own version of each beat out loud — that second pass is where the rehearsal actually happens.",
-      "items": [
-        {
-          "title": "The question",
-          "body": "Describe a conflict with a coworker and how you resolved it."
+          "body": "Tests influence: changing a decision with evidence and listening. Wrong direction: winning by volume, rank or escalation. A persuasion story where the other person simply gave in proves nothing about how you argue. Stronger direction: show the evidence you gathered, the objection you heard twice, and the revision you made to your own proposal — listening, evidence, willingness to be wrong."
         },
         {
-          "title": "0–15 seconds — Situation",
+          "title": "9. Tell me about a time you missed a deadline.",
+          "body": "Tests accountability and recovery: whether you surfaced the miss early, communicated it and rebuilt the timeline. Wrong direction: blaming a dependency or a colleague for the slip — the story is about your handling of the miss, not its cause. Stronger direction: the early flag you raised, the scaled-back scope you proposed, and the new date you negotiated — candor, renegotiation, recovery without heroics."
+        },
+        {
+          "title": "10. Tell me about a time you received harsh feedback.",
+          "body": "Tests coachability: whether criticism changes your behavior. Wrong direction: defending yourself in the story's present tense. The action beat here is what you did differently afterward, and the result beat needs evidence that it stuck. Stronger direction: quote the criticism plainly, describe the habit you changed, and point to the follow-up that proved it stuck — coachability, habit change, evidence over apology."
+        }
+      ],
+      "table": {
+        "caption": "The hidden follow-up behind each question family",
+        "columns": [
+          "Question family",
+          "What the interviewer is really probing",
+          "What depth sounds like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Teamwork",
+              "Whether you share credit and carry weight",
+              "“I took the tedious half so Priya could finish the schema.”"
+            ]
+          },
+          {
+            "cells": [
+              "Conflict",
+              "Whether you can disagree without an enemy",
+              "“I asked what his deadline was protecting before I argued for mine.”"
+            ]
+          },
+          {
+            "cells": [
+              "Failure",
+              "Whether truth survives being inconvenient",
+              "“I told her before anyone else could, and I paid for the fix myself in hours.”"
+            ]
+          },
+          {
+            "cells": [
+              "Leadership",
+              "Whether you grow people or use them",
+              "“I stopped reviewing her drafts and reviewed her checklist instead.”"
+            ]
+          },
+          {
+            "cells": [
+              "Pressure",
+              "Whether priorities survive a bad week",
+              "“I cut the demo, not the data migration, and I said so in writing.”"
+            ]
+          },
+          {
+            "cells": [
+              "Initiative",
+              "Whether you finish what you start",
+              "“The template shipped, and two other teams asked for it.”"
+            ]
+          },
+          {
+            "cells": [
+              "Adaptability",
+              "Whether a re-plan reads as loss or as work",
+              "“I wrote the new plan the same afternoon and named what we gave up.”"
+            ]
+          },
+          {
+            "cells": [
+              "Persuasion",
+              "Whether data changes your mind too",
+              "“Their objection was better than my assumption, so I redrew the proposal.”"
+            ]
+          },
+          {
+            "cells": [
+              "Deadline",
+              "Whether you flag early or hide late",
+              "“Thursday I said Friday was gone; nobody was surprised on Friday.”"
+            ]
+          },
+          {
+            "cells": [
+              "Feedback",
+              "Whether criticism becomes behavior",
+              "“I stopped interrupting in reviews; my manager measured it two months later.”"
+            ]
+          },
+          {
+            "cells": [
+              "Team disagreement",
+              "“What would you do differently?” — have one honest adjustment ready."
+            ]
+          },
+          {
+            "cells": [
+              "Conflict with a colleague",
+              "“How did they react?” — keep your account of their side neutral and concrete."
+            ]
+          },
+          {
+            "cells": [
+              "Failure or mistake",
+              "“What did it cost?” — know the number, the customer or the delay, and say it plainly."
+            ]
+          },
+          {
+            "cells": [
+              "Leading without authority",
+              "“Why did they follow you?” — name the trust you had built, not the title you lacked."
+            ]
+          },
+          {
+            "cells": [
+              "Pressure and competing priorities",
+              "“What did you drop?” — a triage answer that dropped nothing sounds invented."
+            ]
+          },
+          {
+            "cells": [
+              "Initiative beyond your role",
+              "“Who resisted, and why?” — expect scepticism about adoption, not just the idea."
+            ]
+          },
+          {
+            "cells": [
+              "Adapting to major change",
+              "“What was hardest to let go of?” — name the sunk cost honestly."
+            ]
+          },
+          {
+            "cells": [
+              "Persuading with data",
+              "“What if they had still said no?” — have your fallback plan rehearsed."
+            ]
+          },
+          {
+            "cells": [
+              "Tight deadline",
+              "“How did quality hold up?” — be ready to defend the scope you protected."
+            ]
+          },
+          {
+            "cells": [
+              "Criticism that stung",
+              "“How do you know it stuck?” — point to the later artefact or habit that proves it."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "worked-conflict",
+      "title": "Worked Example 1: A Conflict Question Broken Into Four Beats and a 90-Second Answer",
+      "body": "Below is a complete answer to the conflict question, the second on the list, built on the 15 / 10 / 40 / 25 budget from the table above. Read the four-beat breakdown first, then the full script, then rewrite the script with your own story in the editable box and run the check: it counts your words and estimates your speaking time against the 90-second budget. Rewriting it is the exercise — reading a model answer feels like preparation and is not.",
+      "items": [
+        {
+          "title": "Situation — 0–15 s",
           "body": "\"Last spring I was on a four-person team rebuilding our customer onboarding flow, and our developer and I disagreed on whether to launch with manual workarounds or wait two more weeks for full automation.\" One sentence of scene, one of stakes. No company history, no how-the-team-was-formed."
         },
         {
-          "title": "15–25 seconds — Task",
-          "body": "\"I owned the launch date and the customer commitment tied to it, so the decision could not just sit unresolved.\" This line is short because it should be: its only job is to put the problem in your hands."
+          "title": "Task — 15–25 s",
+          "body": "\"I owned the launch date and the customer commitment tied to it, so the decision could not sit unresolved.\" This beat is short because it should be: its only job is to put the problem in your hands."
         },
         {
-          "title": "25–65 seconds — Action",
-          "body": "\"First I stopped debating in group threads and asked him for a one-on-one, because half the disagreement was about who would carry the manual work after launch, not the launch itself. I asked him to walk me through his timeline, and I learned his real concern was that our team would inherit the workaround permanently. So I wrote a two-week plan: launch with the manual steps, with me covering them personally for the first week, and a named automation slot in the following sprint. I took the plan to our manager for a sanity check, then brought it back to him and asked him to change anything he thought was unrealistic. He changed the handover date and signed on.\" Notice what this beat contains: what you noticed, what you decided, what you wrote, who you looped in. Decisions are what make an action beat sound like a person, not a process."
+          "title": "Action — 25–65 s",
+          "body": "\"First I stopped debating in group threads and asked him for a one-on-one, because half the disagreement was about who would carry the manual work after launch, not the launch itself. I asked him to walk me through his timeline, and I learned his real concern was that our team would inherit the workaround permanently. So I wrote a two-week plan: launch with the manual steps, with me covering them personally for the first week, and a named automation slot in the following sprint. I took the plan to our manager for a sanity check, then brought it back to him and asked him to change anything he thought was unrealistic. He changed the handover date and signed on.\" Notice what the beat contains: what you noticed, what you decided, what you wrote, who you looped in."
         },
         {
-          "title": "65–90 seconds — Result",
-          "body": "\"We launched on the original date with the manual steps, I covered them for the week as promised, and the automation shipped in the next sprint. He and I later used the same plan format on two more launches, and it became the default for deadline disagreements on that team.\" One outcome for the project, one for the relationship, then stop. Resist the urge to add a lesson — the result already implies it."
+          "title": "Result — 65–90 s",
+          "body": "\"We launched on the original date with the manual steps, I covered them for the week as promised, and the automation shipped in the next sprint. He and I later used the same plan format on two more launches, and it became the default for deadline disagreements on that team.\" One outcome for the project, one for the relationship, then stop."
         },
         {
-          "title": "The blank version — fill this in with your story",
-          "body": "Situation (0–15s): one sentence of scene, one of stakes — where, when, what was at issue. Task (15–25s): what you personally owned. Action (25–65s): the decision to act, what you did first, what you learned that changed your approach, what you built or proposed, who you brought in. Result (65–90s): what changed, and one line on what lasted. Four prompts, four beats, one story. Write it once in full sentences, then compress it with the rules below."
+          "title": "Why this answer fits the clock",
+          "body": "Roughly 210 written words, about 150 spoken at a measured pace — a touch over budget, which is intentional: it gives you room to breathe, and the epilogue is the first thing to cut if the interviewer interrupts. Notice where the seconds go: one sentence of situation, one of task, four of action, two of result. Nothing is dramatized; the tension is carried by specifics (twenty minutes, one day, four minutes) rather than adjectives. When you swap in your own story, keep that ratio and let the check box police the length."
+        },
+        {
+          "title": "Verbs that carry an Action beat",
+          "body": "Weak action beats lean on was, had and helped. Strong ones open with a verb you chose: I negotiated the cutoff with Finance, arbitrated between two designs, triaged the backlog, prototyped the fallback, escalated only once the risk was priced, drafted the rollback note, de-scoped the nice-to-haves, benchmarked the two options, coached the contractor through her first migration, consolidated three scripts into one. Read your draft aloud and underline every verb; if a beat has none that you personally performed, rewrite the sentence until one appears."
+        },
+        {
+          "title": "Reading the counters while you edit",
+          "body": "Change a sentence in the script above and the word count, the estimated speaking time and the beat that sentence belongs to all move together. Watch two numbers as you edit. First, the total: at a calm interview pace of roughly 130 words a minute, the finished script should sit near one hundred ninety words. Second, the split: if the Action paragraph shrinks below a third of the total, the answer has quietly become a scene-setting story, and the beat the interviewer scores has starved. Edit toward verbs and away from atmosphere. If a sentence describes a feeling nobody acted on, deleting it will shorten the clock and sharpen the story in the same stroke."
         }
       ]
     },
     {
-      "id": "compression-rules",
-      "title": "Five compression rules for the 90-second cap",
-      "body": "Every story fits 90 seconds if you cut the right things. These five rules are the whole discipline of star method interview practice under a timer — apply them to your written draft, then rehearse aloud against a clock until each beat lands inside its budget without you counting seconds in your head.",
+      "id": "worked-failure",
+      "title": "Worked Example 2: A Failure or Mistake Question Broken Into Four Beats and a 90-Second Answer",
+      "body": "The failure question — the third on the list — is where the STAR budget matters most, because candidates spend the Action beat apologizing and the clock dies before the Result. This worked example spends its forty seconds on what was done about the failure, not on describing it. Same exercise as above: read the beats, study the script, replace it with your own story and check the length.",
       "items": [
         {
-          "title": "Cut backstory to two sentences",
-          "body": "The situation beat is two sentences, maximum. Anything about how the team was formed, what the company does, or how the project started gets deleted. If a listener needs a fact to follow the story, it goes in those two sentences; everything else, they will not miss."
+          "title": "Situation — 0–15 s",
+          "body": "\"Two winters ago I ran the migration of our billing records to a new system, and I scheduled the cut-over for the last weekend of the quarter without confirming that finance's reporting jobs had been moved too.\" Two sentences: the event, and the mistake already visible inside it. Do not bury the mistake at the end of the situation — naming it early is what honesty sounds like."
         },
         {
-          "title": "Keep one concrete number",
-          "body": "One number — four people, two weeks, thirty tickets — anchors the story and makes the result feel measured. One. A number per sentence turns an answer into a report, and stacking figures eats seconds you need for the action beat."
+          "title": "Task — 15–25 s",
+          "body": "\"I was the owner of the migration, so when three hundred December invoices failed to generate on Monday morning, fixing it and explaining it were both mine.\" The stake is explicit: ownership of both the repair and the explanation. A task beat that hides behind \"the team's migration\" deflates the entire answer."
         },
         {
-          "title": "Drop extra characters",
-          "body": "Two named roles at most: you, and the one other person or group the story turns on. Every additional colleague, manager or department costs an introduction you cannot afford, and splits the credit the action beat is meant to earn."
+          "title": "Action — 25–65 s",
+          "body": "\"I told my manager within the hour, before I had the fix, because I did not want anyone learning about it from a customer. I found the reporting dependency within the morning, re-ran the invoicing jobs in the old system to unblock finance the same day, and wrote a pre-cut-over checklist that required sign-off from every downstream system owner before any future cut-over. I also asked finance to treat the next two closes as a shadow run, and I personally reconciled the first one.\" Four verbs that carry the beat: told, found, wrote, reconciled. The mistake took one sentence; the response took forty seconds."
         },
         {
-          "title": "Mark your breath points",
-          "body": "On your written draft, put a slash at the three places you will breathe: end of situation, end of task, before the result. A marked pause reads as composure; an unmarked one arrives as you run out of air mid-sentence, which on camera reads as running out of answer."
+          "title": "Result — 65–90 s",
+          "body": "\"Every affected invoice was regenerated by Tuesday, no customer noticed, and the checklist caught two real dependency gaps in the following year's migration. My manager later asked me to run every cut-over after that, which I read as the review that mattered.\" One immediate outcome, one lasting one — then the hardest skill in star behavioral interview questions: stopping."
         },
         {
-          "title": "Rehearse aloud against a timer",
-          "body": "Reading your draft in your head always runs fast; saying it runs true. Say the whole answer out loud against a clock, note where you blow the budget, cut there, and repeat until it fits with room to breathe. Two or three aloud passes beat twenty silent ones."
+          "title": "Where this answer earns its honesty",
+          "body": "A failure answer is graded on the repair, not the wound. This one states the error in a single unguarded sentence, then spends most of its seconds on the correction: the same-day confession, the ten-minute takedown, the customer credit, and a checklist with a named owner. The result beat is deliberately unheroic — a renewal and zero repeats — because overclaiming redemption reads as denial. Resist the temptation to pick a failure too small to believe; interviewers discount fake flaws faster than real ones."
+        },
+        {
+          "title": "Failure stories that cost you the offer",
+          "body": "Some confessions are disqualifying, not charming. Never rehearse a failure that involves integrity (fudging a metric, hiding a defect from a customer), harassment, or a repeated pattern you never corrected — those tell the panel you are a risk, not a learner. Equally, a fake failure like \"I care too much\" or \"I am a perfectionist\" reads as evasion and invites a skeptical follow-up. Pick a real, bounded miss: a deadline you misjudged, a review you skipped, a tool you chose badly. The seniority of the miss should match the role — a first-week scheduling slip suits a graduate story, while an experienced hire should own a decision with budget or customers attached."
+        },
+        {
+          "title": "Borrow the postmortem frame for the Result beat",
+          "body": "Engineering teams write incident reviews with the same anatomy a good failure answer needs: what happened, what the blast radius was, what the root cause turned out to be, and which guardrail now exists that did not before. Telling your mistake in that order makes you sound like someone the panel can hand a production incident to. Close with the guardrail, not the guilt: \"the checklist step has an owner now\" beats \"I felt terrible for a week\". Guilt is not evidence; a changed process is."
+        },
+        {
+          "title": "Why this failure example admits a real cost",
+          "body": "A rehearsal answer that loses nothing rehearses nothing: under follow-up pressure it has nowhere to go. This script deliberately names a specific harm — a launch delayed and a colleague handed extra work — because the interviewer's real question is whether discomfort changes your behavior. Notice the shape the example keeps. The mistake is stated once, plainly, without self-punishment that invites reassurance. The repair is described in verbs: flagged, proposed, rebuilt, documented. The lasting change is a guardrail that exists outside your own good intentions, so the next interviewer can verify it rather than take it on faith. Copy that skeleton with your own incident, and the story will survive scrutiny."
         }
       ]
     },
     {
-      "id": "record-each-question",
-      "title": "Record all 8 questions in the studio",
-      "body": "Reading about answers builds the map; recording builds the reflex. The mock video interview studio on this site runs the full timed loop in your browser — question on screen, prep countdown, answer recording, replay, self-rating and a report — with no sign-up and nothing uploaded anywhere. Here is how to run all eight questions through it in one sitting.",
+      "id": "compression",
+      "title": "Compressing a Long Story to Fit the Clock: What to Cut and What to Keep",
+      "body": "Every story fits 90 seconds if you cut the right things, and what to cut is consistent across almost every draft: background goes, action stays. Your written first draft of any story will run two to three minutes; that is normal and it is what the compression pass is for. Apply the rules below to the draft on paper, then rehearse aloud against a clock until each beat lands inside its window without you counting seconds in your head.",
       "items": [
         {
-          "title": "Open the studio and choose your questions",
-          "body": "Open /mock-video-interview/. You can start with the default question set right away, but for this drill pick the custom question option and paste each of the eight questions above into the custom question box, one per line, in the order you want to face them — start with the ones that feel weakest while you still have energy for retakes."
+          "title": "Cut: backstory, org charts and how the team was formed",
+          "body": "The situation beat is two sentences, maximum. Before: \"Our company had been using the legacy CRM for six years, and when I joined the onboarding team in March, leadership had just approved a rebuild project with three workstreams.\" After: \"Last spring, on a four-person onboarding rebuild, our developer and I disagreed on the launch approach.\" Same information for the listener; eleven seconds saved."
         },
         {
-          "title": "Set the timing to prep 30 / answer 90",
-          "body": "Set preparation time to 30 seconds and answer time to 90 seconds, the budget the model answer above is built for. During prep the question card stays visible on screen while the countdown runs, so you can re-read the prompt as you choose your story — and recording starts the moment the phase flips to the answer timer, which is exactly the pressure you are rehearsing for."
+          "title": "Cut: second stories, extra characters and stacked numbers",
+          "body": "Two named roles at most — you and the one person or group the story turns on. Every additional colleague costs an introduction you cannot afford. One concrete number anchors a story; four numbers per sentence turn it into a report and eat the Action beat's seconds."
         },
         {
-          "title": "Run the round",
-          "body": "Answer each question in one take, out loud, at your normal pace. Do not restart a take to fix a stumble — the real round may not let you, and a take that survives one imperfect sentence is worth more practice than a perfect fourth attempt. Work through all eight before you review any of them; the fatigue at question six is part of what you are training."
-        }
-      ]
+          "title": "Keep: decisions, and say them in the first person",
+          "body": "Before: \"It was decided that a phased approach would be adopted, and communication was sent to stakeholders.\" After: \"I wrote a two-week plan, took it to our manager for a sanity check, and asked him to change anything unrealistic.\" Decisions are what make an action beat sound like a person rather than a process, and the passive voice is where personal credit goes to die."
+        },
+        {
+          "title": "Keep: the trade-off, because it is the proof",
+          "body": "Before: \"We shipped on time and everyone was happy.\" After: \"We shipped on the original date with manual steps that I personally covered for the first week — that was the cost, and it bought us the launch date.\" An answer that admits what the choice cost sounds true; one where everything worked sounds rehearsed."
+        },
+        {
+          "title": "Mark your breath points, then rehearse aloud",
+          "body": "Put a slash at the three places you will pause: end of situation, end of task, before the result. A marked pause reads as composure; an unmarked one arrives as you run out of air mid-sentence. Reading a draft in your head always runs fast — saying it runs true, and two aloud passes against a clock beat twenty silent ones."
+        },
+        {
+          "title": "The rule of one sentence per beat at the start",
+          "body": "When a story keeps overrunning, force the first two beats into one sentence each and forbid yourself any dates, org-chart details or product names inside them. Almost every overrun is bought in the setup: three sentences of who reported to whom, none of which the verdict depends on. A useful drill is to retell the story with the Action beat first — action, then situation, then result — and notice how little context you actually needed. Keep that stripped opening in the real answer and spend the reclaimed fifteen seconds on a second trade-off and a second number in the Result."
+        },
+        {
+          "title": "Compressing without losing the examiner's evidence",
+          "body": "Every cut should remove scenery, never proof. Before deleting anything, ask which sentences carry evidence an interviewer could write down — a number, a named trade-off, a decision you personally made — and protect those first. Atmosphere is the safe donor: weather, office layout, a character's backstory, the history of the project before you joined. One trick works almost every time: convert a chain of events into a single clause of consequence. Three sentences about how the requirements churned become one sentence — requirements moved twice in a month — which frees roughly eight seconds for the Action beat. Read the compressed draft aloud; if the pivot to what you did arrives later than the halfway mark, cut another layer of background."
+        },
+        "Procurement delay before: 'Our logistics vendor had customs problems at Rotterdam and several departments kept escalating to me every morning and I had to coordinate spreadsheets between shipping and warehouse managers.' After: 'When a customs hold stranded 14 pallets in Rotterdam with five days to a trade show, I compared air freight ($3,800) against a bonded warehouse transfer and partial advance shipment.' Trade-off named in eleven words: paying a $900 surcharge to fly the three demo-critical cartons while the remaining eleven pallets cleared customs overland. Keep the freight comparison; delete the spreadsheet complaint.",
+        "Laboratory contamination before: 'Our immunoassay plates were giving inconsistent absorbance readings across replicates and our principal investigator was worried about missing a grant submission deadline.' After: 'When replicate variance doubled the night before a grant figure lock, I isolated the cause to an uncalibrated pipette, re-ran one calibration plate and documented a two-person verification check.' The pipette diagnosis and variance numbers prove technical rigor; the atmospheric description of who felt worried adds nothing an interviewer can grade.",
+        "Hospitality short-staffing before: 'It was a holiday weekend and two banquet servers called out sick at the last minute so we were extremely short-handed and had a 200-guest corporate dinner starting.' After: 'With two servers out 45 minutes before a 200-guest dinner, I redeployed two bartenders to beverage service, pre-batched three signature drinks and staggered entrée firing by four minutes per table.' Guests never noticed a delay and the client rebooked; compressing the panic into one clause leaves forty seconds for the staffing math."
+      ],
+      "table": {
+        "caption": "Retire these phrases; say this instead",
+        "columns": [
+          "Phrase to retire",
+          "Why it wastes seconds",
+          "What to say instead"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "“At the end of the day, communication is key.”",
+              "A proverb with no scene behind it",
+              "“I asked him for a one-on-one before debating in the group thread.”"
+            ]
+          },
+          {
+            "cells": [
+              "“We utilized a collaborative approach.”",
+              "Abstractions for actions you did",
+              "“I wrote the migration script; she shipped the webhook.”"
+            ]
+          },
+          {
+            "cells": [
+              "“There were various stakeholders involved.”",
+              "Hides who you actually persuaded",
+              "“I took the plan to our manager, then back to him with her sign-off.”"
+            ]
+          },
+          {
+            "cells": [
+              "“It was a great learning experience.”",
+              "A result that proves nothing",
+              "“The checklist caught two real dependency gaps the next year.”"
+            ]
+          },
+          {
+            "cells": [
+              "“Long story short…”",
+              "Announces the trimming you should have done silently",
+              "Open at the scene: “Last spring, during launch week…”"
+            ]
+          },
+          {
+            "cells": [
+              "“I'm a perfectionist, so…”",
+              "A virtue dressed as a flaw",
+              "“I scheduled the cut-over without confirming the old jobs had moved.”"
+            ]
+          },
+          {
+            "cells": [
+              "“At my previous company, in that role…”",
+              "“Last spring, during launch week…” — start inside the scene."
+            ]
+          },
+          {
+            "cells": [
+              "“We utilized a collaborative approach.”",
+              "“I asked her to walk me through her timeline.”"
+            ]
+          },
+          {
+            "cells": [
+              "“There were various stakeholders involved.”",
+              "“I took the plan to our manager, then back to the design lead.”"
+            ]
+          },
+          {
+            "cells": [
+              "“It was a great learning experience.”",
+              "“The checklist has caught two dependency gaps since.”"
+            ]
+          },
+          {
+            "cells": [
+              "“Long story short, it worked out.”",
+              "Give the actual number: “setup dropped from two hours to four minutes.”"
+            ]
+          },
+          {
+            "cells": [
+              "“As I mentioned earlier…”",
+              "Cut the callback entirely; the listener remembers more than you think."
+            ]
+          },
+          {
+            "cells": [
+              "“I'm a bit of a perfectionist.”",
+              "Name the real trade-off you made and what it cost."
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "replay-and-self-review",
-      "title": "Replay, rate and export",
-      "body": "The review pass is where takes become answers. After the round, replay each recording and judge it against the same four beats you just studied, using what the studio reports rather than what you remember feeling.",
+      "id": "practice-studio",
+      "title": "Practice It in the Timed Studio: Pick a Prompt, Time, Replay and Rate with STAR",
+      "body": "Everything above becomes durable only when you say it aloud against a clock. In the [mock video interview studio](/mock-video-interview/), you can rehearse any of the ten questions above with camera recording, a preparation countdown, an answer countdown, playback, retakes and a four-part STAR self-rating — all on your own device, with no recording uploaded.",
+      "steps": [
+        {
+          "title": "Pick your prompt",
+          "body": "Open /mock-video-interview/ and choose a quick one-question run or a three-question set, or paste your own prompts — the ten questions above are a ready-made custom set, one per line, weakest topics first while you still have energy for retakes."
+        },
+        {
+          "title": "Face the countdowns",
+          "body": "Set prep time and answer time yourself — 30 seconds of prep and 90 of answer match the budget on this page. The question card stays visible through prep, and recording starts the moment the phase flips to the answer clock, which is exactly the pressure you are rehearsing."
+        },
+        {
+          "title": "Record with your camera",
+          "body": "Answer in one take, out loud, at your normal pace. Do not restart to fix a stumble — a take that survives one imperfect sentence is worth more practice than a perfect fourth attempt, and the real round may not let you try again."
+        },
+        {
+          "title": "Replay, retake or rate",
+          "body": "Play each recording back, retake it if the take missed its shape entirely, then rate your own answer on the four STAR sliders. Compare the reported durations against the 15 / 10 / 40 / 25 budget: a take that never reached the result is a structure problem — shorten the situation and task, not the whole answer."
+        },
+        {
+          "title": "Export the report",
+          "body": "Download the plain-text report, which carries your prompts, the recorded timings and your STAR self-ratings, and keep it next to your written drafts so the next session starts from evidence rather than memory."
+        },
+        {
+          "title": "Decide the retake rule before you press record",
+          "body": "Two takes per question, no third. The first take is for discovery — you learn where you stall and overrun; the second is for the fix. Unlimited retakes teach polish without honesty, and polish is not what the clock is testing. When the second take finishes, rate it immediately, before your memory of the delivery fades into a flattering blur."
+        },
+        {
+          "title": "Log the two misses worth fixing next",
+          "body": "After each session, write down the single beat that overran and the single sentence that came out vague. Two lines per session, nothing more. A log of six sessions shows you a pattern — usually an Action beat that swallows the Result — and that pattern is what your next rehearsal should attack, not the whole answer again."
+        },
+        {
+          "title": "Fix a retake budget before you press record",
+          "body": "Decide — three takes per question, then move on — and honour it. Unlimited retakes teach polishing, not performing; a capped set teaches recovery, which is what a real interviewer sees when you stumble."
+        },
+        {
+          "title": "Keep a misses log between sessions",
+          "body": "After each session, write the two beats that broke: the Task that drifted into team history, the Result that trailed off. Next session, rehearse only those beats. Ten focused minutes beat an hour of full runs."
+        }
+      ],
       "items": [
         {
-          "title": "Check STAR coverage against the reported times",
-          "body": "Play each take back and confirm all four beats arrived before the clock. The tool reports the exact prep and answer durations it recorded, so compare what you planned — 15 / 10 / 40 / 25 — against what actually happened. A take that never reached the result is the single most common miss, and it is a structure problem, not a speed problem: shorten the situation and the task, not the whole answer."
+          "title": "1. Pick a prompt",
+          "body": "Open the question-set menu in the studio and choose General, Engineering or another built-in set, then step through until one of the ten behavioral questions appears. To drill a specific story, choose the Custom question option and type one prompt into the custom question field, for example “Tell me about a time you disagreed with a teammate about a deadline.” Commit to that prompt for the whole round so you practise structuring on demand, not picking the easiest story after seeing the clock."
         },
         {
-          "title": "Rate each beat with the four STAR sliders",
-          "body": "The studio gives you a slider for each of the four STAR beats. Score honestly: a situation that ran three sentences is not a five, and an action beat that described the team rather than you is not one either. The gap between sliders is the useful signal — a strong action score beside a weak result score means you know what you did but not what it achieved, which is a fixable ending."
+          "title": "2. Set prep and answer countdowns",
+          "body": "Type the preparation budget into the Prep seconds field and the answer budget into the Answer seconds field (both accept 0 to 300 seconds). For question-only drills, try 30 seconds of preparation and 90 seconds of answering; to train tighter economy, drop the answer limit to 75 seconds for one round and notice which beat you protect. When you want to rehearse spontaneous delivery, skip preparation or set prep to zero and begin speaking as soon as the question lands."
         },
         {
-          "title": "Export the report and avoid the three scoring mistakes",
-          "body": "Export the plain-text report, which carries your self-ratings stamped with the per-answer durations, and keep it next to your written drafts. As you review, watch for the mistakes that cost the most marks with a human reviewer: no result at all, a situation that rambles past its two sentences, and a take that is obviously being read from a script — flat delivery is audible, and it is why the compression rules end with rehearsing aloud rather than memorizing."
+          "title": "3. Record the take on camera",
+          "body": "Choose camera recording and allow camera and microphone access when the browser asks once. Sit so your face is lit from the front, put your keyword card just beside the lens, and press start once preparation ends. Speak to the lens as if it were the interviewer's eyes, and stop cleanly on your Result sentence rather than adding a trailing summary. If a browser or camera error interrupts you, switch to the studio's text practice mode to keep rehearsing the structure without losing the round."
+        },
+        {
+          "title": "4. Replay, rate and retake",
+          "body": "When the answer timer ends, watch the playback once before you touch anything else. Judge delivery first — eye line, pace, filler words — and content second. Then score each STAR beat with its rating dropdown using the studio's four levels: Not yet, Partly, Mostly or Clearly. Use Retake to clear the previous take and record a fresh attempt with only one specific change, such as shortening Situation to one sentence or naming a quantified Result."
+        },
+        {
+          "title": "5. Export a session log you can learn from",
+          "body": "After each rated take, download the TXT report from the studio. It saves the question, the timings you actually used, your four STAR self-ratings and any text-practice answer in a plain file on your device (video downloads are saved separately from the playback panel). Across a week, that log shows which beat you most often rate Partly or Not yet — usually Action or Result — so the next practice session targets your real bottleneck instead of re-recording your favourite opening."
         }
       ]
     },
     {
-      "id": "no-camera-and-no-scoring",
-      "title": "No camera, and no score — the honest limits",
-      "body": "Two things about this loop should be said plainly, because both are load-bearing. First, if your browser denies camera permission or your device has no camera at all, the studio does not stop: the same countdown runs in timed text mode, so you still get the prep-and-answer clock, the pacing pressure and the report, and the loop completes either way. Second, nothing scores your answer. There is no AI assessment, no transcript, no automated score anywhere in the report — what you get is your own STAR self-rating alongside the recorded timings, and that is a feature rather than a gap: the judgement you practice making here, about whether your result beat landed, is close to the judgement an interviewer makes. A machine's number would teach you to chase the number; your own rating teaches you to hear your answer."
+      "id": "troubleshooting",
+      "title": "Troubleshooting: Vague Answers, Running Out of Time Before the Result, and Camera Errors",
+      "body": "Three failure patterns account for most bad timed answers, and each has a specific fix. They are also the honest limits of practicing alone: nothing here scores you automatically, and no substitute exists for hearing your own recording. The table below maps the three failures candidates hit most often in a timed run to their usual causes and the first fix worth trying tonight.",
+      "items": [
+        {
+          "title": "The vague answer",
+          "body": "Symptom: the replay is all \"we\" and general habits — \"we usually handled this by...\" — with no scene. Fix: force the first sentence to name a time, a place and a number before anything else. If your situation beat cannot answer \"when, where, how many,\" the answer is a philosophy, not a story, and interviewers discount philosophies because they cannot be verified."
+        },
+        {
+          "title": "Running out of time before the result",
+          "body": "Symptom: the clock dies mid-action beat and the outcome never arrives — the most common miss by far. Fix: it is a structure problem, not a speed problem. Cut the situation to two sentences and the task to one, and write the result beat first so it is protected. If the result still does not fit, the story has two climaxes; keep the first and cut the second."
+        },
+        {
+          "title": "Camera and microphone errors",
+          "body": "If the browser denies camera permission, check the site settings in your browser's address bar and reload. If your device has no camera, or the permission never arrives, the studio does not stop: the same prep and answer countdowns run in timed text mode, so you still get the clock, the pacing pressure and the report, and the loop completes either way."
+        },
+        {
+          "title": "The honest limitations",
+          "body": "Nothing on this page or in the studio scores your answer — there is no AI assessment, no transcript and no automated score anywhere in the report. What you get is your own STAR self-rating beside the recorded timings, and that is deliberate: the judgment you practice making here, about whether your result beat landed, is close to the judgment an interviewer makes. A machine's number would teach you to chase the number; your own rating teaches you to hear your answer. Deliver your practice at a measured pace — the word-to-time estimates on this page assume about 140 words per minute, and rushing distorts them."
+        },
+        {
+          "title": "The flat, read-aloud delivery",
+          "body": "An answer memorized word for word tends to come out in a monotone, because recall crowds out emphasis. Fix it by memorizing structure, not sentences: know the four beats and the numbers inside them, and let the phrasing improvise around them. Record one take speaking only from the beat names, then compare it with your scripted take — the improvised one is usually slower, warmer and better. If a specific sentence keeps collapsing, shorten it; a sentence you cannot say smoothly under pressure is a sentence you will not say at all."
+        },
+        {
+          "title": "A flat, read-aloud delivery",
+          "body": "A memorised script sounds memorised: even pitch, no emphasis, eyes fixed. Do not memorise — memorise only the four beat titles and your opening sentence, and let the rest be improvised inside the structure. Emphasis follows the verbs: say “I negotiated the cutoff” with weight on negotiated, and the sentence performs itself."
+        },
+        {
+          "title": "The answer that ends a beat early",
+          "body": "If you finish at seventy seconds with no Result, do not pad the Action with detail the listener does not need — spend the remaining seconds on the second half of the Result: what you changed permanently, and where the same approach ran again. A measured ending beats a stuffed one."
+        },
+        {
+          "title": "Limits worth knowing before you rely on the studio",
+          "body": "The timed studio records in the browser, so its behaviour follows your device: some corporate laptops block camera access for privacy, older browsers may not support the recorder at all, and a flaky connection can drop a take that was never uploaded anywhere — recordings stay on your machine unless you export the report. If recording fails twice, switch to the text-practice mode, which times the same prompts with a countdown and no camera, and come back to video on a network you trust. None of these limits change the method: the beat budget, the compression rules and the self-rating all work identically on paper."
+        },
+        {
+          "title": "The answer is still vague after you have rehearsed",
+          "body": "Vagueness is almost always missing nouns, not missing structure. If a run-through leaves the interviewer saying \"give me an example\", check what your script actually names. A vague answer speaks of stakeholders, challenges and improvements; a concrete one names Nadia, the checkout flow, the March release and the four hours you gave back. Run the diagnostic in reverse: play your recording back and write down every noun you hear. Fewer than eight proper or specific nouns in ninety seconds predicts a vague answer. Replace generic words with the real ones — the team with its two names, the process with its actual step, the improvement with its measured size — and the vagueness disappears without restructuring anything."
+        },
+        {
+          "title": "The studio cannot access your microphone in a corporate browser",
+          "body": "Managed laptops often ship a policy that blocks camera and microphone permission prompts for new sites, and no in-page button can lift that. You can confirm the cause quickly: open the browser's site-settings panel (the lock or sliders icon beside the address) and look for a line saying the setting is managed or locked. If it is locked, the timed studio still works as a pure timing trainer — the prep and answer countdowns, the beat clock and the STAR self-rating all run without any recording — while the audio lands only on your side. For a full recorded rehearsal, switch to a personal profile or a different browser on the same machine. If permissions appear granted but the meter stays flat, close the conferencing app that is holding the device and reload."
+        }
+      ],
+      "table": {
+        "caption": "Timed-answer symptoms, causes and first fixes",
+        "columns": [
+          "Symptom in the recording",
+          "Usual cause",
+          "First fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Answer ends without a number",
+              "Result beat never planned, only hoped for",
+              "Write the closing sentence first, then build the story toward it"
+            ]
+          },
+          {
+            "cells": [
+              "Vague verbs throughout",
+              "Action written as \"we\" with no personal verb",
+              "Rewrite each Action clause with I led, I drafted, I negotiated"
+            ]
+          },
+          {
+            "cells": [
+              "Clock expires mid-Action",
+              "Situation and Task ate the first 40 seconds",
+              "Cap each opening beat at one sentence and rehearse with a visible timer"
+            ]
+          },
+          {
+            "cells": [
+              "Camera or microphone blank",
+              "Browser holding an old permission or another app using the device",
+              "Re-grant permission in site settings, close the other app, reload before the take"
+            ]
+          },
+          {
+            "cells": [
+              "Flat, memorised delivery",
+              "Script learned word for word instead of beat by beat",
+              "Rehearse from four cue words only and let the wording vary each take"
+            ]
+          },
+          [
+            "Camera works in another browser tab but black here",
+            "The OS or another application holds an exclusive camera handle, or site-level permission was blocked once and remembered.",
+            "Quit the app holding the webcam, open browser site settings for the studio URL, set Camera and Microphone to Allow, then reload and click Start once."
+          ],
+          [
+            "Bluetooth headset makes voice sound distant or robotic",
+            "Recording audio switches many headsets into hands-free telephony bandwidth (mono narrowband), degrading speech quality.",
+            "Disconnect Bluetooth and use the laptop's built-in microphone for one practice run to hear whether profile compression is the culprit."
+          ],
+          [
+            "Countdown runs but video file is tiny or silent",
+            "Browser paused background media encoding or microphone track ended when a USB device reconnected mid-take.",
+            "Stay on the recording tab without switching windows, avoid unplugging peripherals mid-answer, and check playback sound before deleting any retake."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "keep-practicing",
+      "title": "Keep Practicing: Mock Interviews and One-Way Format Notes",
+      "body": [
+        "You do not need fifty stories to handle behavioral interview questions STAR interviewers ask; you need six to eight flexible ones that you can deliver cleanly and adapt without losing honesty. Choose a small portfolio spanning conflict, failure, leadership, tight deadlines, changing requirements, persuading a sceptical colleague and a project you are proud of. Give each story a short label, keep it in a notes file with the four beats and its metric, and rehearse it until you can compress or expand it without losing the Result.",
+        "Take the ten questions on this page into the [mock video interview studio](/mock-video-interview/): pick a prompt, set the preparation and answer countdowns, record, rate with STAR and download your report. Review the recording with sound on, then once on mute to check eye line and posture, and share the exported TXT report with a mentor when you want feedback on your self-ratings. Two focused runs with one deliberate change per retake teach you more than ten unreviewed takes in a row.",
+        "For recorded-platform rules, prompt windows and submission formats, see the [one-way video interview guide](/one-way-video-interview/) — those platform specifics are covered there and not repeated here. Your next best action is simple: pick one question from the ten-question table above, write your four beats in plain words, and [start a timed mock video interview](/mock-video-interview/) while the structure is still fresh."
+      ],
+      "items": [
+        {
+          "title": "Practice in the mock video interview studio",
+          "body": "The studio at /mock-video-interview/ is where every drill on this page becomes a take: pick your prompts, face the countdowns, record with your camera, replay, rate yourself with STAR and export the report. One sitting of all ten questions takes under half an hour and is worth more than another hour of reading. Aim for six to eight stories in the bank: enough that no single anecdote has to serve every question, few enough that each one is rehearsed to the second."
+        },
+        {
+          "title": "A note on the one-way format",
+          "body": "If your interview is recorded rather than spoken live — answers submitted to a camera with no interviewer present — the same stories and the same 90-second budget apply. The one-way video interview page covers what changes in that format, from the single-take pressure to the tech setup, and is worth reading once before such a round."
+        },
+        {
+          "title": "A simple weekly rhythm that keeps answers fresh",
+          "body": "Rehearsed answers rot into recitation around the third week, so rotation matters more than volume. A workable rhythm: one new story drafted and timed on Monday, two old stories re-told cold on Wednesday against the beat clock, and one full mock run on Friday with playback and self-rating. Retell old answers from the beats, never from the script — the wording should drift a little each time, because drift proves you own the structure rather than the sentences. By the third week you want a stable bank of six or seven stories that each map cleanly onto several of the ten question families above, so a surprise question only needs re-routing, not composition from scratch."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "How many stories do I need for a behavioral round?",
-      "answer": "Eight well-chosen stories — one per question above — cover most behavioral rounds, and many stories can flex between questions: a leadership story often contains a usable pressure beat. Build one story per question first, then look for overlaps rather than writing sixteen separate answers."
+      "answer": "Ten well-chosen stories — one per question above — cover most behavioral rounds, and many stories flex between questions: a leadership story often contains a usable pressure or conflict beat. Build one story per question first, then look for overlaps rather than writing twenty separate answers."
     },
     {
       "question": "What if my real interview allows a different answer length than 90 seconds?",
-      "answer": "Keep the same proportional split — roughly one-sixth situation, one-ninth task, just under half action, the remainder result — and scale the budgets to your cap. The compression rules and the structure do not change with the clock; only the seconds per beat do."
+      "answer": "Keep the same proportional split — roughly one-sixth situation, one-ninth task, just under half action, the remainder result — and scale the windows to your cap. The compression rules and the beat order do not change with the clock; only the seconds per beat do."
     },
     {
-      "question": "Can I use the same practice loop for a one-way recorded interview?",
-      "answer": "Yes — the timed prep-and-answer structure in the studio mirrors how a one-way video interview works, so the takes you record here transfer directly. The one-way format page explains what changes when the answers are submitted rather than spoken live."
+      "question": "How do I know if my answer actually fits 90 seconds?",
+      "answer": "Count the words and divide by roughly 2.3 — a measured 140 words per minute. The editable worked examples on this page have a check button that does this for you: paste or write your script, run the check, and it tells you whether you are inside the budget, over it or with room to spare."
+    },
+    {
+      "question": "Should I memorize my STAR answers word for word?",
+      "answer": "No — memorized answers sound read, and flat delivery is audible on camera. Memorize the four beats and the first sentence of each, rehearse aloud against a clock until the shape is automatic, and let the wording vary every time. The compression rules end with rehearsing aloud rather than memorizing for exactly this reason."
+    },
+    {
+      "question": "Can I practice without a camera?",
+      "answer": "Yes. When camera permission is denied or the device has none, the studio's timed text mode runs the same prep and answer countdowns, so you still practice the pacing and the four-beat shape and still get the report. Record with a camera when you can — hearing your own delivery is part of the training — but never let a missing camera cancel a session."
+    },
+    {
+      "question": "How do I choose which real story fits which question?",
+      "answer": "Build a small inventory first: list six to eight episodes from your work where something was at stake and you personally acted. Most episodes flex across several questions — a conflict story also answers a teamwork or a persuasion question with the emphasis moved. When a prompt arrives, pick the episode whose Action beat is strongest, not the one whose Situation sounds most impressive; the clock rewards the middle beats."
+    },
+    {
+      "question": "Does the STAR shape survive follow-up questions?",
+      "answer": "It survives, because follow-ups drill into the beats you already named. If your Result cites a number, expect a question about how you measured it; if your Action mentions a trade-off, expect a question about the road not taken. Keep your supporting detail in reserve rather than cramming it into the first answer — a 90-second answer that leaves obvious questions unanswered invites the follow-up, and a follow-up you can answer with specifics is where credibility is actually won."
+    },
+    {
+      "question": "What pace should I speak at?",
+      "answer": "About 140 words per minute is a working estimate: fast enough to sound fluent, slow enough to be transcribed. Nervous speakers drift toward 170, which outruns the clock and blurs consonants. The check box on this page estimates your time from word count, and the studio's countdown measures the reality; if the two disagree by more than ten seconds, your delivery is faster than your draft assumes, and breathing at the beat hinges is the cheapest fix."
+    },
+    {
+      "question": "How do I match my real stories to these questions?",
+      "answer": "Build a small inventory first: six to eight scenes from your actual work, each summarised in one line with its outcome. Most scenes flex across three of the ten questions — a conflict scene also answers the persuasion question if the disagreement was resolved with evidence, and the deadline question if the pressure came from a date. Map each scene to its two strongest questions and rehearse the hinges between them, not ten separate stories."
+    },
+    {
+      "question": "Does the STAR shape survive follow-up questions?",
+      "answer": "Yes — that is its second job. A complete answer with a named constraint, first-person verbs and a measured outcome gives the interviewer four clean directions to probe, and you already hold the detail for each: the stakeholder's objection, the number, the trade-off, the habit that changed. Vague answers are the ones that collapse under a follow-up, because there is nothing underneath to drill into."
+    },
+    {
+      "question": "What pace should I speak at in the studio?",
+      "answer": "Around 140 words per minute, which is slightly slower than conversation. Breathless delivery reads as nerves; measured delivery reads as command. The word counter in the worked examples assumes that pace, so if your checked script lands near 140 words it will usually fit the 90-second budget — but time yourself once, because personal pace varies by ten or fifteen percent either way."
+    },
+    {
+      "question": "Should the numbers in my Result be exact if I cannot recall them precisely?",
+      "answer": "Use honest ranges rather than invented precision: “about forty percent”, “roughly two days saved per week”. Interviewers trust a range delivered without hesitation far more than a decimal you visibly reconstruct, and a range still beats the vague outcome — “it went much better” — that no follow-up can pin down."
+    },
+    {
+      "question": "How many STAR stories should I prepare before an interview?",
+      "answer": "Six to eight is the working number. Most question lists — including the ten above — map onto that many real experiences: one conflict, one failure, one leadership scene, one initiative, one deadline squeeze, one persuasion win, plus a spare. Each story should flex to at least two questions, so a single launch-miss can answer both the failure prompt and the deadline prompt by shifting which beat you expand. If you arrive with only two polished stories, you will either repeat yourself audibly or drift into vagueness on the third question."
+    },
+    {
+      "question": "Does STAR still work when the interviewer asks follow-up questions?",
+      "answer": "Yes, and follow-ups are where the structure pays off. A well-built answer survives drilling because each beat is a compartment: if the panel probes the Action, you already know the trade-offs you cut; if it probes the Result, you know the number and its caveats. The failure mode is a story assembled from impressions rather than beats — under probing it collapses into \"I guess we all worked hard on it\". Expect at least one \"what would you do differently now\" follow-up and have a sentence ready that names a real limitation, not a humble-brag."
+    },
+    {
+      "question": "My story has no impressive numbers. What should the Result beat hold?",
+      "answer": "Numbers are the strongest close, but they are not the only evidence of a result. A verdict from a named person (the manager adopted the rota, the customer renewed), a durable artifact (the checklist the team still uses), or a comparative (support tickets on that flow dropped to zero for the quarter) all land. If you genuinely lack measurement, estimate honestly and label the estimate — \"roughly a third of the manual steps disappeared\" — rather than inventing precision. What kills a Result is not the absence of digits but the absence of change: something must be different in the world because you acted."
+    },
+    {
+      "question": "Should my answers change for a phone screen instead of a video interview?",
+      "answer": "The structure stays; the delivery shifts. On the phone the interviewer cannot see you glance at notes, so keep cue cards with four words per beat beside you, and slow down — without eye contact, listeners track spoken structure less easily, so signpost seams slightly more explicitly. On video, the clock discipline matters more because recordings and one-way formats cut you off at the limit. Both settings reward the same preparation: beats rehearsed to fit ninety seconds with room to stop cleanly."
+    },
+    {
+      "question": "Is it obvious if I reuse the same story for two different questions in one interview?",
+      "answer": "It is obvious to yourself first, so manage it out loud if it happens: \"I will use a different example for this one\" buys goodwill and forces you to reach for a second story — which is exactly why the story bank needs six to eight entries. If you must return to the same experience because it is genuinely your best evidence, compress the shared beats to a clause (\"in that same launch I mentioned\") and expand only the beat the new question asks about. Panels forgive a reused story clearly re-angled; they notice a rehearsed answer played twice unchanged."
+    },
+    {
+      "question": "How many STAR stories do I actually need prepared?",
+      "answer": "Six or seven covers the ten question families above, because one story legitimately serves several questions: a deadline slip is a pressure story, a responsibility story and a feedback story depending on which beat you foreground. Prepare each story once, then practice re-aiming it — changing which beat you expand and which you compress. Ten shallow stories rehearsed once lose to seven solid ones retold until the beats are automatic."
+    },
+    {
+      "question": "What pace should I speak at for a 90-second answer?",
+      "answer": "A calm 125 to 140 words per minute — roughly the pace of a person explaining, not presenting. Faster reading packs more words in but costs you the pauses that mark beat boundaries, which are worth more than the extra content. If your rehearsal recording consistently runs over, cut material rather than speeding up; interviewers remember a breathless answer as nervous, whatever it contained."
+    },
+    {
+      "question": "Is it obvious if my story was rehearsed?",
+      "answer": "Rehearsed structure is not what gives it away — rehearsed sentences are. Interviewers hear memorisation when the wording never varies under follow-up: ask \"what would you do differently?\" and the candidate restarts the same paragraph. Rehearse the beats and hinges, then let the sentences re-form each time you tell the story. The structure should be fixed; the phrasing should be alive."
+    },
+    {
+      "question": "Can I use STAR answers in written applications, not only live interviews?",
+      "answer": "Yes, and the proportions carry over. A written STAR answer of roughly 150 words mirrors a 60-second spoken answer: one sentence of situation, one of task, most of the paragraph on action, and a closing sentence with the measurable result. Trim adjectives rather than facts, and keep the numbers, because a screener scanning 200 applications looks for figures and named tools, not storytelling."
+    },
+    {
+      "question": "What if my best example is confidential or under NDA?",
+      "answer": "Describe the shape of the work without the protected details. Name the industry segment, team size and your own responsibility, then give the result as a percentage or a direction, for example revenue, cycle time or defect rate moved by some amount. Interviewers rarely need the client name; they need to see that you personally decided, built or repaired something and can quantify what changed afterwards."
+    },
+    {
+      "question": "How do I know when an answer is ready to stop rehearsing?",
+      "answer": "Record the same answer three days in a row in the studio and compare the reports. When the word count settles near 190 to 210, the result lands inside the final twelve seconds, and your self-rating gives Action and Result the top marks without hesitation pauses, the answer is memorized enough. Rehearse a different question next; over-rehearsed answers start sounding recited, and interviewers notice delivery that never varies from a script."
     }
   ]
 }
