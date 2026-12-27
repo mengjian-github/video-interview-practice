@@ -508,6 +508,11 @@ export async function handleApi(request, env, ctx) {
         // Fallback for direct reachability; revokes the shipsite_sessions row
         // and clears both platform cookies. The mount answers it first.
         return authLogout(request, env);
+      case "/api/auth/config":
+        // Fallback for environments without the sign-in bridge bindings
+        // (the kit's mount answers first where they exist): a valid config
+        // that keeps the header's Sign in control rendered, disabled.
+        return json({ sign_in_ready: false, unified_broker: false }, 200);
       case "/api/pay/checkout":
         return payCheckout(request, env);
       case "/api/pay/return":
