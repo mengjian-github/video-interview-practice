@@ -1,6 +1,6 @@
 {
-  "title": "Video Interview Practice — Free Browser Mock Studio",
-  "description": "Practise video interview questions on camera for free: timed prep and answer countdowns, recording playback, retakes, and a downloadable STAR report.",
+  "title": "Video Interview Practice — Free Timed Mock Interview Studio",
+  "description": "Free video interview practice in your browser: timed 30s prep and 90s answer countdowns, camera recording, retakes and a downloadable STAR report. No sign-up.",
   "h1": "Video Interview Practice",
   "heroText": "A free mock interview studio that runs in your browser: pick a question, answer on camera, then watch the take and download the playable file. Nothing is recorded anywhere but your own device, and no account is needed to practise.",
   "ctas": [
@@ -161,7 +161,7 @@
     {
       "id": "questions-by-role",
       "title": "Question sets by role and competency, expanded",
-      "body": "The studio ships with six built-in sets plus a custom box. Each set draws real interview questions for its audience, and any question from any set can be answered with the same prep-and-answer loop. This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a timer, and work through the set in order or jump around.",
+      "body": "The studio ships with six built-in sets plus a custom box. Each set draws real interview questions for its audience, and any question from any set can be answered with the same prep-and-answer loop. This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a timer, and work through the set in order or jump around. Prefer a guided room? Open the dedicated [free mock video interview practice](/mock-video-interview/) page for the same studio with a worked script.",
       "table": {
         "caption": "Built-in question sets and who each one is for",
         "columns": ["Set", "What it drills", "Example question from the set"],
