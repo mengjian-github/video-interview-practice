@@ -98,7 +98,7 @@ const PLAN_LIMITS = {
   free: { saved_sets: 0, history_months: 0 },
   "pro": { saved_sets: 20, history_months: 12 },
   "pro-annual": { saved_sets: 20, history_months: 12 },
-  "prep-pass": { saved_sets: 20, history_months: 3 },
+  "prep-pass": { saved_sets: 20, history_months: 1 },
 };
 
 // The plans the pricing page sells, at exactly the prices the page states.
