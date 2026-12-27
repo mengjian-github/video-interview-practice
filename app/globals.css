@@ -1311,3 +1311,24 @@ a:hover {
   [data-capability="mock-interview-studio"] :is(.capability-actions .tool-start, .tool-replay .btn, .tool-export .btn, .tool-review-actions .btn) { width: 100%; flex-basis: 100%; white-space: normal; }
   [data-capability="mock-interview-studio"] .tool-timings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Layout and interaction for the shared site navigation. */
+.vip-wide-profile [data-shipsite-account="signed-in"] { background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); border-radius:999px; }
+.vip-header .vip-mobile-nav [data-shipsite-account] { min-width:0; grid-template-columns:minmax(0,1fr); box-sizing:border-box; }
+.vip-header .vip-mobile-nav [data-shipsite-account="signed-in"] { padding:8px; border-radius:var(--radius,12px); margin-block-start:8px; background:var(--background,var(--surface,Canvas)); color:var(--text,CanvasText); }
+.vip-header .vip-mobile-nav [data-shipsite-account] > * { min-width:0; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal; }
+.vip-header .vip-mobile-nav [data-shipsite-account] a { min-block-size:44px; }
+.vip-header .vip-mobile-nav { max-block-size:calc(100dvh - 88px); overflow-y:auto; overscroll-behavior:contain; }
+.vip-header .vip-wide-profile { display:flex; }
+.vip-header [data-shipsite-account] :is(a,button) { box-sizing:border-box; }
+.vip-header .vip-mobile-nav { grid-template-columns:minmax(0,1fr); }
+.vip-header .vip-nav-menu { left:auto; right:0; }
+.vip-header .vip-nav-group .vip-nav-menu a[aria-current="page"] { color:var(--color-ink); }
+@media(min-width:1001px) { .vip-header .vip-menu-button, .vip-header .vip-mobile-nav { display:none; } }
+@media(max-width:1000px) {
+  .vip-header .vip-nav, .vip-header .vip-wide-profile { display:none; }
+  .vip-header .vip-header-bar { flex-wrap:nowrap; column-gap:12px; }
+  .vip-header .vip-brand { min-width:0; }
+  .vip-header .vip-brand span { white-space:normal; text-wrap:balance; }
+  .vip-header .vip-header-end { margin-left:auto; flex:none; }
+}
