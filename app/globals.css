@@ -28,6 +28,7 @@
   --radius-s: 6px;
   --radius-m: 10px;
   --radius-l: 16px;
+  --radius-control: 10px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -126,7 +127,7 @@ a:hover {
   gap: var(--space-2);
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-size: 16px;
@@ -1127,6 +1128,9 @@ a:hover {
   background: var(--accent);
   color: var(--color-on-accent);
 }
+/* One button system site-wide: primary fill, secondary outline, quiet — all at
+   the same control radius, including the plan period toggle's options. */
+.ss-plan-periods > label { border-radius: var(--radius-control); }
 .vip-contact-form [data-shipsite-status] {
   min-height: 1.4rem;
   font-size: 0.95rem;

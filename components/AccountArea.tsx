@@ -122,6 +122,7 @@ export function useAccount(): Account {
 }
 
 export type AccountAreaLabels = {
+  restore: string; restoreDone: string; restoreFailed: string;
   google: string; email: string; emailLink: string; sent: string; retry: string; close: string;
   signIn: string;
   retrySignIn?: string;
@@ -138,6 +139,7 @@ export type AccountAreaLabels = {
 const ENGLISH: AccountAreaLabels = {
   google:"Continue with Google", email:"Email", emailLink:"Send sign-in link", sent:"Check your inbox for a sign-in link.", retry:"Could not send the link. Try again.", close:"Close",
   signIn: "Sign in", retrySignIn: "Retry sign-in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  restore: "Restore purchase", restoreDone: "Purchase restored", restoreFailed: "Could not restore. Try again.",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -293,6 +295,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreNote, setRestoreNote] = useState<string | null>(null);
   const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
@@ -306,6 +310,30 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  /** Guest sales: the signed-in visitor matches their paid email to this verified session server-side (POST /api/pay/restore). */
+  const restore = useCallback(async () => {
+    setRestoring(true);
+    try {
+      const response = await fetch("/api/pay/restore", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } });
+      if (!response.ok) throw new Error(`restore ${response.status}`);
+      await response.body?.cancel();
+      setRestoreNote(words.restoreDone);
+      await refreshAccount();
+    } catch {
+      setRestoreNote(words.restoreFailed);
+    } finally {
+      setRestoring(false);
+    }
+  }, [words.restoreDone, words.restoreFailed]);
+  // Returning from sign-in with ?restore=1: finish the restore once, then clean the address.
+  useEffect(() => {
+    if (account.status !== "signed-in") return;
+    if (!new URLSearchParams(window.location.search).has("restore")) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("restore");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    void restore();
+  }, [account.status, restore]);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
@@ -321,6 +349,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
             <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
           </>
         ) : <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{account.status === "signed-out" && account.options?.google ? words.google : words.signIn}</a>}
+        {account.status === "signed-out" && account.signInReady
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here + (here.includes("?") ? "&" : "?") + "restore=1")}`} data-shipsite-restore-purchase="true" onClick={loginStarted} style={look.item}>{words.restore}</a>
+          : null}
       </div>
     );
   }
@@ -333,6 +364,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      <button type="button" data-shipsite-restore-purchase="true" disabled={restoring} aria-busy={restoring}
+        onClick={() => void restore()} style={look.item}>{restoreNote ?? words.restore}</button>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

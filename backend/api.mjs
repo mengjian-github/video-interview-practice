@@ -7,7 +7,7 @@
 // The Shipsite relay probe is implemented in ./relay.mjs and reached at
 // /api/pay/relay; it verifies its own raw body and never touches the DB.
 
-import { fulfillStripeEvent, isLiveMode } from "./payments.mjs";
+import { fulfillStripeEvent, isLiveMode, restorePaidOrdersForEmail } from "./payments.mjs";
 //
 // Degraded mode, per backend-contract.md: without GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET the sign-in routes answer the contract's declared
@@ -342,14 +342,18 @@ async function payRelay(request, env) {
 }
 
 async function payPlan(request, env) {
+  // A cookie-free visitor sees only the free plan and the public limits:
+  // buyer identity and private grants stay behind verification.
   const session = await currentSession(env, request);
-  const active = await activePlan(env, session);
+  const authed = Boolean(session);
+  const active = authed ? await activePlan(env, session) : null;
+  const tier = authed ? active.tier : "free";
   return json({
     keysBound: Boolean(stripeKey(env)),
     salesOpen: true,
-    tier: active.tier,
-    limits: limitsFor(active.tier),
-    subscription: Boolean(active.subscription),
+    tier,
+    limits: limitsFor(tier),
+    subscription: authed ? Boolean(active.subscription) : false,
     plans: [
       { id: "free", name: "Free", price_usd: 0, limits: PLAN_LIMITS.free, entitlements: ["unlimited sessions", "all question sets", "camera + text answer"] },
       ...Object.entries(PLANS).map(([id, plan]) => ({
@@ -367,6 +371,29 @@ async function payStatus(request, env) {
     mode: key && isLiveMode(env) ? "live" : "test",
     project: env.SHIPSITE_PROJECT_ID ?? null,
     products: Object.keys(PLANS).map((plan) => priceIdFor(env, plan)).filter(Boolean),
+  });
+}
+
+async function payRestore(request, env) {
+  // Guest sales: a signed-in visitor matches the paid email to their verified
+  // session server-side; entitlements follow the verified identity, never a
+  // return URL. Idempotent: repeating it returns the same plans.
+  const browser = wantsBrowser(request);
+  const { session, response } = await requireSession(env, request);
+  if (response) {
+    if (browser) return browserNoticeRedirect(request, env, "restore=signin");
+    return response;
+  }
+  const result = await restorePaidOrdersForEmail(env, {
+    buyerEmail: session.email,
+    userSub: session.google_sub,
+  });
+  const active = await activePlan(env, session);
+  return json({
+    ok: true,
+    restored: result?.restored ?? 0,
+    tier: active.tier,
+    limits: limitsFor(active.tier),
   });
 }
 
@@ -554,6 +581,8 @@ export async function handleApi(request, env, ctx) {
         return payRelay(request, env);
       case "/api/pay/plan":
         return payPlan(request, env);
+      case "/api/pay/restore":
+        return payRestore(request, env);
       case "/api/pay/status":
         return payStatus(request, env);
       case "/api/pay/portal":
