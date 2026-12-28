@@ -312,8 +312,8 @@ export default function MockInterviewStudio({
 
   const notReadyLabel = custom ? t["action.customNotReady"] : t["action.notReady"];
   const total = phase === "prep" ? prepUsed : answerSeconds;
-  const state = phase === "idle" ? "idle" : "success";
   const busy = waiting || phase === "prep" || phase === "answer";
+  const state = busy ? "working" : phase === "idle" ? "idle" : "success";
 
   return (
     <div
@@ -619,7 +619,7 @@ export default function MockInterviewStudio({
           </div>
 
           <div className="tool-export">
-            <button type="button" id="vipexport" className="btn primary" onClick={exportReport}>
+            <button type="button" id="vipexport" className="btn primary" data-shipsite-export="txt" onClick={exportReport}>
               {exported ? t["report.exported"] : t["control.export"]}
             </button>
             <button type="button" id="vipretake2" className="btn secondary" onClick={retake}>

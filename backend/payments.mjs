@@ -259,6 +259,34 @@ async function fulfillRefund(env, event, data, { orderId, livemode }) {
 /** Apply a verified Stripe checkout.session.completed to this project's
  *  saved order. Returns {received:true} only after the DB writes commit;
  *  throws on any failure so the caller can retry. */
+// Restore purchase: a verified signed-in visitor whose Google email matches
+// the buyer_email of settled paid orders gets the paid entitlement rebound to
+// their session sub (one entitlement row per order, so this is a rebind, and
+// a second call is a no-op). Never runs from a return URL: the caller must
+// present a verified session.
+export async function restorePaidOrdersForEmail(env, { buyerEmail, userSub }) {
+  if (!env?.DB || !buyerEmail || !userSub) return { restored: 0, plans: [] };
+  const email = String(buyerEmail).trim().toLowerCase();
+  const sub = String(userSub);
+  const paid = await env.DB.prepare(
+    `SELECT o.order_id, e.plan AS plan, e.user_sub AS ent_user_sub
+     FROM orders o JOIN entitlements e ON e.order_id = o.order_id
+     WHERE lower(o.buyer_email) = ? AND o.status IN ('paid', 'settled', 'granted', 'active')`
+  ).bind(email).all();
+  const restored = [];
+  for (const row of paid.results ?? []) {
+    if (!row.plan || row.ent_user_sub === sub) continue;
+    await env.DB.prepare(
+      "UPDATE entitlements SET user_sub = ?, updated_at = ? WHERE order_id = ? AND user_sub <> ?"
+    ).bind(sub, Date.now(), row.order_id, sub).run();
+    await env.DB.prepare(
+      "UPDATE orders SET buyer_sub = ?, updated_at = ? WHERE order_id = ?"
+    ).bind(sub, Date.now(), row.order_id).run();
+    restored.push(row.plan);
+  }
+  return { restored: restored.length, plans: restored };
+}
+
 export async function fulfillStripeEvent(event, env) {
   if (!event || typeof event !== "object" || Array.isArray(event)) throw new Error("bad_event");
   const type = typeof event.type === "string" ? event.type : "";
