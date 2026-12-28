@@ -299,6 +299,17 @@
       "navLabel": "STAR interview questions",
       "lastModified": "2026-12-26",
       "canonical": "/behavioral-interview-questions-star/"
+    },
+    {
+      "path": "/video-interview-preparation/",
+      "contentKey": "video-interview-preparation",
+      "role": "guide",
+      "title": "Video Interview Preparation: Tech Check, Lighting, Timing",
+      "description": "A practical video interview preparation routine: a 15-minute tech check, lighting and framing fixes, and a 60–90 second timed-answer pacing plan.",
+      "index": true,
+      "navLabel": "Video interview prep",
+      "lastModified": "2026-12-28",
+      "canonical": "/video-interview-preparation/"
     }
   ],
   "nav": [
@@ -334,6 +345,10 @@
         {
           "label": "STAR interview questions",
           "href": "/behavioral-interview-questions-star/"
+        },
+        {
+          "label": "Video interview prep",
+          "href": "/video-interview-preparation/"
         }
       ]
     }

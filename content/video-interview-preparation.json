@@ -1,0 +1,157 @@
+{
+  "title": "Video Interview Preparation: Tech Check, Lighting, Timing",
+  "description": "A practical video interview preparation routine: a 15-minute tech check, lighting and framing fixes, and a 60–90 second timed-answer pacing plan.",
+  "h1": "Video Interview Preparation: Tech Check, Lighting and Timed Answers",
+  "heroText": "Video interview preparation is the work you do on the things you control before the interview starts: the room you sit in, the equipment you appear through, and the pacing of your answers on camera. This page walks through a concrete pre-interview tech check, fixes for the lighting and sound problems that ruin otherwise good takes, and a timed plan for filling a 60–90 second answer without rushing or trailing off. It differs from the rest of this site on purpose: the [one way video interview guide](/one-way-video-interview/) explains what the recorded format is, and the [behavioural interview questions with STAR answers](/behavioral-interview-questions-star/) guide covers what to say. This page covers the third layer — how you look, sound and pace once you know those.",
+  "ctas": [
+    {
+      "label": "Run a timed mock interview",
+      "href": "/mock-video-interview/",
+      "primary": true
+    },
+    {
+      "label": "Read the one-way format guide",
+      "href": "/one-way-video-interview/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-setup-matters",
+      "title": "Why setup is the part most candidates skip",
+      "body": "A live or panel video interview adds three failure modes that an in-person interview does not have: the reviewer sees a dark or oddly framed image of you, your audio degrades in ways you cannot hear yourself, and the technology itself interrupts. None of these reflect on your actual answers, yet all of them colour how those answers are received. Every one of them is fixable in a quarter of an hour with equipment you already own. The routine below assumes a laptop or desktop with a webcam, a quiet room, and whatever headset or earbuds you own. You do not need to buy anything to complete it."
+    },
+    {
+      "id": "tech-check",
+      "title": "The 15-minute pre-interview tech check",
+      "body": "Run this once the day before your interview and again, quickly, in the hour before. Work through it in order — the order matters, because moving the camera changes how the light falls. One caveat before you start: employer platform requirements vary. Some employers use their own portals, some send a browser link, and the invitation is the only authoritative source for what your round expects. Where anything below conflicts with your invitation's own instructions, follow the invitation.",
+      "items": [
+        {
+          "title": "1. Set the camera framing",
+          "body": "Open your camera app or any recording tool and look at the frame. Your head and shoulders should fill the middle of the shot, with a small gap of room above your hair. The classic mistakes are a camera so low that the reviewer looks up your nostrils, and a frame so wide that you are a small figure lost in the room. If your laptop sits flat on a desk, you will almost certainly need to raise it — that is step 2."
+        },
+        {
+          "title": "2. Raise the lens to eye level",
+          "body": "Stack books, a box or a laptop stand under the machine until the lens — the small dot beside your screen, not the screen itself — sits level with your eyes. Eye-level lens height is the single highest-impact fix on this list: it puts you in a natural, face-to-face posture and stops you hunching down toward the camera as the interview goes on."
+        },
+        {
+          "title": "3. Put a light in front of your face",
+          "body": "Sit facing a window or a lamp so light lands on your face from behind the camera. If it is evening, a desk lamp behind the laptop pointed at you works well. The test is simple: look at your own preview and check that your eyes are visible and your face is evenly lit, with no shadow falling across half of it. If the fix does not seem to work, the troubleshooting table below has the exact causes."
+        },
+        {
+          "title": "4. Tidy what the frame sees",
+          "body": "Look at everything behind and around you in the preview. You are not aiming for a styled set — a plain wall, a closed door, or a slightly tidier corner is enough. Remove anything that moves: a door a housemate might open, a pet's favourite spot, a washing machine mid-cycle in shot. Movement behind you pulls the reviewer's eyes away from what you are saying."
+        },
+        {
+          "title": "5. Test the microphone",
+          "body": "Record ten seconds of yourself speaking at the volume you will use in the interview, then play it back with headphones on. Listen for three things: is your voice clear and close-sounding, is there an echo of the room behind it, and is there a hum or buzz you did not notice live. If a headset is available, a boom or earbud microphone close to your mouth almost always beats a laptop's built-in mic in a room with any echo. The table below covers the echo case."
+        },
+        {
+          "title": "6. Check the browser camera permission",
+          "body": "If your interview runs in a browser, open the link early and let the site request camera and microphone access before interview day — not five minutes before. If the permission prompt was previously dismissed or denied, the browser may not ask again, and you will be hunting through settings while the interviewer waits. This is exactly the failure the studio on this site is built to catch in practice: its explainer appears before the camera permission is requested, and if permission is denied or no camera exists, it falls back to a timed text practice mode instead of dead-ending."
+        },
+        {
+          "title": "7. Plan the backup connection",
+          "body": "Decide before the day what you will do if the connection drops: the phone number on the invitation, rejoining from a phone if the platform allows it, or moving closer to the router. Test that your connection holds a video call — a normal video call with a friend is a fine test. Plug in your laptop rather than running on battery, and close bandwidth-heavy applications like streaming and cloud sync before you start."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Lighting, framing and sound: the three problems and their exact fixes",
+      "body": "Most bad video interview footage traces back to one of three causes. Each has a specific fix, not a general one — try the exact fix before adjusting anything else, because the wrong adjustment often makes the original problem worse.",
+      "items": [
+        {
+          "title": "Backlighting: you appear as a silhouette",
+          "body": "The symptom: your face is dark and the wall or window behind you is bright. The cause: your main light source is behind you, so the camera exposes for the bright background and drops you into shadow. The fix: move the light source behind the camera, not behind you — turn to face the window, or move the lamp so it points at your face. If you cannot move, close the curtain behind you and add a lamp in front. Check the preview afterwards: your face should be the brightest thing in frame."
+        },
+        {
+          "title": "Low camera angle: you appear to loom or slouch",
+          "body": "The symptom: the reviewer sees up your nostrils, the ceiling dominates the frame, or you spend the interview leaning down toward the screen. The cause: the lens sits below your eye level, usually because the laptop is on a desk. The fix: raise the lens to eye level by stacking books or a stand under the machine, then tilt the screen back until your head and shoulders sit centred with a little room above your hair. Once the height is right, stop adjusting — a frame nudged ten times during an interview is worse than a slightly imperfect one."
+        },
+        {
+          "title": "Echo and background noise: your voice sounds distant or interrupted",
+          "body": "The symptom: playback reveals a hollow, roomy sound, or a reviewer would hear the fridge, the street, or household noise. The cause: hard bare walls reflect your voice back into the microphone, and the laptop mic picks up everything in the room equally. The fix: record in a room with soft furnishings — curtains, a rug, a bed, a sofa all absorb sound — and close windows and silence notifications on every device in the room. Wear a headset with a microphone if you have one: a mic close to your mouth hears mostly you. Then re-run the step 5 playback test to confirm the difference."
+        }
+      ]
+    },
+    {
+      "id": "pacing",
+      "title": "Filling a 60–90 second answer without rushing",
+      "body": "Setup gets you seen and heard clearly; pacing decides whether the answer itself holds together on camera. A capped answer of sixty to ninety seconds is shorter than it feels, and the two ways it fails are symmetrical: you either run out of clock mid-story, or you finish at forty seconds and sit in silence. The STAR timing split solves both, because it assigns the clock before you start talking rather than letting the story find its own length.",
+      "items": [
+        {
+          "title": "The STAR timing split",
+          "body": "Spend the first third or less on situation and task: one sentence for the scene, one line for what was expected of you. Spend most of the clock — roughly half to two-thirds — on action: what you personally decided and did, not what the team generally did. Close on the result in the final stretch and stop talking. The full split, with a worked 90-second answer shown second by second, is in the [behavioural interview questions with STAR answers](/behavioral-interview-questions-star/) guide — rehearse its shape, not its wording."
+        },
+        {
+          "title": "Why the split fixes both failures",
+          "body": "If your answer regularly runs out before the result, the fix is almost never a faster speaking pace — it is a shorter situation and a task stated in one line. If you finish early, the fix is not padding: it is one more concrete detail in the action block, a specific decision or obstacle, which fills the clock with evidence rather than filler. Both fixes come from rehearsing against a real timer, not from reading about them."
+        },
+        {
+          "title": "Practice under the actual pressure",
+          "body": "The mock interview studio at [/mock-video-interview/](/mock-video-interview/) runs the same loop as a recorded round: a prep countdown, a running answer timer, a replay of your take, and a report of your answer durations. Record against the clock, replay, and check where your time actually went — most people discover their situation block is twice as long as they believed. The timers default to 30 seconds of preparation and 90 seconds for the answer, and both are editable so you can match the numbers in your own invitation."
+        }
+      ]
+    },
+    {
+      "id": "practice-plan",
+      "title": "A 3-day practice plan",
+      "body": "Setup and pacing each improve with repetition, and they improve fastest when you do not try to rehearse everything in one sitting. This plan spreads the work across three days using the studio's default timers — 30 seconds of prep and 90 seconds per answer, both editable to match your invitation. Each day ends with something concrete: a checked setup, a set of takes, or a full run.",
+      "items": [
+        {
+          "title": "Day 1 — setup and the first timed answer",
+          "body": "Run the full 15-minute tech check and fix whatever it surfaces, using the troubleshooting table if a fix does not land. Then record one answer in the studio at the default timers. Do not aim for a good answer yet — the purpose of this take is to learn your own habits: how long your opening actually runs, whether you look at the lens, whether your voice fills the room. Replay it once and note the two things you most want to change."
+        },
+        {
+          "title": "Day 2 — question variety and retakes",
+          "body": "Record three or four answers on different question types — a motivation question, a couple of behavioural questions, a role-situation prompt. Use the retake deliberately: take one at full length, watch it, then retake with one specific fix from your Day 1 notes. Compare the takes rather than watching each one repeatedly; two views of different takes tell you more than five views of the same one."
+        },
+        {
+          "title": "Day 3 — a full run against the checklist",
+          "body": "Run the complete tech check again in the clothes and room you plan to use, then record a full set of answers back to back against the checklist at the bottom of this page, without stopping between questions. This is the rehearsal that matters: it tests whether your setup and pacing hold up across a whole round, which is a different thing from one good answer. Finish by reviewing the studio's report — it shows your per-answer durations — and set your final one or two fixes."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "The final pre-recording checklist",
+      "body": "Run down this list in the last hour before the interview or a practice round. Every item traces back to something earlier on this page, so if one fails, the fix is a section above.",
+      "items": [
+        {
+          "title": "Frame and light",
+          "body": "Head and shoulders centred, small gap above the hair, lens at eye level, light landing on your face from behind the camera, face the brightest thing in the preview."
+        },
+        {
+          "title": "Sound and connection",
+          "body": "Ten-second mic playback checked with headphones, soft furnishings in the room, windows and notifications closed, laptop plugged in, backup plan known."
+        },
+        {
+          "title": "Platform and permission",
+          "body": "Interview link opened once already, camera and microphone permission granted in the browser it will run in, invitation's own instructions read and followed."
+        },
+        {
+          "title": "Pacing",
+          "body": "STAR split rehearsed against a real timer, opening one sentence long, result reachable inside the cap, first sentence of each answer decided in advance."
+        },
+        {
+          "title": "Then rehearse it for real",
+          "body": "Everything above is preparation for the take itself. [Run a timed mock interview](/mock-video-interview/) to put the setup and pacing together under the same pressure as the real round — no sign-up, and recordings stay on your device, where you can replay and retake them as many times as you need. For the format side of a recorded round, the [one way video interview guide](/one-way-video-interview/) covers how the timers, retakes and deadlines behave."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does video interview preparation differ for a live interview versus a recorded one?",
+      "answer": "The tech check, lighting and framing apply to both, because the reviewer experiences the same image and sound either way. What differs is pacing: a live interview lets the interviewer redirect you mid-answer, while a recorded or one-way round runs against a fixed answer timer, so the STAR timing split on this page matters more there. The one way video interview guide covers that format's own rules."
+    },
+    {
+      "question": "Do I need to buy a webcam, ring light or microphone?",
+      "answer": "No. The routine on this page assumes the laptop, room and headset you already own, and every fix in it — eye-level lens, front-facing light, soft furnishings, a headset mic if available — costs nothing. Only invest in equipment after a practice run shows you a problem your existing setup genuinely cannot solve."
+    },
+    {
+      "question": "What happens to the recordings I make while practising?",
+      "answer": "Practice recordings in the studio stay on your own device and never leave it — there is no upload and no account. You can replay them locally and retake any answer, which is what the Day 2 retake drill in the practice plan relies on."
+    }
+  ]
+}

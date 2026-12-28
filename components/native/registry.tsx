@@ -11,6 +11,7 @@ import HirevuePracticePage from "./HirevuePracticePage";
 import MockVideoInterviewPage from "./MockVideoInterviewPage";
 import BehavioralInterviewQuestionsStarPage from "./BehavioralInterviewQuestionsStarPage";
 import OneWayVideoInterviewPage from "./OneWayVideoInterviewPage";
+import VideoInterviewPreparationPage from "./VideoInterviewPreparationPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/hirevue-practice/": HirevuePracticePage,
   "/mock-video-interview/": MockVideoInterviewPage,
   "/one-way-video-interview/": OneWayVideoInterviewPage,
+  "/video-interview-preparation/": VideoInterviewPreparationPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
