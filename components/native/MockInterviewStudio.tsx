@@ -266,11 +266,6 @@ export default function MockInterviewStudio({
     clearSession();
   }, [clearSession]);
 
-  const retake = useCallback(() => {
-    setExported(false);
-    start();
-  }, [start]);
-
   const exportReport = useCallback(() => {
     setExported(false);
     try {
@@ -621,9 +616,6 @@ export default function MockInterviewStudio({
           <div className="tool-export">
             <button type="button" id="vipexport" className="btn primary" data-shipsite-export="txt" onClick={exportReport}>
               {exported ? t["report.exported"] : t["control.export"]}
-            </button>
-            <button type="button" id="vipretake2" className="btn secondary" onClick={retake}>
-              {t["control.retake"]}
             </button>
             <p className="tool-hint">{t["report.note"]}</p>
           </div>
