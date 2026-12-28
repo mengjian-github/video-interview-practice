@@ -42,6 +42,18 @@ export default function BehavioralInterviewQuestionsStarPage({ content, config }
     "Troubleshooting: Vague Answers, Running Out of Time Before the Result, and Camera Errors",
     "Keep Practicing: Mock Interviews and One-Way Format Notes",
   ];
+  // TOC anchors promised by the page's table of contents, rendered on the
+  // matching approved sections so each link jumps to the right place.
+  const sectionAnchors: string[][] = [
+    ["star-in-30-seconds", "why-behavioral"],
+    ["the-8-questions"],
+    ["worked-example"],
+    [],
+    [],
+    ["record-each-question", "replay-and-self-review"],
+    ["no-camera-and-no-scoring"],
+    [],
+  ];
   return (
     <>
       <SiteHeader config={config} />
@@ -57,7 +69,11 @@ export default function BehavioralInterviewQuestionsStarPage({ content, config }
         </HeroTool>
         <article>
           {content.sections.map((section, index) => (
-            <CopySection key={section.id} section={{ ...section, title: sectionTitles[index] ?? section.title }} />
+            <CopySection key={section.id} section={{ ...section, title: sectionTitles[index] ?? section.title }}>
+              {(sectionAnchors[index] ?? []).map((anchor) => (
+                <span key={anchor} id={anchor} aria-hidden="true" style={{ display: "block", scrollMarginTop: "7rem" }} />
+              ))}
+            </CopySection>
           ))}
         </article>
       </main>

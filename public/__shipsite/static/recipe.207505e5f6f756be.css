@@ -91,7 +91,7 @@ button{font:inherit}
 /* ---------- buttons ---------- */
 .ss-primary{
   background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);
-  border-radius:var(--radius);min-height:52px;padding:0 26px;
+  border-radius:var(--radius-control,10px);min-height:52px;padding:0 26px;
   font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   transition:background .12s ease-out,border-color .12s ease-out,transform .06s ease-out;
@@ -105,8 +105,8 @@ button{font:inherit}
 .ss-primary[data-wide="true"]{width:100%}
 .ss-primary[data-size="sm"]{min-height:44px;font-size:16px;padding:0 18px}
 .ss-secondary{
-  background:var(--surface);color:var(--stage);border:2px solid var(--stage);
-  border-radius:var(--radius);min-height:var(--tap);padding:0 20px;
+  background:transparent;color:var(--stage);border:1px solid var(--line,rgba(20,35,31,0.35));
+  border-radius:var(--radius-control,10px);min-height:var(--tap);padding:0 20px;
   font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   transition:background .12s ease-out,border-color .12s ease-out,transform .06s ease-out;
