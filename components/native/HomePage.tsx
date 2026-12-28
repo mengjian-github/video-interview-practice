@@ -7,9 +7,10 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { Route } from "@/lib/content";
 
 /** Render one approved copy section: prose first, then its items, steps or table, in the copy's order. */
-export function CopySection({ section, level }: { section: PageSection; level?: 2 | 3 }) {
+export function CopySection({ section, level, children }: { section: PageSection; level?: 2 | 3; children?: React.ReactNode }) {
   return (
     <Section id={section.id} title={section.title} lead={undefined} level={level}>
+      {children}
       {section.body ? <div>{inline(section.body)}</div> : null}
       {section.items?.length ? (
         section.items.length >= 3 && !section.body ? (

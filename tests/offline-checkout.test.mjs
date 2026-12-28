@@ -133,7 +133,13 @@ function stubDb() {
         bind(...args) { this.args = args; return this; },
         async first() { return null; },
         async run() { return { success: true }; },
+        async all() { return { results: [] }; },
       };
+    },
+    async batch(statements) {
+      const results = [];
+      for (const stmt of statements) results.push({ success: true });
+      return results;
     },
   };
 }
@@ -154,8 +160,8 @@ const server = createServer(async (req, res) => {
       NEXT_PUBLIC_SITE_URL: "https://videointerviewpractice.com",
       SHIPSITE_ENVIRONMENT: "preview",
       PAYMENT_TEST_SECRET_KEY: "sk_test_offline_mock",
-      STRIPE_PRICE_PRO_MONTHLY: "price_test_pro_monthly",
-      STRIPE_PRICE_PRO_ANNUAL: "price_test_pro_annual",
+      STRIPE_PRICE_PRO: "price_test_pro_monthly",
+      STRIPE_PRICE_PRO_YEARLY: "price_test_pro_annual",
       STRIPE_PRICE_PREP_PASS: "price_test_prep_pass",
     });
     const headers = {};
@@ -191,11 +197,20 @@ globalThis.fetch = async (url, init = {}) => {
     calls.push(entry);
     try { await appendFile(CALLS_FILE, JSON.stringify(entry) + "\\n", "utf8"); } catch {}
     if (target.includes("/v1/checkout/sessions")) {
+      // Echo the amount the price id maps to in the approved pricing contract,
+      // so the route's amount check behaves like the real provider's.
+      const amounts = {
+        price_test_pro_monthly: 600,
+        price_test_pro_annual: 6000,
+        price_test_prep_pass: 1200,
+      };
+      const price = /line_items%5B0%5D%5Bprice%5D=([^&]+)|line_items\[0\]\[price\]=([^&]+)/.exec(String(init.body ?? ""));
+      const amount = amounts[price?.[1] ?? price?.[2] ?? ""] ?? 0;
       return new Response(JSON.stringify({
         id: "cs_test_offline_1",
         object: "checkout.session",
         url: "https://stripe.test/pay/cs_test_offline_1",
-        amount_total: 0,
+        amount_total: amount,
         currency: "usd",
         metadata: {},
       }), { status: 200, headers: { "content-type": "application/json" } });
@@ -207,6 +222,8 @@ globalThis.fetch = async (url, init = {}) => {
   return originalFetch(url, init);
 };
 `;
+const CALLS_PATH = path.join(ROOT, "tests", "offline-mock-calls.json");
+await writeFile(CALLS_PATH, "", "utf8"); // fresh call log per run
 await writeFile(mockPath, mockSrc);
 
 // Start the harness child, wait until its HTTP server is ready.
@@ -244,9 +261,9 @@ async function get(pathname) {
 
 await t("checkout: exact plan/period/amount mapping for every plan", async () => {
   const cases = [
-    { plan: "pro_monthly", price: "price_test_pro_monthly", mode: "subscription" },
-    { plan: "pro_annual", price: "price_test_pro_annual", mode: "subscription" },
-    { plan: "prep_pass", price: "price_test_prep_pass", mode: "payment" },
+    { plan: "pro", price: "price_test_pro_monthly", mode: "subscription" },
+    { plan: "pro-annual", price: "price_test_pro_annual", mode: "subscription" },
+    { plan: "prep-pass", price: "price_test_prep_pass", mode: "payment" },
   ];
   for (const c of cases) {
     const out = await get(`/api/pay/checkout?plan=${c.plan}`);
@@ -255,10 +272,12 @@ await t("checkout: exact plan/period/amount mapping for every plan", async () =>
     assert.ok(parsed.url, `${c.plan} must return a hosted url`);
     assert.ok(String(parsed.url).includes("stripe.test"), "mock provider url expected");
   }
-  // The mock provider saw exactly one Stripe checkout call per accepted plan,
-  // each with the exact price id, mode and project stamp.
-  const mock = await import(path.join(ROOT, "tests", ".checkout-mock.mjs"));
-  const sessionCalls = mock.calls.filter((call) => call.url.includes("/v1/checkout/sessions"));
+  // The mock provider runs as its own process and records every Stripe-shaped
+  // call in tests/offline-mock-calls.json; read the calls from there.
+  const raw = await (await import("node:fs/promises")).readFile(
+    path.join(ROOT, "tests", "offline-mock-calls.json"), "utf8");
+  const all = raw.trim() ? raw.trim().split("\n").map((l) => JSON.parse(l)) : [];
+  const sessionCalls = all.filter((call) => call.url.includes("/v1/checkout/sessions"));
   assert.equal(sessionCalls.length, 3, "one checkout session per accepted plan");
   for (const c of cases) {
     const call = sessionCalls.find((k) => k.body.includes(c.price));
@@ -274,13 +293,23 @@ await t("checkout: unknown plan rejected", async () => {
 });
 
 await t("checkout: plan without a price rejected", async () => {
-  const out = await get("/api/pay/checkout?plan=pro");
+  // "free" is a real tier with no price id bound, so checkout must reject it.
+  const out = await get("/api/pay/checkout?plan=free");
   assert.ok([400, 404, 422].includes(out.status), `got ${out.status}`);
 });
 
 await t("checkout: missing price rejected", async () => {
   const out = await get("/api/pay/checkout?plan=");
   assert.ok([400, 404, 422].includes(out.status), `got ${out.status}`);
+});
+
+// Wrong periods: the plan id carries the period, so a monthly/annual spelling
+// that is not a priced plan id must be rejected, never mapped to another price.
+await t("checkout: wrong period plan ids rejected", async () => {
+  for (const plan of ["pro-monthly", "pro-yearly", "pro-annual-monthly"]) {
+    const out = await get(`/api/pay/checkout?plan=${encodeURIComponent(plan)}`);
+    assert.ok([400, 404, 422].includes(out.status), `${plan} -> ${out.status}`);
+  }
 });
 
 harness.kill();
