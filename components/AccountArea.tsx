@@ -312,14 +312,15 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {account.status === "signed-out" && account.configUnavailable ? (
-          <button type="button" data-shipsite-retry-config="true" style={look.signIn}
-            disabled={retrying} aria-busy={retrying} onClick={async () => {
-              setRetrying(true);
-              try { await refreshAccount(); } finally { setRetrying(false); }
-            }}>{words.retrySignIn}</button>
-        ) : account.status === "signed-out" && account.options ? <ContinueHere here={here} options={account.options} googleReady={ready} words={words}/> : ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          <>
+            <button type="button" data-shipsite-retry-config="true" style={look.signIn}
+              disabled={retrying} aria-busy={retrying} onClick={async () => {
+                setRetrying(true);
+                try { await refreshAccount(); } finally { setRetrying(false); }
+              }}>{words.retrySignIn}</button>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+          </>
+        ) : <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{account.status === "signed-out" && account.options?.google ? words.google : words.signIn}</a>}
       </div>
     );
   }

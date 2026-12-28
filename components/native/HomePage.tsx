@@ -29,19 +29,27 @@ export function CopySection({ section, level }: { section: PageSection; level?: 
         <Points ordered items={section.steps.map((step, index) => ({ key: String(index), title: step.title, text: inline(step.body) }))} />
       ) : null}
       {section.table ? (
+        (() => {
+          // Some approved copy sections name their header list "headers" and give
+          // rows as plain cell arrays; accept both shapes without changing the copy.
+          const columns = section.table.columns ?? (section.table as { headers?: string[] }).headers ?? [];
+          const rows = section.table.rows.map((row) => (Array.isArray(row) ? row : row.cells ?? [])) as string[][];
+          return (
         <div className="ss-scroll">
           <table>
             {section.table.caption ? <caption>{section.table.caption}</caption> : null}
             <thead>
-              <tr>{section.table.columns.map((column, index) => <th key={index} scope="col">{column}</th>)}</tr>
+              <tr>{columns.map((column, index) => <th key={index} scope="col">{column}</th>)}</tr>
             </thead>
             <tbody>
-              {section.table.rows.map((row, index) => (
-                <tr key={index}>{row.cells.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>
+              {rows.map((cells, index) => (
+                <tr key={index}>{cells.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
+        );
+        })()
       ) : null}
     </Section>
   );
