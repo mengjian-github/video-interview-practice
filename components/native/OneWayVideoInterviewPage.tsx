@@ -1,16 +1,23 @@
-import { HeroTool, Section, Cards, Faq, Closing, inline } from "../Layout";
+import { Section, Cards, Faq, Closing, inline, HeroTool } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
-import type { PageContent } from "@/lib/content";
+import type { PageContent, PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
-// The site's newest definition guide (2026-01-27: its own content file under
-// content/one-way-video-interview.json, route already in the plan). Same frame
-// as its siblings: the site header and footer, one hero, the reading sections
-// with the page's own copy, the FAQ and the closing action back into the
-// practice pages. No tool lives here — the guide teaches the format and hands
-// the reader to /mock-video-interview/ and /hirevue-practice/ where they are
-// ready to try, so the tool stays in one place.
+function GuideSection({ section }: { section: PageSection }) {
+  const paragraphs = section.body
+    ? section.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+    : [];
+  const rest: PageSection = { ...section, body: "" };
+  return (
+    <CopySection section={rest}>
+      {paragraphs.map((p, index) => (
+        <p key={index}>{inline(p)}</p>
+      ))}
+    </CopySection>
+  );
+}
+
 export default function OneWayVideoInterviewPage({ content, config }: NativeRouteProps) {
   const faqItems = (content.faq ?? []).map((entry, index) => ({
     key: String(index),
@@ -37,7 +44,7 @@ export default function OneWayVideoInterviewPage({ content, config }: NativeRout
         </HeroTool>
         <article>
           {content.sections.map((section) => (
-            <CopySection key={section.id} section={section} />
+            <GuideSection key={section.id} section={section} />
           ))}
 
           <Section id="related-pages" title="Related pages">

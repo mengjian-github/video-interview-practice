@@ -58,6 +58,102 @@
       ]
     },
     {
+      "id": "platform-timing-differences",
+      "title": "Platform timing differences: prep time vs answer time and countdown behavior",
+      "body": "A one-way interview runs two separate clocks, and confusing them costs candidates real marks. **Preparation time** is the thinking window before recording starts: you read the prompt, jot or memorize three to four bullet points, and settle your opening sentence. **Answer time** is the recording window after the camera indicator turns on. Unused preparation time almost never rolls over into extra recording time. On most platforms, prep time is simply forfeited if you finish early, and recording starts the instant the prep timer reaches zero — so never look away to pour water or check notes on another tab during prep.\n\nCountdown behavior also varies in ways you should test on the platform's own practice question before starting the graded set. First, check how prep ends: most systems auto-start recording at zero, while many also give you a 'Start recording now' or 'I'm ready' button (skipping prep never shortens your answer window, so skip it once your opening line is clear). Second, check whether the question text stays on screen while you speak: HireVue's candidate guidance notes that the question remains on screen during recording on standard on-demand interviews, but compact layouts, phone screens, or custom employer portals can leave only a small prompt area or move you to a review screen. Plan to look at the question for keywords rather than read from it. Third, expect **silent visual warnings**, not sound effects: a progress bar or remaining-time number typically changes color or highlights in the final 10–15 seconds, because audible beeps would be recorded onto your answer.\n\nThe ranges below describe common employer configurations reported in candidate documentation, not guaranteed settings — each employer (and sometimes each role) chooses its own timers. Treat the on-screen instructions of your specific invitation as the final word, and cross-check with the platform's candidate help pages such as [HireVue's on-demand interview guide](https://support.hirevue.com/s/article/On-Demand-Interview-Guide-for-Candidates) and [Spark Hire's one-way interview guide](https://support.sparkhire.com/hc/en-us/articles/46258017022747-One-Way-Video-Interview-experience).",
+      "table": {
+        "caption": "Typical timing and countdown patterns across common one-way interview platforms (employer settings override these)",
+        "columns": [
+          "Platform or format",
+          "Typical prep time",
+          "Typical answer window",
+          "Countdown and timer behavior"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "HireVue (on-demand / pre-recorded)",
+              "Commonly 30 or 60 seconds; longer (up to 90s) on complex case prompts.",
+              "Commonly 1 to 3 minutes per question; 90 seconds to 2 minutes is frequent for behavioral screens.",
+              "Prep timer runs once and auto-starts recording at zero (or earlier via the start control). Recording stops automatically at the cap; practice questions let you rehearse the countdown without affecting your real submission."
+            ]
+          },
+          {
+            "cells": [
+              "Spark Hire",
+              "Employer-set per question; commonly 30–60 seconds, and some setups allow zero prep or no prep limit.",
+              "Employer-set per question; often 2 to 3 minutes, with shorter 1-minute caps used for quick-fit questions.",
+              "Runs a timed preparation phase followed immediately by recording. Remaining time is shown on screen and recording stops at the maximum allowed length; retake availability is controlled by the employer."
+            ]
+          },
+          {
+            "cells": [
+              "VidCruiter (pre-recorded structured interviews)",
+              "Employer-configured per question (often 30–60 seconds, or none for simple questions).",
+              "Employer-configured maximum duration per question (commonly 2–3 minutes).",
+              "Structured timed flow: preparation timer, then recording timer, then advance. Auto-submission of your last take on moving to the next question is standard — check the 'Next question' confirmation prompt."
+            ]
+          },
+          {
+            "cells": [
+              "Kira Talent, Talview and similar assessment portals",
+              "Often 30–60 seconds; written or case-based prompts may give longer reading time.",
+              "Frequently 90 seconds to 3 minutes depending on the competency being scored.",
+              "Sequential auto-advance is common: prep ends into recording, and finishing or timing out moves you forward. Some portals disable going back to earlier questions entirely."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retake-rules-and-trade-offs",
+      "title": "Retake rules and trade-offs: when to retake and when to keep take 1",
+      "body": "Retakes are a limited insurance policy, not a drafting tool. The most important rule to find before your first graded question is **which take the employer sees**: on many platforms the last completed recording replaces earlier takes for that question, and clicking 'Next question' locks your answer permanently. Some employers can review every take, and a few platforms show you a list of takes to pick from, so read the exact wording on the screen rather than assuming you can always go back to take 1 after recording take 2.\n\nThe second rule is **where the budget lives**. A limit described as '2 retakes per question' means up to three total takes (take 1 plus two retakes). A limit described as '3 attempts total for the interview' is a shared pool: spending two attempts on question 1 leaves you with none to spare for a camera freeze on question 4. Retakes also cost more than the counter suggests — each retake usually triggers the full question review and preparation sequence again, adding 45 to 90 seconds of pressure while your heart rate is already elevated.\n\n**Retake when there is a concrete defect you can name and fix**: the microphone captured silence or heavy clipping, the camera froze or framed half your face, someone interrupted you audibly, you answered a different question from the prompt on screen, you stated a wrong number about your own experience, or the timer cut you off before you delivered any Result. **Keep take 1 when the flaw is cosmetic**: you stumbled once on a word, spoke at 140 words per minute instead of 125, or used 'we' once too often while still showing clear personal ownership. Take 2 recorded purely to chase smoothness is frequently slower, more memorized, and less specific than take 1. You can rehearse that discipline safely beforehand in our [browser mock interview](/mock-video-interview/) by allowing yourself only two takes per question and forcing yourself to choose before seeing a third run.",
+      "table": {
+        "caption": "Common retake limit patterns and how to play them",
+        "columns": [
+          "Retake rule pattern",
+          "How it usually works",
+          "Main trade-off",
+          "Rule to set for yourself"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Single take (no retakes)",
+              "One recording per question; stopping recording or finishing advances or locks the answer.",
+              "Pressure to start perfect; nervous candidates restart mentally mid-sentence instead of pushing forward.",
+              "Write four keyword bullets in prep (Situation, Task, three verbs, Result number) and recover verbally from small stumbles."
+            ]
+          },
+          {
+            "cells": [
+              "Per-question retake cap (commonly 1–2 retakes)",
+              "You get a fixed number of re-recordings on each question, shown as an attempts counter or stated in the prompt instructions.",
+              "Easy to burn both retakes on early polish and enter the hardest question with no margin.",
+              "Treat take 2 as reserved for major content or technical faults; keep one attempt unspent whenever the defect is minor."
+            ]
+          },
+          {
+            "cells": [
+              "Shared interview-wide attempt pool",
+              "A single pool of extra takes across the whole interview, usable on any question.",
+              "Spending retries early leaves later questions unprotected against device or household interruptions.",
+              "Budget at most one retry per question, and only spend a second on a question if no later question needs it yet."
+            ]
+          },
+          {
+            "cells": [
+              "Unlimited retakes (rare on employer screens; common on practice tools)",
+              "Re-record as many times as you like before submitting.",
+              "Diminishing returns after three takes: delivery becomes recited and facial energy drops.",
+              "Cap yourself at three takes per question even when the button never disables, and stop as soon as two criteria stop improving."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "worked-example",
       "title": "A 90-second answer, second by second",
       "body": "Below is an example answer structure, not a format employers guarantee to score. It is one way to spend a 90-second answer timer on a behavioural question, shown with the sample question the studio uses and a plain answer built from it. Rehearse the shape rather than the words: the split is what makes the answer land, and the wording should stay yours.",
@@ -89,6 +185,144 @@
       ]
     },
     {
+      "id": "ninety-second-sample-answer",
+      "title": "A complete 90-second sample answer you can time yourself",
+      "body": "Use this question to rehearse the structure and pacing described above: **'Tell me about a time you had to deliver an important project under a tight deadline when a teammate's part slipped.'** Below is a complete, self-contained answer written for spoken delivery, not an essay. Counting the words exactly as written gives **208 spoken words**. At a measured, conversational interview pace of 125 words per minute, those 208 words take 99.8 seconds of continuous speech; allowing about five seconds across natural transitions between beats brings the spoken take to roughly 105 seconds, inside a 90-second cap with a small buffer.\n\nDo not memorize this script verbatim for your own interview. Read it twice, mark the four clock windows on paper, and then tell your own story from four bullet points so your phrasing stays natural.\n\n0:00–0:23 · Situation (48 words, target 23s):: “In my previous role as an operations coordinator, our team had ten business days to migrate four hundred customer accounts to a new billing portal before a fixed contract date. Two days before launch, a teammate handling the account-history import told me their file was only half finished.”\n\n0:23–0:36 · Task (26 words, target 13s):: “My job was to complete the remaining imports, verify every balance, and keep our cutover date. I owned the final data quality check for this migration.”\n\n0:36–1:26 · Action (105 words, target 50s):: “First, I split the two hundred unfinished records into standard and custom accounts. I imported fifty standard accounts per batch myself, and asked a reporting colleague to take thirty custom-billing records that needed manual mapping. To catch errors early, I built a reconciliation sheet comparing old and new balances after every batch instead of checking once at the end. When batch two showed three wrong tax settings, I paused the upload, corrected the source template, and re-ran that batch before touching batch three. I also sent our manager a short daily update with completed counts, open risks, and the one decision I needed from them.”\n\n1:26–1:40 · Result (29 words, target 14s):: “We finished the full migration on schedule, and every final balance matched within one dollar. Our launch-day support tickets dropped by about a third compared with our pilot group.”",
+      "table": {
+        "caption": "90-second answer timing budget and audible checkpoints",
+        "columns": [
+          "Clock window",
+          "STAR beat",
+          "Word count and speech time at 125 wpm",
+          "Audible checkpoint"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "0:00–0:23 (23s)",
+              "Situation",
+              "48 words (at 125 wpm: 23.0s)",
+              "You have stated the deadline and the specific problem by 0:14."
+            ]
+          },
+          {
+            "cells": [
+              "0:23–0:36 (13s)",
+              "Task",
+              "26 words (at 125 wpm: 12.5s)",
+              "You have named your own responsibility in one sentence, not the whole team's."
+            ]
+          },
+          {
+            "cells": [
+              "0:36–1:26 (50s)",
+              "Action",
+              "105 words (at 125 wpm: 50.4s)",
+              "You have finished the reconciliation example and are starting the result."
+            ]
+          },
+          {
+            "cells": [
+              "1:26–1:40 (14s)",
+              "Result",
+              "29 words (at 125 wpm: 13.9s)",
+              "You land both outcome numbers and stop cleanly before the cap."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "self-assessment-rubric",
+      "title": "Self-assessment rubric and verifiable rehearsal criteria",
+      "body": "Score your playback once with the rubric below and once with the hard pass/fail checks that follow. Each of the six criteria uses the same four-level scale as the self-check in the [mock video interview tool](/mock-video-interview/): **Not yet = 0**, **Partly = 1**, **Mostly = 2**, **Clearly = 3**. The maximum score is 18. A rehearsal-ready take scores **13 or higher**, with **Action** and **Result** each at 2 or above and no technical gate failed. Score only what is on the recording, never what you meant to say.",
+      "steps": [
+        {
+          "title": "Verify length from the timer, not your feeling",
+          "body": "On the recording's own playback bar (or the 'Take length' line in the studio's downloaded TXT report), a 90-second answer passes when it is between 75 and 90 seconds. Under 60 seconds almost always means an Action section without detail; over the cap means an employer platform will cut your last sentence off."
+        },
+        {
+          "title": "Measure time to first content sentence",
+          "body": "Scrub to 0:00 of your recording and find the timestamp where your first non-filler sentence begins. Pass when it starts within 5 seconds. If you spend 12 seconds saying 'Sure, that's a great question, let me think for a second', trim the throat-clearing rather than speaking faster later."
+        },
+        {
+          "title": "Count actions and numbers on paper",
+          "body": "Play the answer once and make a tally mark every time you hear 'I ' followed by a verb, and circle every number spoken. Pass when you tally at least 3 'I + verb' actions and circle at least 1 result number with a unit. Do not count 'I think' or 'I feel' as action verbs."
+        },
+        {
+          "title": "Run an audio-only comprehension test",
+          "body": "Play the take at normal 1.0x speed with your eyes closed, then immediately say your own result aloud in one sentence without notes. Pass when you can repeat the exact number and direction of change (for example, 'tickets dropped by about a third') on the first try."
+        },
+        {
+          "title": "Count fillers and dead air from audio",
+          "body": "Listen once with a finger on pause and tap a pencil for each 'um', 'uh', filler 'like', and pause longer than 1.5 seconds. Pass at 3 or fewer fillers and zero silences over 2 seconds. Two slow, silent breaths between STAR sections are fine; do not count those as dead air."
+        },
+        {
+          "title": "Prove repeatability across two fresh takes and two clock caps",
+          "body": "Rehearse from a four-line bullet outline (never the full script word for word). Pass when two consecutive takes on the same question both clear 13/18 and every technical gate, then repeat once at a 60-second cap by trimming Situation to 10 seconds and Result to 12 seconds. In the studio, prep time and take length are recorded separately in the TXT report, so you can confirm your prep clock never ate into your speaking clock."
+        }
+      ],
+      "table": {
+        "caption": "Six-criterion self-assessment rubric (0 to 3 points per row, 18 points total)",
+        "columns": [
+          "Criterion",
+          "Clearly (3 points)",
+          "Mostly (2 points)",
+          "Partly (1) or Not yet (0)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Situation and Task framing",
+              "By 0:25 the listener knows when it happened, your role, the constraint (deadline or scale), and what you personally owned.",
+              "Context and your task are clear, but the deadline or scale takes until 0:35 to arrive.",
+              "Partly (1): background runs long and your own task is implied. Not yet (0): listener cannot tell what you were responsible for."
+            ]
+          },
+          {
+            "cells": [
+              "Action ownership",
+              "Three or more specific actions led by 'I' (or 'we decided, and I ...'), with an order of steps and at least one obstacle handled.",
+              "Two clear personal actions in a logical sequence, with minor repetition or a vague middle step.",
+              "Partly (1): mostly 'we' statements with no clear personal contribution. Not yet (0): only describes the situation or general policy."
+            ]
+          },
+          {
+            "cells": [
+              "Result and evidence",
+              "States a concrete outcome with at least one number plus unit (time, money, error rate, volume, or count) and, if true, what you learned.",
+              "Clear positive outcome with a number, though its link to the original problem takes a moment to follow.",
+              "Partly (1): outcome stated but purely qualitative ('it went well'). Not yet (0): recording ends before any outcome is stated."
+            ]
+          },
+          {
+            "cells": [
+              "Time control",
+              "75–90 seconds long, lands the final result sentence before the cap, and stops without rushing the last phrase.",
+              "61–74 seconds with all four STAR parts present, or 75–90 seconds with a slight rush in the final five seconds.",
+              "Partly (1): 45–60 seconds and slightly thin. Not yet (0): cut off by the timer, or under 45 seconds."
+            ]
+          },
+          {
+            "cells": [
+              "Voice and pace",
+              "Roughly 115–135 words per minute, three or fewer fillers ('um', 'uh', filler 'like'), and two deliberate brief pauses at transitions.",
+              "Pace between 100–150 wpm with four to six fillers and no difficult-to-hear passages.",
+              "Partly (1): audibly hurried (over 150 wpm) or six to ten fillers. Not yet (0): long silences or so fast that words blur."
+            ]
+          },
+          {
+            "cells": [
+              "Eye line, lighting and audio",
+              "Eyes on the camera lens for most of the answer, face lit from the front with no bright window behind, voice clear without clipping or hum.",
+              "Eye contact drifts to the script occasionally, or mild room echo is present but every word is intelligible.",
+              "Partly (1): reads script from a second screen or sits half in shadow. Not yet (0): face dark/backlit, or speech distorted."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "reading-your-invitation",
       "title": "Read your own invitation before you practise",
       "body": "Preparation time, answer cap and re-record rules vary by employer and by platform, and the only reliable source for your round is the invitation you were sent. Open it and write down the three numbers that matter before you rehearse anything. The timers in this site's studio are defaults you can change to match your round; they are not a statement about what employers require, and no two invitations should be assumed to be the same.",
@@ -106,6 +340,84 @@
           "body": "Find whether you get one take, several, or a re-record only before you advance. Knowing this changes how you speak: a single-take round rewards a prepared opening, a multi-take round rewards a specific thing to fix between takes."
         }
       ]
+    },
+    {
+      "id": "camera-mic-troubleshooting",
+      "title": "Camera and microphone failure troubleshooting before and during recording",
+      "body": "Almost every camera or microphone failure on a one-way interview traces back to one of four causes: **permission not granted to the right place** (browser allowed, operating system blocked — or the reverse), **another application holding the device exclusively** (Zoom, Microsoft Teams, Google Meet, Slack huddle, OBS or a second browser tab), **the wrong input device selected** (a silent AirPod left in your pocket, a monitor webcam with no mic, a Bluetooth headset in call mode), or **power and sleep settings** cutting a session short. Run the pre-flight steps below 20 to 30 minutes before you open the employer's link, not in the 30-second countdown.\n\nDuring recording, follow one priority rule: **never log a long take you cannot hear or see yourself in**. A 12-second silent recording scores zero and, on a no-retake setup, can consume your only attempt. It is better to stop early, fix the cause, and — if retakes are locked — contact the employer immediately with evidence than to submit an obviously broken recording and hope a reviewer excuses it.",
+      "steps": [
+        {
+          "title": "Stabilize power, sleep and network first",
+          "body": "Use a laptop plugged into mains power, disable sleep and screen-saver lock for the session window, and pause large cloud syncs or game downloads on your connection. Close unused browser profiles and keep only the interview window in the foreground."
+        },
+        {
+          "title": "Close every camera and mic competitor",
+          "body": "Fully quit Zoom, Teams, Meet tabs, OBS, Snap Camera and video background utilities — quitting the window alone on macOS often leaves the menu-bar process holding the camera. Unplug and reconnect a USB webcam directly into the computer rather than through a multi-port dock."
+        },
+        {
+          "title": "Grant both browser and operating-system permissions",
+          "body": "Click the camera or tune icon in your browser's address bar and set Camera and Microphone to Allow. Then check OS-level privacy controls: on macOS under Privacy & Security > Camera and Microphone (fully quit and reopen the browser after toggling it), and on Windows under Settings > Privacy & security > Camera and Microphone (make sure 'Let desktop apps access your camera/microphone' is on for Chrome, Edge or Firefox)."
+        },
+        {
+          "title": "Lock one microphone and camera explicitly",
+          "body": "In the platform's device picker (and in browser settings), select the exact hardware by name — for example 'Built-in MacBook Microphone' rather than leaving 'Default' selected while Bluetooth earbuds auto-connect. Turn off or put away any Bluetooth headset you are not using so the browser cannot switch mid-session."
+        },
+        {
+          "title": "Run a 10-second record-and-playback test with sound",
+          "body": "Use the platform's own test screen or record 10 seconds in the studio's practice flow, download the clip if needed, and play it back out loud. Check five things: face lit from the front (sit facing a window or lamp, never with a bright window directly behind you), camera lens near eye level, voice clear with input meter peaking below red, no echo or fan roar, and your first words starting on time. Turn on Do Not Disturb / Focus Assist so notifications cannot cover the prompt or chime into your audio."
+        }
+      ],
+      "table": {
+        "caption": "What to do when a camera or microphone fault appears during recording",
+        "columns": [
+          "Symptom you notice",
+          "Most likely cause",
+          "Action during the take",
+          "Recovery and retake handling"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mic level bar stays flat or playback has no voice",
+              "Wrong input device active, muted hardware switch, OS mic permission off, or Bluetooth headset profile failed to switch.",
+              "If you notice within the first few seconds and the platform offers a live device selector without ending recording, switch to the known-good mic once. If the timer is running and levels stay dead, stop recording cleanly instead of filling 90 silent seconds.",
+              "Re-test in OS sound settings and browser device dropdown. If retakes are disabled or the platform blames a device fault, do not brute-force retries: note the question, timestamp and error, and email the recruiter immediately."
+            ]
+          },
+          {
+            "cells": [
+              "Camera preview freezes, turns black, or shows NotReadableError / camera in use",
+              "Another app or browser tab is holding exclusive camera access, a physical privacy shutter is closed, or a USB camera dropped off a hub.",
+              "Keep speaking for a moment only if the preview is just your local view and you are unsure it is recording; otherwise stop the take via the platform's stop button so you do not submit a black box.",
+              "Close competing apps from the tray or menu bar, check the camera's physical shutter, unplug and replug USB, then reload the setup or lobby page and confirm live preview before re-entering the question."
+            ]
+          },
+          {
+            "cells": [
+              "Audio suddenly turns muffled, robotic or cuts out (often on wireless earbuds)",
+              "Bluetooth headset switched to hands-free call profile, battery low, or wireless interference.",
+              "Speak one steady test sentence ('Testing microphone one two three') while watching the level meter. If levels do not recover after 5 seconds, end the take.",
+              "Disconnect Bluetooth entirely and switch to wired earbuds with an inline mic or the laptop's built-in microphone plugged/placed 30–40 cm away; run a fresh 10-second test clip."
+            ]
+          },
+          {
+            "cells": [
+              "Browser says 'Microphone/Camera permission denied' on every retry",
+              "Site permission set to Block, or operating-system privacy toggle disabled for the whole browser.",
+              "Do not start the question. Use the address-bar lock or tune icon to set Camera and Microphone to Allow (or Ask), then reload the page once.",
+              "If macOS still blocks access, quit the browser completely (Cmd+Q) and relaunch so the OS permission change takes effect; verify on the practice question first."
+            ]
+          },
+          {
+            "cells": [
+              "Upload stalls after you press Finish or Next, or the page loses connection",
+              "Weak Wi-Fi signal, VPN or corporate firewall interrupting upload, or laptop sleep during a long upload.",
+              "Stay on the page and do not close the browser tab or press browser Back. Watch the progress bar or status message for 60 seconds to see whether it is advancing.",
+              "Reconnect Wi-Fi or switch off a flaky VPN only if the on-screen instructions permit; use the platform's own Retry Upload button rather than refreshing immediately. If it still fails, screenshot the status with the visible time and contact employer support before the deadline."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "practice-the-round",
@@ -136,8 +448,8 @@
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions one way video interview once while you check A is a recorded round: you answer a fixed list of questions alone on.\n\nIn take 2, one way video interview is what you verify against This page explains how the format works, which questions come up most, how to.\n\nKeep take 3 on one way video interview and compare it with You open it, see a question on screen, and record an answer to a.\n\nCheck the same input again: This page explains how the format works, which questions come up most, how to read your own invitation, and how to rehearse a full round under the same timing before the real one.\n\nIf you export now, re-read this first: This page explains how the format works, which questions come up most, how to read your own invitation, and how to rehearse a full round under the same timing before the real one.\n\nA second pass should still show the following: This page explains how the format works, which questions come up most, how to read your own invitation, and how to rehearse a full round under the same timing before the real one.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "Before you submit: a two-minute final check per answer",
+      "body": "Treat the review screen between recording and submitting as part of the interview, not a formality. On a platform that lets you watch your own take, play each answer once from start to finish with sound on, and check four things in order: your face and framing in the first three seconds (centered, eyes near lens level, nothing bright behind your head), audible voice from your first sentence to your last, a clear result before the timer cut off, and no background interruptions that would embarrass you in front of a hiring panel.\n\nWhen you move past an answer, watch the button label and any confirmation dialog: 'Save and next question' and 'Submit response' do different jobs, and 'Submit interview' is often final and irreversible even though moving between saved questions felt reversible. After you submit the whole interview, stay on the confirmation page until you see a completion message or reference code, take a screenshot for your records, and verify any confirmation email address shown is the one you check daily. If a practice question beforehand made your mic or lighting behave oddly, fix it now rather than after question one. For broader setup habits, reading about [video interview preparation](/video-interview-preparation/) and rehearsing STAR stories with the [behavioral interview questions guide](/behavioral-interview-questions-star/) will cover the material side of the screen."
     }
   ],
   "faq": [
