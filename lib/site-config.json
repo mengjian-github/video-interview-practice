@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:f8fd836d38083a6a438e600ea084e02b53b98113e8ffdbdf167258181a0b24fd",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/mock-video-interview/",
@@ -127,7 +127,7 @@
       ],
       "copyContractRef": "copy:8cd61803976eab26b18d6eec6357d75e627f247ba2f08d951aa0051fe09a4dcb",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -286,7 +286,7 @@
       "description": "What a one way video interview is, the questions to expect, how prep and answer timers work, and a 90-second STAR example you can rehearse.",
       "index": true,
       "navLabel": "One-way interview",
-      "lastModified": "2026-12-24",
+      "lastModified": "2026-12-30",
       "canonical": "/one-way-video-interview/"
     },
     {
