@@ -1,16 +1,23 @@
-import { HeroTool, Section, Cards, Faq, Closing, inline } from "../Layout";
+import { Section, Cards, Faq, Closing, inline, HeroTool } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopySection } from "./HomePage";
-import type { PageContent } from "@/lib/content";
+import type { PageContent, PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
-// The site's newest definition guide (2026-01-27: its own content file under
-// content/one-way-video-interview.json, route already in the plan). Same frame
-// as its siblings: the site header and footer, one hero, the reading sections
-// with the page's own copy, the FAQ and the closing action back into the
-// practice pages. No tool lives here — the guide teaches the format and hands
-// the reader to /mock-video-interview/ and /hirevue-practice/ where they are
-// ready to try, so the tool stays in one place.
+function GuideSection({ section }: { section: PageSection }) {
+  const paragraphs = section.body
+    ? section.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+    : [];
+  const rest: PageSection = { ...section, body: "" };
+  return (
+    <CopySection section={rest}>
+      {paragraphs.map((p, index) => (
+        <p key={index}>{inline(p)}</p>
+      ))}
+    </CopySection>
+  );
+}
+
 export default function OneWayVideoInterviewPage({ content, config }: NativeRouteProps) {
   const faqItems = (content.faq ?? []).map((entry, index) => ({
     key: String(index),
@@ -18,9 +25,9 @@ export default function OneWayVideoInterviewPage({ content, config }: NativeRout
     answer: inline(entry.answer),
   }));
   const related: { label: string; href: string; line: string }[] = [
-    { label: "Mock video interview", href: "/mock-video-interview/", line: "Practise the full mock format, question by question, with feedback on the answers you give." },
+    { label: "Mock video interview", href: "/mock-video-interview/", line: "Record an answer and review it with the four STAR self-ratings." },
     { label: "HireVue practice", href: "/hirevue-practice/", line: "Practise a timed set in the same on-screen conditions a one-way screen asks for." },
-    { label: "STAR interview questions", href: "/behavioral-interview-questions-star/", line: "Answer eight common behavioral questions with STAR, rehearsed to a 90-second clock." },
+    { label: "STAR interview questions", href: "/behavioral-interview-questions-star/", line: "Choose a behavioral prompt and practise explaining your decisions with STAR." },
   ];
   return (
     <>
@@ -37,7 +44,7 @@ export default function OneWayVideoInterviewPage({ content, config }: NativeRout
         </HeroTool>
         <article>
           {content.sections.map((section) => (
-            <CopySection key={section.id} section={section} />
+            <GuideSection key={section.id} section={section} />
           ))}
 
           <Section id="related-pages" title="Related pages">
@@ -58,7 +65,7 @@ export default function OneWayVideoInterviewPage({ content, config }: NativeRout
           <Closing
             id="start"
             title="Practise a mock video interview"
-            line="Now that you know the format, give one round a go in the studio: pick your role and level, choose how long each answer gets, and take the interview."
+            line="Choose a question set or enter your own prompt. Set the preparation and answer timers before you start."
             action={<a className="ss-primary" href="/mock-video-interview/">Practise a mock video interview</a>}
           />
         </article>

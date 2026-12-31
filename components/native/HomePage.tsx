@@ -11,7 +11,9 @@ export function CopySection({ section, level, children }: { section: PageSection
   return (
     <Section id={section.id} title={section.title} lead={undefined} level={level}>
       {children}
-      {section.body ? <div>{inline(section.body)}</div> : null}
+      {section.body?.includes("\n\n")
+        ? section.body.split(/\n{2,}/).map((text, index) => <p key={index}>{inline(text)}</p>)
+        : section.body ? <div>{inline(section.body)}</div> : null}
       {section.items?.length ? (
         section.items.length >= 3 && !section.body ? (
           <Cards>
@@ -23,7 +25,11 @@ export function CopySection({ section, level, children }: { section: PageSection
             ))}
           </Cards>
         ) : (
-          <Points items={section.items.map((item, index) => ({ key: String(index), title: item.title, text: inline(item.body) }))} />
+          <Points items={section.items.map((item, index) => ({
+            key: String(index),
+            title: item.title,
+            ...(item.body?.includes("\n\n") ? { body: item.body } : { text: inline(item.body) }),
+          }))} />
         )
       ) : null}
       {section.steps?.length ? (
@@ -66,7 +72,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
       <main id="main">
         <HeroTool id="studio" title={content.h1} intro={content.heroText}>
           <ToolFrame id="studio-frame" label={strings["studio.frameLabel"]} state="idle">
-            <MockInterviewStudio strings={strings} toolSectionId="studio" />
+            <MockInterviewStudio strings={strings} toolSectionId="practice-controls" />
           </ToolFrame>
         </HeroTool>
         {content.sections.map((section) => (

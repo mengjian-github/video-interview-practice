@@ -2,7 +2,7 @@
   "title": "HireVue Practice — Independent Timed Video Practice",
   "description": "Practise a one-way video interview on your own terms: timed prep and answer countdowns, camera preview, retakes and a downloadable report. Free, in your browser.",
   "h1": "HireVue Practice — Timed Video Practice on Your Own Terms",
-  "heroText": "This page sets up a mock video interview the way a one-way platform does: a question card, a prep countdown, then a fixed recording window. You choose how many questions you take and how long each timer runs, watch yourself in the camera preview, replay every take, retake the ones you want and download the recording as a playable file. Nothing leaves your device: your browser records the video locally and never sends it anywhere. Practice is free with no sign-up — one question or three, as often as you like — and no account, no score. A 30-second prep timer and a 90-second answer timer are the starting point, and both timers stay editable to match the limit an employer names.",
+  "heroText": "Practise answering a question on camera before opening your invitation. This independent guide uses the browser studio to rehearse a timed response, review the recording and save your own STAR notes. Your employer sets the rules for the actual assessment. No employer receives your practice answer from this site.",
   "ctas": [
     {
       "label": "Start a one-way practice",
@@ -50,7 +50,7 @@
             "cells": [
               "Who sets the questions and timers",
               "The employer's invitation: its questions, its answer limit, its retake rule",
-              "You choose quick one-question runs or three-question runs, and both timers are editable"
+              "Choose a question set or enter your own prompt. Adjust the preparation and answer timers separately."
             ],
             "status": "working",
             "evidenceRefs": [
@@ -62,8 +62,8 @@
           {
             "cells": [
               "How long a recorded answer runs",
-              "HireVue's candidate guide says responses are normally around three minutes",
-              "You set the answer timer yourself — 90 seconds by default, editable to any limit"
+              "Check the answer window in your invitation or the instructions for the question.",
+              "The default is 90 seconds. Enter a value between 10 and 600 seconds for a timed rehearsal."
             ],
             "status": "working",
             "evidenceRefs": [
@@ -105,7 +105,7 @@
     {
       "id": "typical-questions",
       "title": "Questions you will likely meet",
-      "body": "The questions below are originals written for this site, grouped the way a one-way screen groups them. Pick the set that matches the role you are applying for, or paste the exact wording from your invitation so the timer you practise against is the timer you will face. For the format itself and the questions one-way platforms ask, read the [one way video interview](/one-way-video-interview/) guide.",
+      "body": "The questions below are originals written for this site, grouped the way a one-way screen groups them. Pick a set for your role or choose Custom and paste a question from your invitation. Set the prep and answer timers separately to match the invitation where possible. For the format itself and the questions one-way platforms ask, read the [one way video interview](/one-way-video-interview/) guide.",
       "items": [
         {
           "title": "General screening",
@@ -125,29 +125,29 @@
         },
         {
           "title": "Competency and STAR method",
-          "body": "Challenge, task, action, result: a structured answer that keeps a timed response on track. Every competency question on this site has a place for each part."
+          "body": "For a behavioural prompt, separate Situation, Task, Action and Result. Ask which decision belonged to you and how a colleague could verify the outcome."
         }
       ]
     },
     {
       "id": "timed-studio-walkthrough",
       "title": "How the timed studio works",
-      "body": "One run is a question card, two countdown rings and your own take. The screens below are the sequence; the tool on the mock interview page runs it for real.",
+      "body": "The mock interview studio shows a question card, a countdown and a progress bar. Follow these four steps to prepare, record an answer and review your take.",
       "steps": [
         {
-          "title": "1 — Read the card",
-          "body": "The question appears on a card. A prep timer counts down before recording starts; the default is 30 seconds, you can skip it, and you can edit it to any length."
+          "title": "Read the card",
+          "body": "Select the question set and read the card. Preparation defaults to 30 seconds. Enter a value from 0 to 300 seconds before starting. Use zero for a cold start."
         },
         {
-          "title": "2 — Answer in the window",
+          "title": "Answer in the window",
           "body": "Recording starts when prep ends. The answer timer runs the window — 90 seconds by default — and the take stops on its own when it reaches zero. Stop early if you have finished."
         },
         {
-          "title": "3 — Replay and retake",
-          "body": "Watch the take straight back. Retake the ones that missed, keep the ones that landed, then download the recording of the ones you keep as a playable file with a matching extension."
+          "title": "Replay and retake",
+          "body": "Play the recording, check your opening and save a copy before moving on. Retake starts a fresh run of that question. Save the report as well if you want to compare the two."
         },
         {
-          "title": "4 — Rate it yourself",
+          "title": "Rate it yourself",
           "body": "At the end, check your answer against the STAR method and rate each part before the next question. The report exports the question, the timings and your four ratings — no score is invented for you."
         }
       ]
@@ -155,7 +155,7 @@
     {
       "id": "what-this-tool-does-not-cover",
       "title": "What this tool does not cover",
-      "body": "Honest limits, so nothing on this page is a promise the tool cannot keep. This section keeps only what the product leaves out by choice; where the tool runs and the limits that follow from it are described on the mock interview page.",
+      "body": "This exercise helps you prepare a spoken answer. Use the invitation to confirm deadlines, recording rules and submission steps. Leave the invitation closed during the rehearsal so you know which window is safe to practise in.",
       "items": [
         {
           "title": "No AI feedback or scoring",
@@ -174,6 +174,41 @@
           "body": "The free practice has no sign-up and no stored history. Pro keeps your custom question sets and progress history — media is never part of that plan."
         }
       ]
+    },
+    {
+      "id": "sample-recheck",
+      "title": "A short rehearsal for a question about competing requests",
+      "body": "Practise explaining a decision when two people need help at once. Try the longer answer first and then shorten it without losing either outcome.",
+      "items": [
+        {
+          "title": "Set up a dispatch problem",
+          "body": "Imagine a customer has a delivery problem while a colleague is waiting for an urgent stock check. You have one pair of hands. How do you decide what to do first, how do you communicate that choice and how do you know the problem is resolved? This is an original exercise for independent HireVue practice. It gives you a decision to explain even if you have never worked in a customer support role.\n\nOpen the [mock video interview studio](/mock-video-interview/) in this site. At the top of the form, check the card before starting. General begins with “Tell me about yourself.” To work on this exercise, select Custom and enter “Tell me about a time two people needed your help at once. How did you choose what to do first?” Make sure the card carries your question. If it still shows the introduction prompt, check the question set and the custom field."
+        },
+        {
+          "title": "Decide what the listener needs to hear",
+          "body": "Write three times on paper. A van leaves at four. The warehouse can change the address until half past three. The stock count is due at five. These times give you a reason for your decision. The customer who sounds more upset may deserve reassurance, but the deadline is what determines which task will become impossible to fix.\n\nGive yourself the default preparation window of 30 seconds. Spend the opening ten identifying the decision. Use the next ten to name the two messages you need to send. Use the final ten to settle on the proof of resolution. Leave the paper with only those three cues in view. You will have enough to remember the order without reading out a script."
+        },
+        {
+          "title": "Try a complete answer",
+          "body": "Here is a fictional example. “I was covering the dispatch desk when a customer reported an old address on a shipment. At the same time, a colleague needed me to count a delivery for the inventory report. I had to make sure both jobs happened before their deadlines. I checked the van schedule and saw that I had less than ten minutes to change the label.”\n\n“I called the warehouse to hold the parcel and told my colleague when I could start the count. I checked the new address with the customer, sent the correction through our normal process and asked dispatch to confirm the label before releasing the parcel. Then I joined my colleague at the loading bay.”\n\n“The warehouse confirmed the corrected label before the van left. We submitted the count fifteen minutes early. The next morning I added the label deadline to our shift handover sheet because the person covering the desk had no easy way to find it.”\n\nKeep the parts you can defend from your own experience. If you worked in a student group, the fixed deadline might have been the last slot for booking a room. If you managed a shop, it might have been the courier collection. A convincing answer explains the cost of waiting and the action you took once you knew that cost."
+        },
+        {
+          "title": "Find the weak point in the recording",
+          "body": "Use Record with camera and listen to the first sentence after the two requests. Can you tell why one job came first? If you hear “I prioritised the urgent issue,” pause and ask which fact made it urgent. A clearer line would be “The address change closed in ten minutes and the stock count was due at five.” Recording that contrast takes only a few seconds and makes the decision understandable.\n\nListen again for what happened to the person who had to wait. A complete response includes the message to the colleague and a realistic time to resume work. If the second request disappears from the middle of the story, the outcome can sound lucky. Put the agreement with your colleague immediately after the decision to hold the parcel."
+        },
+        {
+          "title": "Compare two attempts without losing the first",
+          "body": "Before pressing Retake, download the current recording and export its report. Give the files the same short name with different extensions. Check the saved question and Answer length in the text file. Situation, Task, Action and Result are your own labels. The report cannot tell you whether your explanation sounded considerate or whether the customer understood the next step. Use the audio for that judgement.\n\nTry another delivery with a 60-second limit. Keep the address deadline, the message to the colleague and the two outcomes. Cut the explanation of why you were on the desk. If the timer ends halfway through the stock count result, shorten the opening once more. When you are done speaking, press Stop the take and check the actual answer length. Save the second pair of files with a new name.\n\nCompare the last fifteen seconds of both clips. In one you may have enough time to mention the handover change. In the other you may only have room to confirm delivery and the stock count. Choose the ending that answers the specific question. A prompt about process improvement deserves the handover detail. A prompt about competing requests needs a clear outcome for both people."
+        },
+        {
+          "title": "Recover from a missing recording",
+          "body": "If you have no camera access, switch to Text practice. Type the two deadlines and the action you would take. Finish the run and look for Your written answer. Export the report and find the same sentence under the four ratings. A camera report can instead say that no answer text was saved. Check the separate video file before deciding a recording is missing.\n\nIf the recording shows a picture but you cannot hear your voice, play a known audio clip on the same device. Confirm that the browser can use the microphone you intended. Make a short local test and listen again before starting a full response. If your assessment provides a separate equipment check, use it too. A successful local test cannot confirm an employer’s submission process.\n\nClose the practice tab once you have saved what you need. Return to the invitation through the link your employer supplied. Read the instructions there before starting any assessed question. Keep your rehearsal files private and use the organiser’s support channel for an access problem, a missed confirmation or a request for a different format."
+        },
+        {
+          "title": "Check the timers before a fresh run",
+          "body": "Look at the numbers after you leave each timer field. Entering 9 in the answer field brings it back to 10. A value of 601 becomes 600. Entering 301 in preparation returns 300. If an invitation gives a different limit, write that rule down separately. Do not assume the number you typed stayed on screen. For a long case exercise, use several short practice questions and leave enough time for a separate rehearsal with the actual limit."
+        }
+      ]
     }
   ],
   "faq": [
@@ -187,7 +222,7 @@
     },
     {
       "question": "How long should my recorded answer be?",
-      "answer": "Set the answer timer to the limit in your invitation. HireVue's candidate guide says responses are normally around three minutes; many employers use shorter windows. Practice at the length you will actually be given."
+      "answer": "Check the limit shown for that question in your invitation. Set the answer timer to match it when possible. Aim to finish your outcome with several seconds left for a pause."
     },
     {
       "question": "Does my recording get uploaded anywhere?",
@@ -195,11 +230,11 @@
     },
     {
       "question": "Do I need an account or a subscription?",
-      "answer": "No. Practice is free with no sign-up — one question or three, as often as you like, without creating an account. Pro is optional and only adds saved question sets and progress history."
+      "answer": "You can run a practice question, play the clip and export the text report without signing in. Store any files you want to keep on your own device."
     },
     {
       "question": "What if my browser blocks the camera?",
-      "answer": "Use the timed text practice: the same countdowns and question card with type your answer instead of video. It works when a camera or microphone is unavailable, and you can retry the camera whenever you are ready."
+      "answer": "Select Text practice before starting. You can rehearse the structure with a timer and save your written answer in the report. Check the camera separately before a recorded assessment."
     }
   ],
   "schema": {

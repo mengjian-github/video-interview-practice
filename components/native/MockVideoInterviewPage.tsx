@@ -96,7 +96,7 @@ export default function MockVideoInterviewPage({ content, config }: { route: Rou
           intro={mock.hint ? `${mock.hint}\n\n${content.heroText}` : content.heroText}
         >
           <ToolFrame id="studio-frame" label={strings["studio.frameLabel"]} state="idle">
-            <MockInterviewStudio strings={strings} toolSectionId="studio" />
+            <MockInterviewStudio strings={strings} toolSectionId="practice-controls" />
           </ToolFrame>
         </HeroTool>
         <article>
@@ -113,15 +113,15 @@ export default function MockVideoInterviewPage({ content, config }: { route: Rou
             <Cards>
               <article className="ss-card">
                 <h3><a href="/behavioral-interview-questions-star/">STAR interview questions</a></h3>
-                <p>Answer eight common behavioral questions with STAR, rehearsed to a 90-second clock.</p>
+                <p>Pick a behavioral prompt and outline your situation, task, action and result before you practise.</p>
               </article>
             </Cards>
           </Section>
           {last ? (
             <Closing
               id="start"
-              title={last.title}
-              line={last.body ?? ""}
+              title="Ready for another take?"
+              line="Use the [video interview preparation guide](/video-interview-preparation/) for a camera check. Save your first report before choosing Retake so you can compare both answers."
               action={
                 <a className="ss-primary" href="#studio">
                   {actionLabel}

@@ -2,8 +2,8 @@
   "title": "Mock Video Interview — Timed Practice in Your Browser",
   "description": "Run a mock video interview with a question card, prep and answer timers, recording and playback. Free, private, in your browser — nothing is uploaded.",
   "h1": "Mock Video Interview",
-  "hint": "Pick a run length, allow the camera, and the question card times your read, answer and pause for you.",
-  "heroText": "This page is the studio set up for a mock video interview: pick a quick one-question run or a full three-question set, get a question card with a preparation timer and a 90-second answer timer, and record your take. Everything runs in your browser and nothing is uploaded, so this is free video interview practice that needs no account and no sign-up. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing. The [one way video interview](/one-way-video-interview/) guide explains the format and the questions to expect.",
+  "hint": "Set your prep and answer times, then choose Record with camera or Text practice.",
+  "heroText": "For a mock video interview, pick a question set and practise one answer at a time. The studio gives you 30 seconds to prepare and 90 seconds to answer by default. You can change both timers. To try the code review example below straight away, choose Custom and paste that question. It comes fourth in Engineering. Everything runs in your browser and nothing is uploaded, so this is free video interview practice that needs no account and no sign-up. A one way video interview is exactly this format — a question, a countdown, one recorded take, no interviewer — so you rehearse the real thing. The [one way video interview](/one-way-video-interview/) guide explains the format and the questions to expect.",
   "ctas": [
     {
       "label": "Start a mock interview",
@@ -17,28 +17,28 @@
     }
   ],
   "workedExample": {
-    "heading": "A worked take: what one run looks like on screen",
-    "body": "This example is a complete run you can copy into the studio and change. The inputs are what you would actually set; the output is what the page prints when the run finishes. Swap the question for one from the Engineering set and the output changes with it.",
+    "heading": "A code review question and its text report",
+    "body": "To try this short example, choose Custom and paste the question below. Select Text practice and start the interview. Paste the sample answer when the answer box opens. Let the timer finish, choose your four ratings and select Export the report. Here are five lines from the downloaded TXT file.",
     "fields": [
       {
-        "label": "Run",
-        "value": "Quick run, 1 question"
-      },
-      {
         "label": "Question set",
-        "value": "Engineering"
+        "value": "Custom"
       },
       {
         "label": "Question",
         "value": "Describe a time you reviewed code you disagreed with."
       },
       {
-        "label": "Prep timer",
-        "value": "30 seconds"
+        "label": "Prep time (seconds)",
+        "value": "1"
       },
       {
-        "label": "Answer timer",
-        "value": "90 seconds"
+        "label": "Answer time (seconds)",
+        "value": "10"
+      },
+      {
+        "label": "Sample answer",
+        "value": "I showed a failing test. We fixed the check together and kept the test."
       },
       {
         "label": "STAR self-rating",
@@ -47,26 +47,26 @@
     ],
     "output": [
       "Question: Describe a time you reviewed code you disagreed with.",
-      "Prep: 30 seconds, read once, no notes.",
-      "Answer: 1 take, 88 seconds of the 90 allowed, recorded in this browser.",
-      "STAR self-rating: Situation Mostly, Task Mostly, Action Clearly, Result Partly.",
-      "Report: the question, the question set, the prep time, the answer length and the four STAR ratings."
+      "Question set: Custom",
+      "Prep time: 1s",
+      "Answer length: 10s",
+      "I showed a failing test. We fixed the check together and kept the test."
     ],
     "limitations": [
-      "The report records durations and your own ratings. Nothing scores, grades or ranks the take, and no audio or video leaves the device.",
-      "One worked take is one take. It shows the shape of an answer, not what any employer will decide."
+      "Text practice saves your written answer in the report. It does not make a video. The four ratings are your own assessment.",
+      "The report shows elapsed time. If you stop the answer early, the reported length may be shorter than the timer you set."
     ],
     "troubleshooting": [
-      "Prep ran out before you finished reading: shorten the question card or give yourself 45 seconds of prep in the run settings.",
-      "The answer ends past the timer: the studio stops recording at zero, so trim the last anecdote before you start.",
-      "Playback has no sound: check the browser's microphone permission for this site, then retry the take."
+      "Need more time to read the question? Increase Prep time before you start.",
+      "If the answer box closes too soon, choose a longer answer time for the next take.",
+      "If the TXT file shows the wrong question, choose Custom, check the prompt and start a fresh take."
     ]
   },
   "sections": [
     {
       "id": "mock-formats",
       "title": "Two mock interview formats",
-      "body": "Choose the format that matches the time you have. Both use the same recording and playback, so you can switch between them as often as you like.",
+      "body": "Try one of these two practice routines. A quick run means answering one question. For a full run, repeat the same steps three times, moving on when you are ready. The studio times each question separately.",
       "items": [
         {
           "title": "Quick run: 1 question",
@@ -74,7 +74,7 @@
         },
         {
           "title": "Full run: 3 questions",
-          "body": "Three questions back to back, the way a recorded one way video interview usually works. You answer each one cold, in sequence, which is the part most candidates never rehearse."
+          "body": "Work through three questions in a row. After each answer, save the recording and report if you want to keep them, then choose the next question. Give yourself one take per question to rehearse the pace of a recorded interview."
         }
       ],
       "table": {
@@ -115,12 +115,12 @@
     {
       "id": "three-round-timing",
       "title": "Three-round practice timing plan: read, answer, and pause allocation",
-      "body": "Every question in this studio runs three short rounds in a row: you read the question, you answer against a countdown, and a pause sits between them so the next question does not arrive mid-thought. Allocating those rounds before you press start is the difference between a practice video interview that teaches you something and one that just records you talking. The numbers below are the defaults the studio ships with; all three are editable, so treat them as a starting plan rather than a rule.",
+      "body": "Use the preparation countdown for two things. Read the question once, choose your example, then leave a few seconds to settle before you speak. The answer countdown starts when prep ends, or sooner if you skip the remaining prep. The pause comes out of your prep time. You decide how much of that time to save for it.",
       "table": {
         "caption": "A three-round allocation for one 90-second answer",
         "columns": [
           "Round",
-          "Default",
+          "Suggested timing",
           "What you do in it"
         ],
         "rows": [
@@ -356,15 +356,15 @@
     {
       "id": "formal-timed-rules",
       "title": "How to transition into formal one-way video interview timed rules",
-      "body": "When the practice stops feeling like practice, move to the real constraints. A formal one-way video interview gives you a fixed prep window, a fixed answer window, and usually no retake — the three things this page lets you edit. The transition is a set of constraints you turn on one at a time, so the format stops being a studio setting and starts being a rule you are used to. The full rules of that format, including the question types employers actually send, are in the [one way video interview](/one-way-video-interview/) guide, and when you want the questions themselves, the [behavioral interview questions with STAR answers](/behavioral-interview-questions-star/) guide lists eight with a structure you can rehearse against the same clocks. When you want those constraints against an employer-branded invitation instead of a studio setting, the [hirevue practice](/hirevue-practice/) page runs the same timers at the limits a HireVue-style invitation names.",
+      "body": "When the practice stops feeling like practice, move to the real constraints. Check the invitation for the preparation window, answer limit and rules on retakes. Match both timers in the studio and decide in advance how many takes you will allow yourself. The full rules of that format, including the question types employers actually send, are in the [one way video interview](/one-way-video-interview/) guide, and when you want the questions themselves, the [behavioral interview questions with STAR answers](/behavioral-interview-questions-star/) guide gives you examples with a structure you can rehearse against the same clocks. When you want those constraints against an employer-branded invitation instead of a studio setting, the [hirevue practice](/hirevue-practice/) page lets you rehearse against a clock.",
       "items": [
         {
-          "title": "Step 1: lock the timers",
-          "body": "Set prep to the number the invitation states, usually 30 or 60 seconds, and set the answer to its limit. Editable timers were for rehearsal; fixed timers are for the transition."
+          "title": "Step 1: match the invitation timers",
+          "body": "Set prep to the time on the invitation, often 30 or 60 seconds, and set the answer timer to its limit. Leave those settings alone for the rest of your rehearsal."
         },
         {
-          "title": "Step 2: remove the retake",
-          "body": "Run three questions back to back with one take each, exactly as a full run does. The retake button is the habit to break first, because the real format does not have one."
+          "title": "Step 2: skip the retake",
+          "body": "Give each question one take, even if you stumble. If the invitation limits retakes, practise moving on to the next question while the urge to fix your last sentence is still fresh."
         },
         {
           "title": "Step 3: add the environment",
@@ -379,9 +379,9 @@
     {
       "id": "role-question-sets",
       "title": "Questions by role",
-      "body": "Question sets are written for four roles, with behavioral questions included in each. Randomize the order for unpredictability, or paste in your own question list and drill exactly the questions you expect.",
+      "body": "Choose General, Engineering, Sales or Customer support to work through the built-in questions in order. For a different order, shuffle your own prompts on paper and enter one at a time in Custom. Try the examples below to practise the part of the job you find hardest to explain.",
       "table": {
-        "caption": "Sample question from each role set",
+        "caption": "Sample questions to try in Custom",
         "columns": [
           "Role",
           "Format",
@@ -435,7 +435,7 @@
     {
       "id": "review-and-star-checklist",
       "title": "Review your take",
-      "body": "After each answer the studio shows its duration and plays the recording back. At the end you get a practice report: the questions you faced, how long each answer ran, your ratings and the private practice note. New to the studio? The [About](/about/) page explains who it serves, how a run works and why your recordings never leave your device.",
+      "body": "After each answer, check the time you used and press play to review your recording. Your report covers the current question, the set, the time spent preparing and answering, and your own ratings. Save a report for each question if you want a record of the whole rehearsal. New to the studio? The [About](/about/) page explains who it serves, how a run works and why your recordings never leave your device.",
       "items": [
         {
           "title": "STAR checklist, self-rated",
@@ -447,7 +447,7 @@
         },
         {
           "title": "Download and retake",
-          "body": "Download the recording of any take as a playable file, redo it as often as you like, and download the finished practice report with it."
+          "body": "Download the video and the text report separately before you choose Retake, move on or clear the session. Give each file a name you will recognise, such as the question topic and take number, so you can compare two answers later."
         }
       ]
     },
@@ -474,7 +474,7 @@
   "faq": [
     {
       "question": "How long does a full mock video interview take?",
-      "answer": "A full three-question run is roughly six minutes of recording: 30 seconds of preparation and 90 seconds of answer time per question, plus whatever you spend on playback and rating. Most people finish a complete cycle — record, review, retake — in 10 to 15 minutes."
+      "answer": "Allow six minutes for three questions at the default settings, plus time to review and move on. Each question gives you 30 seconds to prepare and 90 seconds to answer. Recording starts with the answer, so three full answers add up to four and a half minutes of video. You can finish each answer early."
     },
     {
       "question": "Do I need an account to practice?",
@@ -490,7 +490,7 @@
     },
     {
       "question": "What happens to my recordings?",
-      "answer": "Recordings are made and kept on your device only. You can replay, retake or download each take, and clearing your session deletes the local takes. The site never uploads your audio or video and there is no account tied to them."
+      "answer": "The current recording stays in your browser. Replay it or download it before you choose Retake, change questions or clear the session. Clearing the session removes the take from the player. Files you already saved stay on your device."
     }
   ],
   "schema": {

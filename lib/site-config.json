@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:f8fd836d38083a6a438e600ea084e02b53b98113e8ffdbdf167258181a0b24fd",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/mock-video-interview/",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:a16d2a0da9dcc3c930a5b31dd1d1fc5256711b2f3eb2715c092c23e126e1efff",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -127,7 +127,7 @@
       ],
       "copyContractRef": "copy:8cd61803976eab26b18d6eec6357d75e627f247ba2f08d951aa0051fe09a4dcb",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/contact/",
@@ -286,7 +286,7 @@
       "description": "What a one way video interview is, the questions to expect, how prep and answer timers work, and a 90-second STAR example you can rehearse.",
       "index": true,
       "navLabel": "One-way interview",
-      "lastModified": "2026-12-24",
+      "lastModified": "2026-12-31",
       "canonical": "/one-way-video-interview/"
     },
     {
@@ -297,7 +297,7 @@
       "description": "Learn the four-step STAR answer structure, see 8 common behavioral interview questions, study a timed 90-second sample, then record each one on camera.",
       "index": true,
       "navLabel": "STAR interview questions",
-      "lastModified": "2026-12-26",
+      "lastModified": "2026-12-31",
       "canonical": "/behavioral-interview-questions-star/"
     },
     {
@@ -308,7 +308,7 @@
       "description": "A practical video interview preparation routine: a 15-minute tech check, lighting and framing fixes, and a 60–90 second timed-answer pacing plan.",
       "index": true,
       "navLabel": "Video interview prep",
-      "lastModified": "2026-12-28",
+      "lastModified": "2026-12-31",
       "canonical": "/video-interview-preparation/"
     }
   ],
@@ -1301,10 +1301,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [

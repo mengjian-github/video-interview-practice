@@ -29,8 +29,8 @@ export default function HirevuePracticePage({ route, content, config }: { route:
           {last ? (
             <Closing
               id="start"
-              title={last.title}
-              line={last.body ?? ""}
+              title="Ready to practise the question?"
+              line="Choose Custom in the studio, enter the prompt and save your first report before trying a shorter answer."
               action={<a className="ss-primary" href="/mock-video-interview/">{actionLabel}</a>}
             />
           ) : null}

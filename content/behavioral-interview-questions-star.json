@@ -62,7 +62,7 @@
       "items": [
         {
           "title": "Why the budget works at any answer length",
-          "body": "The proportions scale. If your real interview gives you two minutes, double every window and the shape holds: one-sixth scene, one-ninth stake, just under half action, the remainder outcome. If it gives you sixty seconds, halve them. What never scales away is the order — an answer that spends fifty seconds on the setting has already spent the seconds the Action beat needed, and no amount of fast talking at the end recovers them."
+          "body": "The proportions scale. If your real interview gives you two minutes, increase each window by one-third and the shape holds: one-sixth scene, one-ninth stake, just under half action, the remainder outcome. If it gives you sixty seconds, shorten each original window by one-third. What never scales away is the order — an answer that spends fifty seconds on the setting has already spent the seconds the Action beat needed, and no amount of fast talking at the end recovers them."
         },
         {
           "title": "Signposting the seams between beats",
@@ -76,8 +76,14 @@
           "title": "Practising the budget one beat at a time",
           "body": "Do not rehearse a ninety-second answer end to end on day one; it collapses into a memorised paragraph and dies at the first follow-up. Instead, drill single beats against a stopwatch. Ten runs of only the Action beat, each starting cold from a one-line prompt, teach your mouth how much material forty seconds actually holds — usually two decisions and one conversation, not five. Then ten runs of the Result beat alone, each ending on a number or a verdict rather than trailing into feelings. Only when every beat can stand alone do you stitch the four together, and even then keep two spare endings ready: a full one for a generous clock and a compressed one for an interviewer who interrupts. The rehearsal aim is not recall of sentences; it is calibration of seconds."
         },
-        "Silent time is part of the budget: pausing for a full second after the result lands signals confidence, whereas rushing to fill every gap often pushes candidates past 95 seconds and into the interviewer's next question.",
-        "Articulation beats speed: if your natural speaking cadence runs closer to 120 words per minute, aim for roughly 175 spoken words instead of 210 so you never sacrifice consonant clarity or breath control just to squeeze in an extra adjective."
+        {
+          "title": "",
+          "body": "Silent time is part of the budget: pausing for a full second after the result lands signals confidence, whereas rushing to fill every gap often pushes candidates past 95 seconds and into the interviewer's next question."
+        },
+        {
+          "title": "",
+          "body": "Articulation beats speed: if your natural speaking cadence runs closer to 120 words per minute, aim for roughly 175 spoken words instead of 210 so you never sacrifice consonant clarity or breath control just to squeeze in an extra adjective."
+        }
       ]
     },
     {
@@ -374,9 +380,18 @@
           "title": "Compressing without losing the examiner's evidence",
           "body": "Every cut should remove scenery, never proof. Before deleting anything, ask which sentences carry evidence an interviewer could write down — a number, a named trade-off, a decision you personally made — and protect those first. Atmosphere is the safe donor: weather, office layout, a character's backstory, the history of the project before you joined. One trick works almost every time: convert a chain of events into a single clause of consequence. Three sentences about how the requirements churned become one sentence — requirements moved twice in a month — which frees roughly eight seconds for the Action beat. Read the compressed draft aloud; if the pivot to what you did arrives later than the halfway mark, cut another layer of background."
         },
-        "Procurement delay before: 'Our logistics vendor had customs problems at Rotterdam and several departments kept escalating to me every morning and I had to coordinate spreadsheets between shipping and warehouse managers.' After: 'When a customs hold stranded 14 pallets in Rotterdam with five days to a trade show, I compared air freight ($3,800) against a bonded warehouse transfer and partial advance shipment.' Trade-off named in eleven words: paying a $900 surcharge to fly the three demo-critical cartons while the remaining eleven pallets cleared customs overland. Keep the freight comparison; delete the spreadsheet complaint.",
-        "Laboratory contamination before: 'Our immunoassay plates were giving inconsistent absorbance readings across replicates and our principal investigator was worried about missing a grant submission deadline.' After: 'When replicate variance doubled the night before a grant figure lock, I isolated the cause to an uncalibrated pipette, re-ran one calibration plate and documented a two-person verification check.' The pipette diagnosis and variance numbers prove technical rigor; the atmospheric description of who felt worried adds nothing an interviewer can grade.",
-        "Hospitality short-staffing before: 'It was a holiday weekend and two banquet servers called out sick at the last minute so we were extremely short-handed and had a 200-guest corporate dinner starting.' After: 'With two servers out 45 minutes before a 200-guest dinner, I redeployed two bartenders to beverage service, pre-batched three signature drinks and staggered entrée firing by four minutes per table.' Guests never noticed a delay and the client rebooked; compressing the panic into one clause leaves forty seconds for the staffing math."
+        {
+          "title": "",
+          "body": "Procurement delay before: 'Our logistics vendor had customs problems at Rotterdam and several departments kept escalating to me every morning and I had to coordinate spreadsheets between shipping and warehouse managers.' After: 'When a customs hold stranded 14 pallets in Rotterdam with five days to a trade show, I compared air freight ($3,800) against a bonded warehouse transfer and partial advance shipment.' Trade-off named in eleven words: paying a $900 surcharge to fly the three demo-critical cartons while the remaining eleven pallets cleared customs overland. Keep the freight comparison; delete the spreadsheet complaint."
+        },
+        {
+          "title": "",
+          "body": "Laboratory contamination before: 'Our immunoassay plates were giving inconsistent absorbance readings across replicates and our principal investigator was worried about missing a grant submission deadline.' After: 'When replicate variance doubled the night before a grant figure lock, I isolated the cause to an uncalibrated pipette, re-ran one calibration plate and documented a two-person verification check.' The pipette diagnosis and variance numbers prove technical rigor; the atmospheric description of who felt worried adds nothing an interviewer can grade."
+        },
+        {
+          "title": "",
+          "body": "Hospitality short-staffing before: 'It was a holiday weekend and two banquet servers called out sick at the last minute so we were extremely short-handed and had a 200-guest corporate dinner starting.' After: 'With two servers out 45 minutes before a 200-guest dinner, I redeployed two bartenders to beverage service, pre-batched three signature drinks and staggered entrée firing by four minutes per table.' Guests never noticed a delay and the client rebooked; compressing the panic into one clause leaves forty seconds for the staffing math."
+        }
       ],
       "table": {
         "caption": "Retire these phrases; say this instead",
@@ -480,7 +495,7 @@
       "steps": [
         {
           "title": "Pick your prompt",
-          "body": "Open /mock-video-interview/ and choose a quick one-question run or a three-question set, or paste your own prompts — the ten questions above are a ready-made custom set, one per line, weakest topics first while you still have energy for retakes."
+          "body": "Open /mock-video-interview/ and start with the question you find hardest. Choose Custom in the Question set menu and paste one prompt. For a three-question rehearsal, save each report before you enter the next prompt and start again."
         },
         {
           "title": "Face the countdowns",
@@ -492,11 +507,11 @@
         },
         {
           "title": "Replay, retake or rate",
-          "body": "Play each recording back, retake it if the take missed its shape entirely, then rate your own answer on the four STAR sliders. Compare the reported durations against the 15 / 10 / 40 / 25 budget: a take that never reached the result is a structure problem — shorten the situation and task, not the whole answer."
+          "body": "Watch the recording and mark the point where you first mention the result. Compare that point with your 15 / 10 / 40 / 25 plan. If you ran out of time, shorten the setup before your next take. Use the four dropdowns to rate Situation, Task, Action and Result yourself."
         },
         {
           "title": "Export the report",
-          "body": "Download the plain-text report, which carries your prompts, the recorded timings and your STAR self-ratings, and keep it next to your written drafts so the next session starts from evidence rather than memory."
+          "body": "Download the TXT report for the current question before you move on. It includes the preparation and answer times and your STAR ratings. To compare recordings, save each video separately and give it the same file stem as its report."
         },
         {
           "title": "Decide the retake rule before you press record",
@@ -507,26 +522,26 @@
           "body": "After each session, write down the single beat that overran and the single sentence that came out vague. Two lines per session, nothing more. A log of six sessions shows you a pattern — usually an Action beat that swallows the Result — and that pattern is what your next rehearsal should attack, not the whole answer again."
         },
         {
-          "title": "Fix a retake budget before you press record",
-          "body": "Decide — three takes per question, then move on — and honour it. Retakes past the cap teach polishing, not performing; a capped set teaches recovery, which is what a real interviewer sees when you stumble."
+          "title": "Check what the second take changed",
+          "body": "Put the two reports side by side. If your Action rating improved but your Result is still vague, listen for the sentence that connects your decision to the outcome. Write that sentence down before you switch topics."
         },
         {
-          "title": "Keep a misses log between sessions",
-          "body": "After each session, write the two beats that broke: the Task that drifted into team history, the Result that trailed off. Next session, rehearse only those beats. Ten focused minutes beat an hour of full runs."
+          "title": "Revisit the example with a different prompt",
+          "body": "Try the same example later with a question about a different skill. A story about fixing a missed deadline can also show how you communicated a risk. Keep the facts the same and change which decision you explain."
         }
       ],
       "items": [
         {
           "title": "1. Pick a prompt",
-          "body": "Open the question-set menu in the studio and choose General, Engineering or another built-in set, then step through until one of the ten behavioral questions appears. To drill a specific story, choose the Custom question option and type one prompt into the custom question field, for example “Tell me about a time you disagreed with a teammate about a deadline.” Commit to that prompt for the whole round so you practise structuring on demand, not picking the easiest story after seeing the clock."
+          "body": "Choose a built-in set in the Question set menu to practise with the studio’s own prompts. To rehearse one of the ten questions above, select Custom and paste that question into the field labelled “Paste a question to answer instead”. You can also type your own prompt, for example “Tell me about a time you disagreed with a teammate about a deadline.” Commit to that prompt for the whole round so you practise structuring on demand, not picking the easiest story after seeing the clock."
         },
         {
           "title": "2. Set prep and answer countdowns",
-          "body": "Type the preparation budget into the Prep seconds field and the answer budget into the Answer seconds field (both accept 0 to 300 seconds). For question-only drills, try 30 seconds of preparation and 90 seconds of answering; to train tighter economy, drop the answer limit to 75 seconds for one round and notice which beat you protect. When you want to rehearse spontaneous delivery, skip preparation or set prep to zero and begin speaking as soon as the question lands."
+          "body": "Enter 0 to 300 in the Prep time (seconds) field and 10 to 600 in the Answer time (seconds) field. For question-only drills, try 30 seconds of preparation and 90 seconds of answering; to train tighter economy, drop the answer limit to 75 seconds for one round and notice which beat you protect. When you want to rehearse spontaneous delivery, skip preparation or set prep to zero and begin speaking as soon as the question lands."
         },
         {
           "title": "3. Record the take on camera",
-          "body": "Choose camera recording and allow camera and microphone access when the browser asks once. Sit so your face is lit from the front, put your keyword card just beside the lens, and press start once preparation ends. Speak to the lens as if it were the interviewer's eyes, and stop cleanly on your Result sentence rather than adding a trailing summary. If a browser or camera error interrupts you, switch to the studio's text practice mode to keep rehearsing the structure without losing the round."
+          "body": "Choose Record with camera under Practice mode. Sit so your face is lit from the front and put your keyword card just beside the lens. Select Start the interview and allow camera and microphone access if prompted. The answer timer starts automatically when preparation ends. Select Skip prep to begin sooner. Speak to the lens as if it were the interviewer's eyes, and stop cleanly on your Result sentence rather than adding a trailing summary. If the studio switches to Text practice because recording is unavailable, type your answer instead."
         },
         {
           "title": "4. Replay, rate and retake",
@@ -648,11 +663,7 @@
     {
       "id": "keep-practicing",
       "title": "Keep Practicing: Mock Interviews and One-Way Format Notes",
-      "body": [
-        "You do not need fifty stories to handle behavioral interview questions STAR interviewers ask; you need six to eight flexible ones that you can deliver cleanly and adapt without losing honesty. Choose a small portfolio spanning conflict, failure, leadership, tight deadlines, changing requirements, persuading a sceptical colleague and a project you are proud of. Give each story a short label, keep it in a notes file with the four beats and its metric, and rehearse it until you can compress or expand it without losing the Result.",
-        "Take the ten questions on this page into the [mock video interview studio](/mock-video-interview/): pick a prompt, set the preparation and answer countdowns, record, rate with STAR and download your report. Review the recording with sound on, then once on mute to check eye line and posture, and share the exported TXT report with a mentor when you want feedback on your self-ratings. Two focused runs with one deliberate change per retake teach you more than ten unreviewed takes in a row.",
-        "For recorded-platform rules, prompt windows and submission formats, see the [one-way video interview guide](/one-way-video-interview/) — those platform specifics are covered there and not repeated here. Your next best action is simple: pick one question from the ten-question table above, write your four beats in plain words, and [start a timed mock video interview](/mock-video-interview/) while the structure is still fresh. If the camera, lighting or setup itself is the part you have not rehearsed, the [video interview preparation guide](/video-interview-preparation/) walks through the tech check, lighting fixes and timed-answer pacing first."
-      ],
+      "body": "You do not need fifty stories to handle behavioral interview questions STAR interviewers ask; you need six to eight flexible ones that you can deliver cleanly and adapt without losing honesty. Choose a small portfolio spanning conflict, failure, leadership, tight deadlines, changing requirements, persuading a sceptical colleague and a project you are proud of. Give each story a short label, keep it in a notes file with the four beats and its metric, and rehearse it until you can compress or expand it without losing the Result.\n\nTake the ten questions on this page into the [mock video interview studio](/mock-video-interview/): pick a prompt, set the preparation and answer countdowns, record, rate with STAR and download your report. Review the recording with sound on, then once on mute to check eye line and posture, and share the exported TXT report with a mentor when you want feedback on your self-ratings. Two focused runs with one deliberate change per retake teach you more than ten unreviewed takes in a row.\n\nFor recorded-platform rules, prompt windows and submission formats, see the [one-way video interview guide](/one-way-video-interview/) — those platform specifics are covered there and not repeated here. Your next best action is simple: pick one question from the ten-question table above, write your four beats in plain words, and [start a timed mock video interview](/mock-video-interview/) while the structure is still fresh. If the camera, lighting or setup itself is the part you have not rehearsed, the [video interview preparation guide](/video-interview-preparation/) walks through the tech check, lighting fixes and timed-answer pacing first.",
       "items": [
         {
           "title": "Practice in the mock video interview studio",

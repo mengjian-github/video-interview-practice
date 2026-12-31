@@ -23,11 +23,11 @@
       "steps": [
         {
           "title": "Pick the question",
-          "body": "Leave the question set on General, which opens on “Tell me about a project you are proud of.” Set prep to 30 and answer time to 90, keep the camera mode, and press [Start the interview](#studio)."
+          "body": "General opens with “Tell me about yourself.” For the project example, choose Custom and type “Tell me about a project you are proud of.” Set preparation to 30 seconds and answer time to 90. Choose Record with camera and press [Start the interview](#studio)."
         },
         {
           "title": "Use the 30-second prep",
-          "body": "Say the four beats under your breath — the situation, your task, the actions you personally took, the result with a number."
+          "body": "In the first ten seconds, pick the project. In the next ten, identify the decision you made. Use the final ten to recall the result. If you reach the answer timer without a result in mind, try a smaller story with an outcome you can explain."
         },
         {
           "title": "Answer against the clock",
@@ -35,19 +35,19 @@
         },
         {
           "title": "Watch the take back",
-          "body": "When the timer ends, the recorded take appears in the same panel with the exact prep and answer times underneath, ready to replay before a retake."
+          "body": "When the timer ends, check the prep and answer times in whole seconds above the player. Replay the take before you record another."
         },
         {
           "title": "Grade and retake",
-          "body": "Check the take against the four-point report below, fill in the STAR self-check, and download the report. Retake the same question, or move to the next one in the set."
+          "body": "Choose a label for each of the four STAR lines. Export the report and save the recording separately before pressing Retake. Compare a change in phrasing by listening to both clips."
         }
       ],
       "table": {
         "caption": "The four report lines, and what actually moves each one up a band",
         "columns": [
-          "Report line",
-          "Stuck at “some” usually means",
-          "What moves it to “most”"
+          "STAR line",
+          "What might lead you to choose Partly",
+          "Evidence to listen for before choosing Mostly"
         ],
         "rows": [
           {
@@ -113,11 +113,11 @@
     {
       "id": "pro-saves",
       "title": "Practising alone vs with a friend",
-      "body": "Solo runs and paired runs train different failures. Alone, you grade yourself against the four-point check; with a partner, they ask the questions live and watch you answer on camera.",
+      "body": "Try a short video interview practice session alone, then play a saved recording to a friend who has agreed to listen. Ask them to summarise what you did before you explain the story. This exercise happens outside the studio.",
       "table": {
         "caption": "What each mode trains",
         "columns": [
-          "",
+          "Review focus",
           "Practising alone",
           "Practising with a friend"
         ],
@@ -145,6 +145,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "sample-recheck",
+      "title": "A coaching exercise you can run with two saved answers",
+      "body": "Use this video interview practice exercise when you know what happened in a project but struggle to explain your own contribution. It takes one prompt, two recordings and a few minutes of listening. Pick an example you can discuss without naming clients or sharing confidential details. The story below is fictional. Replace the people, work and outcome with facts from your experience.\n\nChoose Custom and enter “Tell me about a time you helped a teammate learn a new skill.” Write four short reminders on a piece of paper. For this example they are library, Friday, damaged book and solo shift. They point to the setting, the deadline, one decision and the result. Keep the paper low enough that you can glance at it without losing sight of the camera for a whole sentence.",
+      "items": [
+        {
+          "title": "Check the text report",
+          "body": "Before using the camera, try Text practice. Set preparation to one second and answer time to ten seconds for a quick check of the controls. Paste a short outline during the answer window. A useful test line is “I taught Sam how to process a damaged return. He ran the desk alone on Friday.” When the clock ends, find Your written answer. If the ending is missing, repeat with a longer answer time before working on delivery.\n\nThis first report gives you a way to check your video interview practice setup. Select Mostly for Situation, Partly for Task, Clearly for Action and Mostly for Result. Export the report. Open mock-interview-report.txt and look for the question, Custom, the prep time, the answer length and those four labels in order. A completed ten-second run shows an answer length of ten seconds. Stopping early can shorten the reported time. The report rounds the answer length to whole seconds and shows at least one second. The written answer appears after the ratings."
+        },
+        {
+          "title": "A short story about teaching a colleague",
+          "body": "Now try a fuller answer on camera. Set the timers back to 30 and 90 seconds. During preparation, say the four reminders once. Start by giving the listener a reason to care about Friday. Here is one possible opening. “Our library was changing its lending system. On Friday I would be off site, and Sam was scheduled to handle the returns desk alone. He could already check in ordinary books. A damaged book still brought the queue to a halt.”\n\nGive the listener a decision to follow. “I had two afternoons to help him handle exceptions. I made three test returns, including a book with a torn cover. Instead of demonstrating all three, I asked Sam to show me his first step. He was closing the return before adding the damage note. I drew the two screens side by side and asked him to mark the point where the note belonged. Then we changed the book and tried again without the drawing.”\n\nFinish with something you could verify. “Sam handled the desk on Friday. When I checked the exception log on Monday, both damaged returns had a note and the correct next step.” The log matters because it tells the listener how you know the training worked. If you never saw a log in your own example, use what you actually observed. A colleague completing the task without another reminder can be enough."
+        },
+        {
+          "title": "Listen before choosing a rating",
+          "body": "On playback, give yourself three separate listening jobs. First listen for the deadline. Next find the moment where the speaker changes the teaching method. Finally listen for proof that Sam could repeat the task. During video interview practice it is tempting to watch your face the whole time. Looking away for one replay makes a missing detail much easier to hear. Watch the image separately to check the framing and whether your eyes keep returning to the notes.\n\nUse the STAR self-check after watching the clip. The studio records your choice of Not yet, Partly, Mostly or Clearly. If you said that the team trained Sam but never explained the test returns, mark Action as Partly and write down the missing decision. Save the report and download the clip while this review is on screen. The camera report contains the question, timing and ratings. It does not contain a transcript. Play the downloaded recording to check that you saved the answer you meant to keep."
+        },
+        {
+          "title": "Save the change you can hear",
+          "body": "For the second round of video interview practice, change one thing. Keep the question and the two timer settings. Press Retake only when you are ready for the preparation clock to run again. Replace the vague middle with a sentence about the damage note. Leave the opening and closing alone. The new review starts with fresh ratings. Choose them again after listening and export the revised report to a separate file.\n\nLabel the first pair of files “library original” and the next pair “library revision” while keeping their file extensions. Compare the two Action lines. If you moved from Partly to Clearly, play the sentence that earned the change. If the second answer is shorter but has lost Friday’s outcome, restore that sentence. The shorter version only helps if a listener can still explain the result."
+        },
+        {
+          "title": "Ask a friend to test the explanation",
+          "body": "A friend can make the next video interview practice session harder in a useful way. Ask them to listen once and describe the problem without looking at the prompt. If they remember the broken book but cannot say who did the teaching, move your decision earlier. If they remember your drawing but miss the reason for it, add the order of the two screens. Ask what they heard before telling them which version you prefer.\n\nTo practise the General opener, put the project aside and switch the question set back to General. Give your current role, one example of the work you enjoy and a reason for applying. A library assistant might start with “I help readers get what they need at a busy returns desk. I especially like training colleagues on unfamiliar systems. That is why this role supporting new branches caught my attention.” Use the project story as supporting evidence if you have time."
+        },
+        {
+          "title": "Protect details and check the microphone",
+          "body": "If your example involves confidential work, substitute a fictional setting while you practise the delivery. Leave real names, account numbers and internal records out of the prompt. A safe version of the library example can use an imaginary branch and three invented books. Keep the order of the decisions intact so that you still have a real explanation to give. In an actual interview, choose an experience you can describe truthfully within the limits of what you may share.\n\nIf your camera clip plays silently, check the output volume with a file you know contains sound. Then look at the microphone selected in your browser and check its input meter while you speak. Make another short recording after changing just one setting. Listen to the first and last words through the same headphones. A moving preview tells you that the camera works, but it tells you very little about the microphone."
+        },
+        {
+          "title": "Finish with a listening test",
+          "body": "If the clocks keep drawing your attention away from the question, try a separate listening exercise. Turn the screen away during playback. Mark the moment you hear a change from background to action. Ask a friend to mark that moment independently. A large disagreement often points to a vague verb such as “supported” or “helped.” Replace it with the actual action, such as drawing the two screens or setting up the sample returns.\n\nEnd your video interview practice by playing the files you want to keep outside the studio. Check the sound at the beginning and the last sentence. Store only recordings you are comfortable keeping on this device. Clear the take when you are finished. A file already saved in Downloads needs separate attention on a shared computer. For a fresh question, open the [mock video interview studio](/mock-video-interview/) and try the same review method with a different example."
+        }
+      ]
     }
   ],
   "faq": [
@@ -158,7 +193,7 @@
     },
     {
       "question": "Can I use my own questions?",
-      "answer": "Yes. Besides the six built-in sets, the custom box takes any question you paste, and it runs through the same prep-and-answer loop."
+      "answer": "Yes. Choose General, Engineering, Sales or Customer support for a built-in set. Choose Custom to enter a prompt of your own. Your question appears on the card and in the exported report."
     },
     {
       "question": "What if I have no camera?",
@@ -166,7 +201,7 @@
     },
     {
       "question": "How many retakes do I get?",
-      "answer": "As many as you want on the free tier — retake the same question or move through the whole set without a cap."
+      "answer": "The practice studio lets you repeat a question from review. Save what you want to compare before pressing Retake. An employer sets separate rules for its own interview."
     },
     {
       "question": "What does the downloaded report contain?",
