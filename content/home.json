@@ -153,31 +153,209 @@
       "items": [
         {
           "title": "Check the text report",
-          "body": "Before using the camera, try Text practice. Set preparation to one second and answer time to ten seconds for a quick check of the controls. Paste a short outline during the answer window. A useful test line is “I taught Sam how to process a damaged return. He ran the desk alone on Friday.” When the clock ends, find Your written answer. If the ending is missing, repeat with a longer answer time before working on delivery.\n\nThis first report gives you a way to check your video interview practice setup. Select Mostly for Situation, Partly for Task, Clearly for Action and Mostly for Result. Export the report. Open mock-interview-report.txt and look for the question, Custom, the prep time, the answer length and those four labels in order. A completed ten-second run shows an answer length of ten seconds. Stopping early can shorten the reported time. The report rounds the answer length to whole seconds and shows at least one second. The written answer appears after the ratings."
+          "body": "Before using the camera, try Text practice. Set preparation to one second and answer time to ten seconds for a quick check of the controls. Paste a short outline during the answer window. A useful test line is “I taught Sam how to process a damaged return. He ran the desk alone on Friday.” When the clock ends, find Your written answer. If the ending is missing, repeat with a longer answer time before working on delivery.\n\nThis first report gives you a way to check your video interview practice setup.",
+          "list": [
+            "Select Mostly for Situation, Partly for Task, Clearly for Action and Mostly for Result.",
+            "Export the report.",
+            "Open mock-interview-report.txt and look for the question, Custom, the prep time, the answer length and those four labels in order.",
+            "A completed ten-second run shows an answer length of ten seconds. Stopping early can shorten the reported time.",
+            "The report rounds the answer length to whole seconds and shows at least one second.",
+            "The written answer appears after the ratings."
+          ]
         },
         {
           "title": "A short story about teaching a colleague",
-          "body": "Now try a fuller answer on camera. Set the timers back to 30 and 90 seconds. During preparation, say the four reminders once. Start by giving the listener a reason to care about Friday. Here is one possible opening. “Our library was changing its lending system. On Friday I would be off site, and Sam was scheduled to handle the returns desk alone. He could already check in ordinary books. A damaged book still brought the queue to a halt.”\n\nGive the listener a decision to follow. “I had two afternoons to help him handle exceptions. I made three test returns, including a book with a torn cover. Instead of demonstrating all three, I asked Sam to show me his first step. He was closing the return before adding the damage note. I drew the two screens side by side and asked him to mark the point where the note belonged. Then we changed the book and tried again without the drawing.”\n\nFinish with something you could verify. “Sam handled the desk on Friday. When I checked the exception log on Monday, both damaged returns had a note and the correct next step.” The log matters because it tells the listener how you know the training worked. If you never saw a log in your own example, use what you actually observed. A colleague completing the task without another reminder can be enough."
+          "body": "Now try a fuller answer on camera. Set the timers back to 30 and 90 seconds. During preparation, say the four reminders once. Start by giving the listener a reason to care about Friday. Here is one possible opening. “Our library was changing its lending system. On Friday I would be off site, and Sam was scheduled to handle the returns desk alone. He could already check in ordinary books. A damaged book still brought the queue to a halt.”\n\nGive the listener a decision to follow. “I had two afternoons to help him handle exceptions. I made three test returns, including a book with a torn cover. Instead of demonstrating all three, I asked Sam to show me his first step. He was closing the return before adding the damage note. I drew the two screens side by side and asked him to mark the point where the note belonged. Then we changed the book and tried again without the drawing.”\n\nFinish with something you could verify. “Sam handled the desk on Friday. When I checked the exception log on Monday, both damaged returns had a note and the correct next step.” The log matters because it tells the listener how you know the training worked. If you never saw a log in your own example, use what you actually observed. A colleague completing the task without another reminder can be enough.",
+          "table": {
+            "caption": "Four reminders, four STAR parts",
+            "columns": [
+              "STAR part",
+              "Reminder on the paper",
+              "What it points to"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Situation",
+                  "library",
+                  "The setting"
+                ]
+              },
+              {
+                "cells": [
+                  "Task",
+                  "Friday",
+                  "The deadline"
+                ]
+              },
+              {
+                "cells": [
+                  "Action",
+                  "damaged book",
+                  "The one decision: drawing the two screens"
+                ]
+              },
+              {
+                "cells": [
+                  "Result",
+                  "solo shift",
+                  "The exception log on Monday"
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Listen before choosing a rating",
-          "body": "On playback, give yourself three separate listening jobs. First listen for the deadline. Next find the moment where the speaker changes the teaching method. Finally listen for proof that Sam could repeat the task. During video interview practice it is tempting to watch your face the whole time. Looking away for one replay makes a missing detail much easier to hear. Watch the image separately to check the framing and whether your eyes keep returning to the notes.\n\nUse the STAR self-check after watching the clip. The studio records your choice of Not yet, Partly, Mostly or Clearly. If you said that the team trained Sam but never explained the test returns, mark Action as Partly and write down the missing decision. Save the report and download the clip while this review is on screen. The camera report contains the question, timing and ratings. It does not contain a transcript. Play the downloaded recording to check that you saved the answer you meant to keep."
+          "body": "On playback, give yourself three separate listening jobs. First listen for the deadline. Next find the moment where the speaker changes the teaching method. Finally listen for proof that Sam could repeat the task. During video interview practice it is tempting to watch your face the whole time. Looking away for one replay makes a missing detail much easier to hear. Watch the image separately to check the framing and whether your eyes keep returning to the notes.\n\nUse the STAR self-check after watching the clip. The studio records your choice of Not yet, Partly, Mostly or Clearly. If you said that the team trained Sam but never explained the test returns, mark Action as Partly and write down the missing decision. Save the report and download the clip while this review is on screen. The camera report contains the question, timing and ratings. It does not contain a transcript. Play the downloaded recording to check that you saved the answer you meant to keep.",
+          "table": {
+            "caption": "Three listening jobs, then the self-check",
+            "columns": [
+              "Listening job",
+              "What to listen for"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Deadline",
+                  "The reason Friday mattered"
+                ]
+              },
+              {
+                "cells": [
+                  "Change of method",
+                  "The moment the speaker changes the teaching method"
+                ]
+              },
+              {
+                "cells": [
+                  "Proof of repeat",
+                  "Evidence that Sam could repeat the task"
+                ]
+              },
+              {
+                "cells": [
+                  "STAR self-check",
+                  "Not yet, Partly, Mostly or Clearly, recorded by the studio"
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Save the change you can hear",
-          "body": "For the second round of video interview practice, change one thing. Keep the question and the two timer settings. Press Retake only when you are ready for the preparation clock to run again. Replace the vague middle with a sentence about the damage note. Leave the opening and closing alone. The new review starts with fresh ratings. Choose them again after listening and export the revised report to a separate file.\n\nLabel the first pair of files “library original” and the next pair “library revision” while keeping their file extensions. Compare the two Action lines. If you moved from Partly to Clearly, play the sentence that earned the change. If the second answer is shorter but has lost Friday’s outcome, restore that sentence. The shorter version only helps if a listener can still explain the result."
+          "body": "For the second round of video interview practice, change one thing. Keep the question and the two timer settings. Press Retake only when you are ready for the preparation clock to run again. Replace the vague middle with a sentence about the damage note. Leave the opening and closing alone. The new review starts with fresh ratings. Choose them again after listening and export the revised report to a separate file.\n\nLabel the first pair of files “library original” and the next pair “library revision” while keeping their file extensions. Compare the two Action lines. If you moved from Partly to Clearly, play the sentence that earned the change. If the second answer is shorter but has lost Friday’s outcome, restore that sentence. The shorter version only helps if a listener can still explain the result.",
+          "table": {
+            "caption": "One variable between the two takes",
+            "columns": [
+              "Take",
+              "What changes",
+              "What stays"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "First take",
+                  "Labelled “library original”",
+                  "Opening, closing, question and timer settings"
+                ]
+              },
+              {
+                "cells": [
+                  "Second take",
+                  "One sentence about the damage note",
+                  "Opening and closing left alone; fresh ratings after listening"
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Ask a friend to test the explanation",
-          "body": "A friend can make the next video interview practice session harder in a useful way. Ask them to listen once and describe the problem without looking at the prompt. If they remember the broken book but cannot say who did the teaching, move your decision earlier. If they remember your drawing but miss the reason for it, add the order of the two screens. Ask what they heard before telling them which version you prefer.\n\nTo practise the General opener, put the project aside and switch the question set back to General. Give your current role, one example of the work you enjoy and a reason for applying. A library assistant might start with “I help readers get what they need at a busy returns desk. I especially like training colleagues on unfamiliar systems. That is why this role supporting new branches caught my attention.” Use the project story as supporting evidence if you have time."
+          "body": "A friend can make the next video interview practice session harder in a useful way. Ask them to listen once and describe the problem without looking at the prompt. If they remember the broken book but cannot say who did the teaching, move your decision earlier. If they remember your drawing but miss the reason for it, add the order of the two screens. Ask what they heard before telling them which version you prefer.\n\nTo practise the General opener, put the project aside and switch the question set back to General. Give your current role, one example of the work you enjoy and a reason for applying. A library assistant might start with “I help readers get what they need at a busy returns desk. I especially like training colleagues on unfamiliar systems. That is why this role supporting new branches caught my attention.” Use the project story as supporting evidence if you have time.",
+          "table": {
+            "caption": "What to listen for in a friend's retelling",
+            "columns": [
+              "What your friend remembers",
+              "What to change"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "The damaged book but not who taught",
+                  "Move the decision earlier"
+                ]
+              },
+              {
+                "cells": [
+                  "Your drawing but not the reason for it",
+                  "Add the order of the two screens"
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Protect details and check the microphone",
-          "body": "If your example involves confidential work, substitute a fictional setting while you practise the delivery. Leave real names, account numbers and internal records out of the prompt. A safe version of the library example can use an imaginary branch and three invented books. Keep the order of the decisions intact so that you still have a real explanation to give. In an actual interview, choose an experience you can describe truthfully within the limits of what you may share.\n\nIf your camera clip plays silently, check the output volume with a file you know contains sound. Then look at the microphone selected in your browser and check its input meter while you speak. Make another short recording after changing just one setting. Listen to the first and last words through the same headphones. A moving preview tells you that the camera works, but it tells you very little about the microphone."
+          "body": "If your example involves confidential work, substitute a fictional setting while you practise the delivery. Leave real names, account numbers and internal records out of the prompt. A safe version of the library example can use an imaginary branch and three invented books. Keep the order of the decisions intact so that you still have a real explanation to give. In an actual interview, choose an experience you can describe truthfully within the limits of what you may share.\n\nIf your camera clip plays silently, check the output volume with a file you know contains sound. Then look at the microphone selected in your browser and check its input meter while you speak. Make another short recording after changing just one setting. Listen to the first and last words through the same headphones. A moving preview tells you that the camera works, but it tells you very little about the microphone.",
+          "table": {
+            "caption": "Two checks when a clip plays silently",
+            "columns": [
+              "Check",
+              "How"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Output volume",
+                  "Play a file you know contains sound"
+                ]
+              },
+              {
+                "cells": [
+                  "Microphone",
+                  "Look at the microphone selected in your browser and its input meter while you speak"
+                ]
+              },
+              {
+                "cells": [
+                  "After one change",
+                  "Make another short recording and listen to the first and last words through the same headphones"
+                ]
+              }
+            ]
+          }
         },
         {
           "title": "Finish with a listening test",
-          "body": "If the clocks keep drawing your attention away from the question, try a separate listening exercise. Turn the screen away during playback. Mark the moment you hear a change from background to action. Ask a friend to mark that moment independently. A large disagreement often points to a vague verb such as “supported” or “helped.” Replace it with the actual action, such as drawing the two screens or setting up the sample returns.\n\nEnd your video interview practice by playing the files you want to keep outside the studio. Check the sound at the beginning and the last sentence. Store only recordings you are comfortable keeping on this device. Clear the take when you are finished. A file already saved in Downloads needs separate attention on a shared computer. For a fresh question, open the [mock video interview studio](/mock-video-interview/) and try the same review method with a different example."
+          "body": "If the clocks keep drawing your attention away from the question, try a separate listening exercise. Turn the screen away during playback. Mark the moment you hear a change from background to action. Ask a friend to mark that moment independently. A large disagreement often points to a vague verb such as “supported” or “helped.” Replace it with the actual action, such as drawing the two screens or setting up the sample returns.\n\nEnd your video interview practice by playing the files you want to keep outside the studio. Check the sound at the beginning and the last sentence. Store only recordings you are comfortable keeping on this device. Clear the take when you are finished. A file already saved in Downloads needs separate attention on a shared computer. For a fresh question, open the [mock video interview studio](/mock-video-interview/) and try the same review method with a different example.",
+          "table": {
+            "caption": "Listening test, then clean-up",
+            "columns": [
+              "Finding",
+              "Next step"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "You and a friend mark the change at different moments",
+                  "Look for a vague verb such as “supported” or “helped” and replace it with the actual action"
+                ]
+              },
+              {
+                "cells": [
+                  "Files you want to keep",
+                  "Play them outside the studio and check the start and the last sentence"
+                ]
+              },
+              {
+                "cells": [
+                  "Shared computer",
+                  "A file already saved in Downloads needs separate attention"
+                ]
+              }
+            ]
+          }
         }
       ]
     }

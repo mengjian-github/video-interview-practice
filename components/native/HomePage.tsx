@@ -15,7 +15,46 @@ export function CopySection({ section, level, children }: { section: PageSection
         ? section.body.split(/\n{2,}/).map((text, index) => <p key={index}>{inline(text)}</p>)
         : section.body ? <div>{inline(section.body)}</div> : null}
       {section.items?.length ? (
-        section.items.length >= 3 && !section.body ? (
+        section.items.some((item) => item.table || item.list?.length) ? (
+          <div className="ss-subs">
+            {section.items.map((item, index) => (
+              <div key={index} className="ss-sub">
+                <h3>{item.title}</h3>
+                {item.body ? (
+                  item.body.includes("\n\n")
+                    ? item.body.split(/\n{2,}/).map((text, paragraphIndex) => <p key={paragraphIndex}>{inline(text)}</p>)
+                    : <p>{inline(item.body)}</p>
+                ) : null}
+                {item.list?.length ? (
+                  <ul>
+                    {item.list.map((line, lineIndex) => <li key={lineIndex}>{inline(line)}</li>)}
+                  </ul>
+                ) : null}
+                {item.table ? (
+                  (() => {
+                    const columns = item.table.columns ?? (item.table as { headers?: string[] }).headers ?? [];
+                    const rows = item.table.rows.map((row) => (Array.isArray(row) ? row : row.cells ?? [])) as string[][];
+                    return (
+                      <div className="ss-scroll">
+                        <table>
+                          {item.table.caption ? <caption>{item.table.caption}</caption> : null}
+                          <thead>
+                            <tr>{columns.map((column, columnIndex) => <th key={columnIndex} scope="col">{column}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {rows.map((cells, rowIndex) => (
+                              <tr key={rowIndex}>{cells.map((cell, cellIndex) => <td key={cellIndex}>{inline(cell)}</td>)}</tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  })()
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : section.items.length >= 3 && !section.body ? (
           <Cards>
             {section.items.map((item, index) => (
               <article key={index} className="ss-card">
