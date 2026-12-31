@@ -153,8 +153,12 @@
       "items": [
         {
           "title": "Check the text report",
-          "body": "Before using the camera, try Text practice. Set preparation to one second and answer time to ten seconds for a quick check of the controls. Paste a short outline during the answer window. A useful test line is “I taught Sam how to process a damaged return. He ran the desk alone on Friday.” When the clock ends, find Your written answer. If the ending is missing, repeat with a longer answer time before working on delivery.\n\nThis first report gives you a way to check your video interview practice setup.",
+          "body": "Before using the camera, try Text practice. Set preparation to one second and answer time to ten seconds for a quick check of the controls.\n\nThis first report gives you a way to check your video interview practice setup.",
           "list": [
+            "Paste a short outline during the answer window.",
+            "A useful test line is “I taught Sam how to process a damaged return. He ran the desk alone on Friday.”",
+            "When the clock ends, find Your written answer.",
+            "If the ending is missing, repeat with a longer answer time before working on delivery.",
             "Select Mostly for Situation, Partly for Task, Clearly for Action and Mostly for Result.",
             "Export the report.",
             "Open mock-interview-report.txt and look for the question, Custom, the prep time, the answer length and those four labels in order.",

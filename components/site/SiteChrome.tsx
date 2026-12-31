@@ -62,7 +62,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <header ref={head} className="vip-header">
-      <a className="vip-skip" href="#main">{SKIP_LABEL}</a>
+      <a className="skip-link" href="#main">{SKIP_LABEL}</a>
       <div className="vip-header-bar">
         <Link href="/" className="vip-brand" aria-label={config.brandName}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
